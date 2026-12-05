@@ -86,7 +86,7 @@ fails loudly once someone fixes it.
 | Claim (README / FINDINGS.md) | Status |
 |---|---|
 | 7,388,479 rentals; 7,386,834 kept; drops 7 / 185 / 1,453 | Recomputed, match (DATA-1) |
-| 2,298 names; 99.13% trip ends matched | Recomputed, match. Both-ends 98.28% is missing (NAME-2) |
+| 2,298 names; 99.13% trip ends matched | Recomputed, match. Both-ends 98.28% was missing; reported since the fix in `809ecc7`/`34da1fb` (NAME-2) |
 | H1: 4 types, 1,222 stations, ARI 0.93, 90% keep type | Recomputed (H1-1). ARI holds against nulls (H1-2); persistence does not (H1-3); k = 4 is unsupported (H1-4) |
 | H2: +32 pp / +30 pp, "Supported" | Recomputed, but **the test is circular** (H2-1); "Supported" is not justified |
 | H3: −63% [−70, −53]; placebo −0.7%; −64% without typhoon days | First two recomputed (H3-1). The typhoon-free matched figure was reproduced by re-running only; the independent NB without typhoon days gives RR 0.43 |
