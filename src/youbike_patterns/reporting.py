@@ -290,7 +290,10 @@ def write_findings(config: Config) -> None:
         f"(dropped: {dropped}).",
         f"* {matching['distinct_names']:,} distinct station names; "
         f"{_pct(matching['trip_end_match_rate'], 2)} of trip ends matched to a YouBike 2.0 "
-        "station with coordinates.",
+        "station with coordinates; "
+        f"{_pct(matching['both_ends_match_rate'], 2)} of trips matched at both ends. The other "
+        f"{matching['unmatched_trips']['either_end']:,} trips are left out of station-level "
+        "analyses (station types, commute shares, corridors).",
         "",
         "![Hourly rentals](figures/overview_hourly_rentals.png)",
         "",
