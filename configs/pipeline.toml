@@ -1,0 +1,195 @@
+# Pipeline configuration for "Where and When Taipei Rides".
+#
+# Every threshold that affects a hypothesis verdict lives here, so that it is fixed
+# (and versioned in Git) before the test split is evaluated. Paths are relative to
+# the repository root.
+
+[project]
+year = 2023
+timezone = "Asia/Taipei"
+random_seed = 42
+
+[paths]
+raw = "data/raw"
+interim = "data/interim"
+processed = "data/processed"
+reports = "reports"
+manifest = "data/manifest.json"
+
+# --------------------------------------------------------------------------------------
+# 1. Collecting
+# --------------------------------------------------------------------------------------
+
+[sources.trips]
+title = "Taipei City transit-transfer YouBike rentals (臺北市轉乘YouBike租借資料)"
+catalogue_url = "https://data.gov.tw/dataset/169174"
+publisher = "Department of Transportation, Taipei City Government"
+license = "Open Government Data License, version 1.0"
+license_url = "https://data.gov.tw/license"
+download_url_template = "https://data.taipei/api/dataset/{dataset_id}/resource/{resource_id}/download"
+dataset_id = "d51e8336-fceb-4275-a81a-2a246f4fca1b"
+
+# Resource IDs pinned per month so that a rerun downloads exactly the same files.
+[sources.trips.resources]
+"2023-01" = "d49d31c6-f53c-448d-a782-f5d82d18669f"
+"2023-02" = "abe3381b-88c5-4601-b6da-bf466e655ffc"
+"2023-03" = "65ee5383-cf71-4dc3-aeff-655b6f9c8356"
+"2023-04" = "acf1e719-d5e0-471e-a261-5989d34c8ddb"
+"2023-05" = "7deecfb2-28b2-4647-9002-42227314e17c"
+"2023-06" = "fbc4205e-1aa3-4674-8e3a-4ff62960bf30"
+"2023-07" = "ac971551-d594-4e84-895f-41a624ed7679"
+"2023-08" = "58defa98-c041-4988-97ee-fe3798177e67"
+"2023-09" = "f678018a-339f-40d0-a0f8-c544a8911b55"
+"2023-10" = "c0d56ec4-d176-47c1-897f-b747be1db0c3"
+"2023-11" = "be19e3ae-6c6e-480a-ace7-529bd84c1c3e"
+"2023-12" = "8ddb45ba-a0f5-41d6-85a0-1691096fdcf8"
+
+[sources.stations]
+title = "YouBike 2.0 station lists (Taipei City and New Taipei City)"
+license = "Open Government Data License, version 1.0"
+license_url = "https://data.gov.tw/license"
+taipei_url = "https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json"
+taipei_catalogue_url = "https://data.gov.tw/dataset/137993"
+new_taipei_url = "https://data.ntpc.gov.tw/api/datasets/010e5b15-3823-4b20-b401-b1cf000550c5/json"
+new_taipei_catalogue_url = "https://data.ntpc.gov.tw/datasets/010e5b15-3823-4b20-b401-b1cf000550c5"
+new_taipei_page_size = 1000
+
+[sources.weather]
+title = "CWA hourly surface observations, Taipei station (466920)"
+publisher = "Central Weather Administration (CWA)"
+license = "Open Government Data License, version 1.0"
+license_url = "https://data.gov.tw/license"
+endpoint = "https://codis.cwa.gov.tw/api/station"
+catalogue_url = "https://codis.cwa.gov.tw/StationData"
+station_id = "466920"
+station_type = "cwb"
+request_pause_seconds = 1.0
+
+[sources.calendar]
+title = "Government office calendar 2023 (112年中華民國政府行政機關辦公日曆表)"
+publisher = "Directorate-General of Personnel Administration (DGPA)"
+license = "Open Government Data License, version 1.0"
+license_url = "https://data.gov.tw/license"
+catalogue_url = "https://data.gov.tw/dataset/14718"
+url = "https://www.dgpa.gov.tw/FileConversion?filename=dgpa/files/202407/dd89fe8c-25f5-4035-a31e-7c14b44a74d7.csv&nfix=&name=112%e5%b9%b4%e4%b8%ad%e8%8f%af%e6%b0%91%e5%9c%8b%e6%94%bf%e5%ba%9c%e8%a1%8c%e6%94%bf%e6%a9%9f%e9%97%9c%e8%be%a6%e5%85%ac%e6%97%a5%e6%9b%86%e8%a1%a8.csv"
+
+[http]
+timeout_seconds = 120
+max_retries = 5
+backoff_factor = 2.0
+# data.taipei throttles each connection; monthly trip files are fetched in parallel.
+max_parallel_downloads = 6
+user_agent = "taipei-youbike-transfer-patterns/0.1 (research pipeline)"
+
+# --------------------------------------------------------------------------------------
+# 2. Cleansing
+# --------------------------------------------------------------------------------------
+
+[cleansing]
+# Same-station rentals shorter than this are treated as docking retries and dropped.
+min_same_station_duration_seconds = 60
+# Rentals shorter than this are dropped regardless of stations.
+min_duration_seconds = 30
+# Rentals longer than this are not transfer trips in any useful sense.
+max_duration_hours = 6
+# Rent times are published truncated to the hour and the published return time just
+# repeats the rent hour. Return hour = floor(rent hour + this many minutes + duration);
+# 30 (mid-hour) gives the most likely return hour when the rent minute is unknown.
+assumed_rent_minute = 30
+# Station-name matching: names that are not exact matches after normalisation are
+# fuzzy-matched against the station list with this similarity cutoff (0-1).
+fuzzy_match_cutoff = 0.90
+# Manually curated name -> station-ID overrides (checked into Git).
+station_aliases = "configs/station_aliases.csv"
+
+[weather]
+# A "rainy hour" has at least this much precipitation in the hour.
+rain_threshold_mm = 0.5
+# A "dry hour" has no precipitation (not even a trace) in the hour and in the
+# preceding `dry_buffer_hours` hours, so wet roads after rain do not count as dry.
+dry_buffer_hours = 2
+
+# --------------------------------------------------------------------------------------
+# 3. Organizing / splits
+# --------------------------------------------------------------------------------------
+
+[splits]
+learn = ["2023-01-01", "2023-06-30"]
+validate = ["2023-07-01", "2023-09-30"]
+test = ["2023-10-01", "2023-12-31"]
+
+[periods]
+# Rent-hour bands (inclusive start, exclusive end, 24h clock).
+am_peak = [7, 10]
+pm_peak = [17, 20]
+service_hours = [6, 24]
+
+# --------------------------------------------------------------------------------------
+# 5. Analyzing
+# --------------------------------------------------------------------------------------
+
+[spark]
+master = "local[*]"
+driver_memory = "8g"
+shuffle_partitions = 48
+log_level = "ERROR"
+
+[analysis.station_types]
+# H1: k-means on workday/day-off hourly arrival and departure profiles.
+k_candidates = [3, 4, 5, 6, 7, 8]
+# Stations need at least this many trip ends per month of a split to get a stable
+# profile (600 in the 6-month learn split, 300 in the 3-month validate/test splits).
+min_trip_ends_per_month = 100
+n_init = 25
+# Selection rule: the k with the highest learn->validate stability (ARI);
+# ties within `stability_tolerance` go to the higher learn silhouette.
+stability_tolerance = 0.02
+# Pre-registered success criteria on the test split.
+min_test_ari = 0.5
+min_test_persistence = 0.7
+
+[analysis.station_types.name_keywords]
+# Independent, name-based station tags used to validate cluster labels (H1/H2).
+campus = ["大學", "學院", "科大", "校區", "高中", "高職", "國中", "國小", "中學", "學生活動中心"]
+mrt = ["捷運"]
+park = ["公園", "綠地", "河濱", "濱江"]
+hospital = ["醫院", "榮總", "醫學中心"]
+market = ["市場", "商圈", "夜市"]
+
+[analysis.commute]
+# H2: workday trips only; effect = share(AM) - share(PM) of trips ending at a type.
+bootstrap_resamples = 2000
+confidence_level = 0.95
+
+[analysis.rain]
+# H3: each rainy hour is compared with dry hours of the same hour-of-day and day
+# type, within +/- `matching_window_days` and inside the same split.
+matching_window_days = 14
+min_matched_dry_hours = 3
+intensity_bins_mm = [0.5, 2.0, 5.0, 10.0]
+bootstrap_resamples = 2000
+confidence_level = 0.95
+
+[analysis.corridors]
+# H4: "a few" = the top `top_pair_fraction` of observed station pairs;
+# "a large share" = at least `min_top_share` of all trips.
+top_pair_fraction = 0.10
+min_top_share = 0.50
+reported_top_fractions = [0.001, 0.01, 0.05, 0.10, 0.20]
+stability_top_n = 100
+
+[analysis.fpgrowth]
+min_support = 0.02
+min_confidence = 0.30
+min_lift = 1.20
+max_rules_reported = 50
+
+# --------------------------------------------------------------------------------------
+# 6. Visualization
+# --------------------------------------------------------------------------------------
+
+[visualization]
+map_center = [25.05, 121.55]
+map_zoom = 12
+corridor_map_top_n = 150
+figure_dpi = 160

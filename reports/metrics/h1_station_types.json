@@ -1,0 +1,46 @@
+{
+  "hypothesis": "H1: Stations form a few stable usage types.",
+  "chosen_k": 4,
+  "selection_rule": "max validate ARI; ties within tolerance -> max learn silhouette",
+  "stations_typed": 1222,
+  "types": [
+    {
+      "type_id": 0,
+      "type_label": "office",
+      "role_group": "work_or_study",
+      "stations": 257
+    },
+    {
+      "type_id": 1,
+      "type_label": "residential (two-way)",
+      "role_group": "home",
+      "stations": 320
+    },
+    {
+      "type_id": 2,
+      "type_label": "residential",
+      "role_group": "home",
+      "stations": 355
+    },
+    {
+      "type_id": 3,
+      "type_label": "transit hub",
+      "role_group": "other",
+      "stations": 290
+    }
+  ],
+  "validate": {
+    "ari": 0.8971002657241774,
+    "persistence": 0.8986371379897785
+  },
+  "test": {
+    "ari": 0.9293140129144353,
+    "persistence": 0.9004291845493563,
+    "stations_compared": 1165
+  },
+  "criteria": {
+    "min_test_ari": 0.5,
+    "min_test_persistence": 0.7
+  },
+  "verdict": "supported"
+}

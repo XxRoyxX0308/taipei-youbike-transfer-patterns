@@ -1,0 +1,86 @@
+{
+  "hypothesis": "H2: Morning riders head to offices and campuses; evening riders to homes.",
+  "definition": {
+    "work_effect": "share(AM trips -> office/campus) - share(PM trips -> office/campus)",
+    "home_effect": "share(PM trips -> residential) - share(AM trips -> residential)",
+    "campus_name_effect": "share(AM -> school-named) - share(PM -> school-named)",
+    "periods": {
+      "am_peak": [
+        7,
+        10
+      ],
+      "pm_peak": [
+        17,
+        20
+      ]
+    },
+    "confidence_level": 0.95,
+    "bootstrap": "2000 workday-level resamples"
+  },
+  "splits": {
+    "learn": {
+      "work_effect": {
+        "estimate": 0.364262239696183,
+        "ci_low": 0.3614613040785867,
+        "ci_high": 0.3666073648378274,
+        "workdays": 121
+      },
+      "home_effect": {
+        "estimate": 0.31328138907390424,
+        "ci_low": 0.310402253315254,
+        "ci_high": 0.31602983689522746,
+        "workdays": 121
+      },
+      "campus_name_effect": {
+        "estimate": 0.021856918562387334,
+        "ci_low": 0.02057839575941959,
+        "ci_high": 0.02311207773754225,
+        "workdays": 121
+      },
+      "typed_trip_coverage": 0.9899601231880847
+    },
+    "validate": {
+      "work_effect": {
+        "estimate": 0.3351056121727661,
+        "ci_low": 0.3320192240105759,
+        "ci_high": 0.33810563309611746,
+        "workdays": 64
+      },
+      "home_effect": {
+        "estimate": 0.3069678410075143,
+        "ci_low": 0.3032832649387979,
+        "ci_high": 0.31052800156906474,
+        "workdays": 64
+      },
+      "campus_name_effect": {
+        "estimate": 0.013068416418740056,
+        "ci_low": 0.011285308894437275,
+        "ci_high": 0.014684705021941009,
+        "workdays": 64
+      },
+      "typed_trip_coverage": 0.9791922746708149
+    },
+    "test": {
+      "work_effect": {
+        "estimate": 0.32150356860408535,
+        "ci_low": 0.3182268725041336,
+        "ci_high": 0.3249105167183079,
+        "workdays": 63
+      },
+      "home_effect": {
+        "estimate": 0.3007777594178259,
+        "ci_low": 0.29688878551767206,
+        "ci_high": 0.30471657199202407,
+        "workdays": 63
+      },
+      "campus_name_effect": {
+        "estimate": 0.009854173653733533,
+        "ci_low": 0.008100692308173781,
+        "ci_high": 0.011412907637917493,
+        "workdays": 63
+      },
+      "typed_trip_coverage": 0.9690505897480838
+    }
+  },
+  "verdict": "supported"
+}

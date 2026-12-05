@@ -1,0 +1,59 @@
+{
+  "hypothesis": "H3: Riding drops in rainy hours compared with similar dry hours.",
+  "definition": {
+    "rainy_hour": "precipitation >= 0.5 mm in the hour",
+    "dry_hour": "no rain or trace in the hour and the 2 hours before",
+    "matching": "same hour of day, day type and split; within +/- 14 days; >= 3 dry matches",
+    "effect": "exp(mean log((rentals+1)/(matched dry mean+1))) - 1",
+    "confidence_level": 0.95,
+    "bootstrap": "2000 rainy-day cluster resamples"
+  },
+  "splits": {
+    "learn": {
+      "overall": {
+        "rainy_hours": 167,
+        "rainy_days": 50,
+        "mean_rentals_rainy": 603.7125748502993,
+        "mean_rentals_matched_dry": 1436.7057862810293,
+        "change": -0.6410229416318878,
+        "ci_low": -0.6848567552870358,
+        "ci_high": -0.5898478184936516
+      },
+      "placebo_dry_vs_dry": {
+        "hours": 2539,
+        "change": -0.013950490751327866
+      }
+    },
+    "validate": {
+      "overall": {
+        "rainy_hours": 126,
+        "rainy_days": 37,
+        "mean_rentals_rainy": 480.6746031746032,
+        "mean_rentals_matched_dry": 1031.813867766091,
+        "change": -0.7013279346140449,
+        "ci_low": -0.8676866626409531,
+        "ci_high": -0.49438947882632084
+      },
+      "placebo_dry_vs_dry": {
+        "hours": 1322,
+        "change": -0.01402376858676374
+      }
+    },
+    "test": {
+      "overall": {
+        "rainy_hours": 96,
+        "rainy_days": 21,
+        "mean_rentals_rainy": 449.59375,
+        "mean_rentals_matched_dry": 1061.2293450286097,
+        "change": -0.6256752928619038,
+        "ci_low": -0.700070632095837,
+        "ci_high": -0.5277453318896905
+      },
+      "placebo_dry_vs_dry": {
+        "hours": 1166,
+        "change": -0.00734562175758746
+      }
+    }
+  },
+  "verdict": "supported"
+}

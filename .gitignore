@@ -1,0 +1,44 @@
+# --- Data: never committed (re-download with `ybp collect`, verify with `ybp verify`) ---
+data/raw/
+data/interim/
+data/processed/
+*.part
+*.tmp
+# The provenance manifest IS committed.
+!data/manifest.json
+
+# --- Course materials (contain personal data) ---
+/YouBike_Proposal_OnePage.pdf
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.python-version
+
+# --- Tooling ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Spark / Java ---
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
