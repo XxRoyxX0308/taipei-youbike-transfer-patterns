@@ -60,20 +60,20 @@ About 4,500 lines of Python in `src/youbike_patterns/`, 13 unit-test files, 3 do
 | Step | Status | Evidence |
 |---|---|---|
 | 1 Collect (12 CSVs, station list, weather, each with date and hash) | **PARTIAL** | Trips, weather and calendar are pinned and hashed (`pipeline.toml:33-45`, `collect/manifest.py`). The station list is a **live 2026 feed** (`collect/stations.py:3-5`), so its hash changes every run: re-running `collect` on 2026-12-06 gave a different hash and 3,459 stations. No 2023 snapshot is used, although the v3 proposal names the Wayback 2023-10-07 snapshot. |
-| 2 Cleanse: broken names | DONE | `cleanse/station_names.py:116-133` (`?` wildcard), aliases CSV |
+| 2 Cleanse: broken names | DONE | `cleanse/station_names.py:115-121` (`?` wildcard), aliases CSV |
 | 2 Cleanse: return hour = rent hour + duration | DONE (with documented +30 min) | `cleanse/trips.py:112-117`. `return_time` is read only for an audit statistic (`:157-162`) |
 | 2 Cleanse: flag duplicates | **MISSING / WRONG** | No duplicate detection anywhere in `cleanse/` (grep "duplic"). 16,699 exact duplicates remain in every downstream table |
 | 2 Cleanse: odd durations | DONE | `cleanse/trips.py:143-148`, counted in the report |
-| 2 Cleanse: match names to station list | PARTIAL | Only the per-trip-end rate is reported (`cleanse/runner.py:129-131`). The both-ends rate and the trips lost from station-level analyses are not reported, and unmatched ends are skipped silently in `analysis/mappers.py:249-262` |
+| 2 Cleanse: match names to station list | PARTIAL | Only the per-trip-end rate is reported (`cleanse/runner.py:114-136`). The both-ends rate and the trips lost from station-level analyses are not reported, and unmatched ends are skipped silently in `analysis/mappers.py:35-52` |
 | 3 Organize/store: Parquet trips, stations, weather | DONE | `organize/runner.py`, Hive-partitioned by month |
 | 4 Spark/MapReduce: (station, hour, day type) count; drop-offs per destination and peak; OD pairs | DONE (RDD) | `analysis/mappers.py`, `mapreduce.py`. There is **no** DataFrame `groupBy` twin, and no check of Spark against pandas in the pipeline |
 | 5 H1 k-means + Ward check | PARTIAL | k-means only. **No Ward, no gap statistic, no null reference, one seed** (`station_types.py:133-134, 290-303`) |
-| 5 H2 | **WRONG (circular)** | Types are named by AM vs PM arrival share (`station_types.py:229-233`). H2 then tests AM vs PM arrival share to those types (`commute.py:348-349`) |
+| 5 H2 | **WRONG (circular)** | Types are named by AM vs PM arrival share (`station_types.py:229-233`). H2 then tests AM vs PM arrival share to those types (`commute.py:122-123`) |
 | 5 H3 rate ratio + bootstrap + NB model | PARTIAL | Matched geometric-mean ratio with a rainy-day bootstrap (`rain.py`). **No negative binomial model**, no 1.0 mm sensitivity, no trace category, no temperature control |
 | 5 H4 pair counts, lift, FP-growth | PARTIAL | Pair counts and concentration against nulls (`corridors.py`). **No pair lift.** FP-growth is run on trip attributes, not on corridors (`rules.py`) |
 | 6 Visualize | DONE | 8 figures, 2 maps. The maps need internet tiles, so the demo is not offline |
 | 7 Govern | PARTIAL | Licences and manifest are present (`docs/data_governance.md`). There is no lock file (`pyproject.toml` has only lower bounds), the station snapshot is not reproducible, and there is no personal-data statement |
-| Split | Month blocks: Jan–Jun / Jul–Sep / Oct–Dec | `pipeline.toml:126-128`, `organize/hours.py:285-292`. Whole dates, so there is no trip-level leakage. It matches the submitted PDF; it is **not** the 8/1/1 day split under discussion |
+| Split | Month blocks: Jan–Jun / Jul–Sep / Oct–Dec | `pipeline.toml:126-128`, `organize/hours.py:23-30`. Whole dates, so there is no trip-level leakage. It matches the submitted PDF; it is **not** the 8/1/1 day split under discussion |
 
 ## 4. Missing compared with the team brief
 
@@ -85,7 +85,7 @@ About 4,500 lines of Python in `src/youbike_patterns/`, 13 unit-test files, 3 do
 6. H3: the negative binomial model with hour × day type, month and temperature, and SEs clustered by date; a 1.0 mm threshold; a trace category.
 7. H4: pair lift with minimum support; FP-growth over corridors in context, if still wanted.
 8. A 2023 station snapshot; a lock file; an offline demo.
-9. The decision on the minimum activity N (the repo fixes it at 100 trip ends per month, `pipeline.toml:152`, without a sweep).
+9. The decision on the minimum activity N (the repo fixes it at 100 trip ends per month, `pipeline.toml:151`, without a sweep).
 
 ## 5. Deviations from the submitted proposal
 
@@ -98,7 +98,7 @@ Source of truth: the submitted one-page PDF (`113590032_YouBike_Proposal_OnePage
 | D3 | Duplicates | not mentioned | report them, run with and without | **ignored** | v3. 16,699 rows are counted twice | Yes |
 | D4 | Too-long trips | not mentioned | flag > 4 h, report with and without | drop > 6 h | Either works if fixed in advance. The repo's choice is documented | Yes, one sentence |
 | D5 | Station list | YouBike 2.0 station lists | Wayback 2023-10-07 first, then current feeds | current 2026 feeds only | v3, for reproducibility and for 2023 names | Yes |
-| D6 | Weather | CWA 466920 | NCHU mirror of CODiS, h+1 alignment | CODiS JSON API, h+1 alignment (`cleanse/weather.py:128-131`) | Equivalent if the values match (checked in 02) | No |
+| D6 | Weather | CWA 466920 | NCHU mirror of CODiS, h+1 alignment | CODiS JSON API, h+1 alignment (`cleanse/weather.py:46-47`) | Equivalent if the values match (checked in 02) | No |
 | D7 | Holidays | not mentioned | weekday/weekend/holidays; LNY and typhoon flagged | DGPA office calendar (holidays and make-up days) + typhoon flags | Repo. More exact | No |
 | D8 | H1 method | k-means for station types | k-means k=3..8, **gap statistic vs hour-permuted null**, stability Jaccard, check vs log volume, Ward | k-means, k by validate ARI, rule-based names; **no null, no Ward, no volume check** | v3. Without a null, the stability claim has no baseline (see 02) | Yes |
 | D9 | H2 method | morning → offices/campuses, evening → homes | per-destination AM−PM drop-off share, BH-FDR, no net flow | AM−PM share to **types named by that same AM/PM pattern** | Neither as built. The repo test is circular (02, F-H2-1) | Yes, must be rewritten |
