@@ -34,6 +34,15 @@ def _interval(effect: dict, fmt=_pp) -> str:
     return f"{fmt(estimate)} [{fmt(effect['ci_low'])}, {fmt(effect['ci_high'])}]"
 
 
+def _days(count: int) -> str:
+    return f"{count} day" if count == 1 else f"{count} days"
+
+
+def _note(text: str) -> str:
+    """An italic, capitalised note sentence."""
+    return f"_{text[:1].upper()}{text[1:]}._"
+
+
 def _verdict(metrics: dict) -> str:
     return "**Supported**" if metrics["verdict"] == "supported" else "**Not supported**"
 
@@ -93,6 +102,7 @@ def _section_h2(m: dict) -> list[str]:
 
 
 def _section_h3(m: dict) -> list[str]:
+    pct = lambda v: _pct(v, signed=True)  # noqa: E731
     lines = [
         "## H3 - Riding drops in rainy hours compared with similar dry hours",
         "",
@@ -107,13 +117,41 @@ def _section_h3(m: dict) -> list[str]:
     for split in SPLITS:
         s = m["splits"][split]
         o = s["overall"]
-        pct = lambda v: _pct(v, signed=True)  # noqa: E731
         lines.append(
-            f"| {split} | {o['rainy_hours']} ({o['rainy_days']}) | "
-            f"{pct(o['change'])} [{pct(o['ci_low'])}, {pct(o['ci_high'])}] | "
+            f"| {split} | {o['rainy_hours']} ({o['rainy_days']}) | {_interval(o, pct)} | "
             f"{pct(s['placebo_dry_vs_dry']['change'])} |"
         )
     lines += ["", "![Rain effect](figures/h3_rain_effect.png)", ""]
+
+    sensitivity = m["sensitivity"]
+    scenarios = sensitivity["scenarios"]
+    lines += [
+        "### Sensitivity: typhoon days",
+        "",
+        f"{_note(sensitivity['note'])} "
+        "Typhoons bring wind, warnings and closures as well as rain, and the office calendar "
+        "still lists a work-suspension day as a workday. The estimate is repeated without "
+        "those days (as rainy hours and as dry controls). Typhoon days are days with a CWA "
+        "sea or land typhoon warning in effect.",
+        "",
+        "| Split | All days | Without work-suspension days | Without typhoon days |",
+        "|---|---|---|---|",
+    ]
+    for split in SPLITS:
+        cells = [_interval(m["splits"][split]["overall"], pct)]
+        for scenario in ("without_work_suspension_days", "without_typhoon_days"):
+            effect = scenarios[scenario]["splits"][split]
+            excluded = scenarios[scenario]["excluded_days"][split]
+            cells.append(f"{_interval(effect, pct)} ({_days(excluded)} out)")
+        lines.append(f"| {split} | {' | '.join(cells)} |")
+    robust = all(sensitivity["test_upper_bound_below_zero"].values())
+    lines += [
+        "",
+        "On the test split the upper bound stays below zero in every scenario."
+        if robust
+        else "On the test split the upper bound is not below zero in every scenario.",
+        "",
+    ]
     return lines
 
 
@@ -124,23 +162,69 @@ def _section_h4(m: dict, fraction: float) -> list[str]:
         "",
         f"Verdict on the test split: {_verdict(m)} ({m['definition']['criterion']}).",
         "",
-        f"| Split | Pairs | Trips | Gini | Top {fraction:.0%} share "
-        f"| Null-model top {fraction:.0%} share |",
-        "|---|---:|---:|---:|---:|---:|",
+        f"Share of trips carried by the top {fraction:.0%} of station pairs, observed and under "
+        f"two null models ({m['definition']['null_replicates']} samples each; the null "
+        "models carry the same number of trips).",
+        "",
+        "| Split | Pairs | Trips | Gini | Observed | Independent null | Gravity null "
+        "| Mean trip (observed / gravity / independent) |",
+        "|---|---:|---:|---:|---:|---:|---:|---|",
     ]
     for split in SPLITS:
-        o, n = m["splits"][split]["observed"], m["splits"][split]["null_model"]
+        o = m["splits"][split]["observed"]
+        nulls = m["splits"][split]["null_models"]
+        independent, gravity = nulls["independent"], nulls["gravity"]
         lines.append(
             f"| {split} | {o['pairs']:,} | {o['trips']:,} | {o['gini']:.3f} | "
-            f"{_pct(o['top_shares'][key])} | {_pct(n['top_shares'][key])} |"
+            f"{_pct(o['top_shares'][key])} | {_pct(independent['top_shares'][key])} | "
+            f"{_pct(gravity['top_shares'][key])} | {o['mean_trip_km']:.2f} / "
+            f"{gravity['mean_trip_km']:.2f} / {independent['mean_trip_km']:.2f} km |"
         )
-    lines += ["", "Corridor stability:", ""]
+
+    test = m["splits"]["test"]
+    robustness = m["robustness"]["gravity_null"]
+    gravity = test["null_models"]["gravity"]
+    top_rows = [
+        f"* top {float(f):.1%}: {_pct(test['observed']['top_shares'][f])} observed, "
+        f"{_pct(gravity['top_shares'][f])} under the gravity null"
+        for f in sorted(test["observed"]["top_shares"], key=float)
+        if float(f) < fraction
+    ]
+    lines += [
+        "",
+        "### Robustness: gravity null",
+        "",
+        f"{_note(robustness['note'])} "
+        "The independent null spreads trips over the whole network (its mean trip is "
+        f"{test['null_models']['independent']['mean_trip_km']:.1f} km), so beating it mostly "
+        "shows that people ride short distances. The gravity null keeps every station's "
+        "departures and arrivals and a distance decay fitted on the learn split, which "
+        "reproduces the trip-length distribution of the test split "
+        f"({gravity['mean_trip_km']:.2f} km vs {test['observed']['mean_trip_km']:.2f} km "
+        "observed).",
+        "",
+        f"It explains most of the concentration (top {fraction:.0%}: "
+        f"{_pct(gravity['top_shares'][key])} vs {_pct(test['observed']['top_shares'][key])}), "
+        "but the busiest pairs carry clearly more than size and distance predict:",
+        "",
+        *top_rows,
+        "",
+        (
+            f"The observed top-{fraction:.0%} share exceeds every gravity-null sample "
+            f"(+{100 * robustness['excess_top_share']:.1f} pp over their mean)."
+            if robustness["observed_exceeds_every_sample"]
+            else f"The observed top-{fraction:.0%} share does not exceed every gravity-null sample."
+        ),
+        "",
+        "Corridor stability:",
+        "",
+    ]
     for name, values in m["stability"].items():
         rendered = ", ".join(f"{k.replace('_', ' ')} {v:.3f}" for k, v in values.items())
         lines.append(f"* {name.replace('_', ' ')}: {rendered}")
     lines += [
         "",
-        "![Lorenz curve](figures/h4_lorenz.png)",
+        "![Concentration and trip length](figures/h4_lorenz.png)",
         "",
         "![Corridor map](figures/h4_corridor_map.png)",
         "",

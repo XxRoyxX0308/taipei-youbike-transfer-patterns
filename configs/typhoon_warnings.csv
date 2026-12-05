@@ -1,0 +1,7 @@
+typhoon_id,name_zh,name_en,sea_warning_issued,sea_warning_lifted,land_warning_issued,land_warning_lifted,source
+202302,瑪娃,MAWAR,2023-05-29 20:30,2023-05-31 17:30,,,https://rdc28.cwa.gov.tw/TDB/public/typhoon_detail?typhoon_id=202302
+202305,杜蘇芮,DOKSURI,2023-07-24 20:30,2023-07-28 17:30,2023-07-25 14:30,2023-07-28 17:30,https://rdc28.cwa.gov.tw/TDB/public/typhoon_detail?typhoon_id=202305
+202306,卡努,KHANUN,2023-08-01 20:30,2023-08-04 11:30,2023-08-02 17:30,2023-08-04 05:30,https://rdc28.cwa.gov.tw/TDB/public/typhoon_detail?typhoon_id=202306
+202309,蘇拉,SAOLA,2023-08-28 23:30,2023-08-31 14:30,2023-08-29 17:30,2023-08-30 23:30,https://rdc28.cwa.gov.tw/TDB/public/typhoon_detail?typhoon_id=202309
+202311,海葵,HAIKUI,2023-09-01 20:30,2023-09-05 08:30,2023-09-02 11:30,2023-09-05 05:30,https://rdc28.cwa.gov.tw/TDB/public/typhoon_detail?typhoon_id=202311
+202314,小犬,KOINU,2023-10-02 23:30,2023-10-06 11:30,2023-10-03 11:30,2023-10-06 02:30,https://rdc28.cwa.gov.tw/TDB/public/typhoon_detail?typhoon_id=202314

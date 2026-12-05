@@ -130,6 +130,22 @@ that ignores ridership entirely.
 * **Verdict:** H3 holds if the upper 95% bound is below zero on the test split. Results
   are also broken down by rain intensity, period and day type.
 
+**Sensitivity: typhoon days** (added after the first test-split evaluation; the verdict
+is unchanged). Typhoons bring wind, warnings and closures as well as rain. On a
+work-suspension day YouBike service is usually suspended too, yet the office calendar
+still lists the day as a workday. The estimate is therefore repeated twice, each time
+leaving some days out both as rainy hours and as dry controls:
+
+* **without work-suspension days:** days on which Taipei City suspended work and
+  classes (`configs/work_suspensions.csv`; in 2023 only 3 August, Typhoon Khanun, when
+  the whole city logged 9 rentals);
+* **without typhoon days:** every calendar day with a CWA sea or land typhoon warning
+  in effect (`configs/typhoon_warnings.csv`, six typhoons and 26 days in 2023).
+
+The test-split estimate barely moves (-62.6% to -63.6%). The validate estimate was
+inflated by the suspension day: without it the change is -55.7% instead of -70.1%, and
+the interval narrows from 37 to 16 percentage points.
+
 ## H4 - A few station-to-station trips carry a large share of all trips
 
 Ordered station pairs (origin != destination) are counted per split. Concentration is
@@ -139,9 +155,31 @@ coefficient and the Lorenz curve.
 Concentration could simply mean that some stations are busy. A **null model** therefore
 redistributes the same number of trips with origin and destination chosen independently
 (P(o, d) proportional to departures(o) x arrivals(d), no round trips), and computes the
-same statistics. H4 holds on the test split if the top 10% of pairs carry at least 50% of
-trips *and* more than under the null model. Stability across splits is reported as the
-Jaccard overlap of the top-100 corridors and the Spearman correlation of all pair counts.
+same statistics on 20 multinomial samples. H4 holds on the test split if the top 10% of
+pairs carry at least 50% of trips *and* more than every null sample. Stability across
+splits is reported as the Jaccard overlap of the top-100 corridors and the Spearman
+correlation of all pair counts.
+
+**Robustness: gravity null** (added after the first test-split evaluation; the verdict
+is unchanged). The independent null ignores distance: its trips average about 5 km,
+while transfer trips average under 1 km. Beating it therefore shows mostly that people
+ride short distances. A stronger null is a doubly constrained gravity model:
+
+```text
+T(o, d) = a(o) * b(d) * f(band(o, d))      (o != d)
+```
+
+* `a` and `b` make every station's departures and arrivals match the observed ones;
+* `f` is a step function of straight-line distance over 100 m bands up to 5 km (one
+  open band beyond), fitted on the learn split by tri-proportional fitting so the model
+  reproduces the learn trip-length distribution, then held fixed;
+* on validate and test only `a` and `b` are refitted, by iterative proportional fitting.
+
+The gravity null reproduces the test trip-length distribution (mean 0.98 km against
+0.96 km observed) and explains most of the concentration: the top 10% of pairs carry
+74% of its trips against 78% observed. The difference is largest among the busiest
+pairs (top 1%: 35% against 45%). These are specific corridors that carry more trips
+than station sizes and distance alone predict.
 
 ## FP-growth association rules
 
@@ -161,5 +199,9 @@ thresholds are reported. The rules provide a data-driven cross-check of H2 and H
   2023 cannot be placed on maps (their trips still count in city-level totals).
 * **Single weather station.** One station describes the whole city, and Taipei's
   rainfall can be local.
-* **Typhoons and events** (e.g. work and school suspensions) are not modelled
-  separately; the matching window and day-type matching absorb part of their effect.
+* **Typhoons and events.** Typhoon days stay in the main analyses; H3 reports a
+  sensitivity analysis without them. Other events (concerts, marathons, MRT
+  disruptions) are not modelled.
+* **Post-hoc checks.** The H3 typhoon sensitivity and the H4 gravity null were added
+  after the first test-split evaluation. They are reported next to the pre-registered
+  verdicts and do not change them.

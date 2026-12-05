@@ -18,8 +18,22 @@ Full numbers, intervals and figures: [`reports/FINDINGS.md`](reports/FINDINGS.md
 |---|---|---|
 | **H1** | Supported | 4 station types (office, residential, two-way residential, transit hub); ARI 0.93 between learned and test-period types, and 90% of stations keep their type |
 | **H2** | Supported | On workdays, AM trips end at office stations 32 pp more often than PM trips; PM trips end at residential stations 30 pp more often than AM trips (95% CIs exclude 0) |
-| **H3** | Supported | Rentals are 63% lower in rainy hours than in matched dry hours (95% CI -70% to -53%); a dry-vs-dry placebo shows -0.7% |
-| **H4** | Supported | The busiest 10% of station pairs carry 78% of trips, against 47% under an independent-ends null model |
+| **H3** | Supported | Rentals are 63% lower in rainy hours than in matched dry hours (95% CI -70% to -53%); a dry-vs-dry placebo shows -0.7%; without typhoon days the drop is 64% (CI -72% to -51%) |
+| **H4** | Supported | The busiest 10% of station pairs carry 78% of trips, against 47% under an independent-ends null model. A gravity null that keeps station sizes and trip lengths explains most of this (74%), but the busiest 1% of pairs still carry 45% of trips against 35% |
+
+Two robustness checks were added after the first test-split evaluation. They are
+reported next to the pre-registered verdicts and do not change them:
+
+* **H3 without typhoon days.** The estimate is repeated without the 26 days that had a
+  typhoon warning in effect, and without the one Taipei work-suspension day. The test
+  estimate barely moves. The validate estimate was inflated by that suspension day:
+  -56% without it, against -70% with it.
+* **H4 against a gravity null.** The independent-ends null implies 5 km trips, while
+  transfer trips average under 1 km. A distance-aware null, fitted on the learn split,
+  shows that most of the concentration comes from short trips between busy stations.
+  The rest comes from specific corridors.
+
+![Concentration over station pairs against two null models, and trip length](reports/figures/h4_lorenz.png)
 
 ![Station types: share of a station's trips by hour](reports/figures/h1_type_profiles.png)
 
@@ -33,8 +47,8 @@ browser).
 |---|---|---|
 | **H1** | Stations form a few stable usage types (office, campus, residential...). | k-means on hourly arrival/departure profiles; k chosen by cross-period stability |
 | **H2** | Morning riders head to offices and campuses; evening riders to homes. | AM vs PM destination-type shares with a workday bootstrap |
-| **H3** | Riding drops in rainy hours compared with similar dry hours. | Rainy hours matched to dry hours with the same hour, day type and season; placebo check |
-| **H4** | A few station-to-station trips carry a large share of all trips. | Top-k share, Gini and Lorenz curve against an independent-ends null model |
+| **H3** | Riding drops in rainy hours compared with similar dry hours. | Rainy hours matched to dry hours with the same hour, day type and season; placebo check; typhoon-day sensitivity |
+| **H4** | A few station-to-station trips carry a large share of all trips. | Top-k share, Gini and Lorenz curve against an independent-ends null and a gravity (size + distance) null |
 
 All four are fitted on **Jan-Jun** (learn), tuned on **Jul-Sep** (validate) and decided
 once on **Oct-Dec 2023** (test), with criteria fixed in
@@ -119,6 +133,8 @@ through pyarrow automatically; results are identical.
 configs/
   pipeline.toml            sources, splits, thresholds, Spark settings
   station_aliases.csv      curated renames (e.g. 營建署 -> 國土管理署)
+  typhoon_warnings.csv     CWA typhoon warnings of 2023 (H3 sensitivity)
+  work_suspensions.csv     Taipei work-suspension days (H3 sensitivity)
 data/
   manifest.json            provenance of every raw file (tracked)
   raw/ interim/ processed/ (not tracked; rebuilt by the pipeline)
@@ -134,7 +150,7 @@ src/youbike_patterns/
   config.py  layout.py     typed configuration and canonical file locations
   collect/                 1. downloaders, manifest, HTTP with retries
   cleanse/                 2. trips, station-name matching, weather, calendar
-  organize/                3-4. hour dimension, station dimension, joined trips
+  organize/                3-4. hour dimension (incl. typhoon days), stations, joined trips
   analysis/                5. Spark session, MapReduce, H1-H4, FP-growth, statistics
   visualization/           6. matplotlib figures, folium maps
   reporting.py             FINDINGS.md generator

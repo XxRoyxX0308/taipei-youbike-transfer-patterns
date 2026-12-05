@@ -2,7 +2,8 @@
 
 Outputs (``data/processed``):
 
-* ``hours.parquet``     one row per hour: weather, rain flags, day type, split, period
+* ``hours.parquet``     one row per hour: weather, rain flags, day type, split, period,
+                        typhoon and work-suspension flags
 * ``stations.parquet``  station attributes, name tags, 2023 trip-end volumes
 * ``trips/``            one row per trip with rent-hour context, partitioned by month
 """
@@ -19,6 +20,11 @@ import pyarrow.dataset as ds
 from youbike_patterns.config import Config
 from youbike_patterns.io import read_parquet, write_parquet
 from youbike_patterns.layout import DataLayout
+from youbike_patterns.organize.disruptions import (
+    load_typhoon_warnings,
+    load_work_suspension_days,
+    typhoon_days,
+)
 from youbike_patterns.organize.hours import build_hours
 from youbike_patterns.organize.stations import build_station_dimension
 
@@ -59,15 +65,21 @@ def organize(config: Config) -> None:
     layout = DataLayout(config.paths)
 
     hours = build_hours(
-        read_parquet(layout.interim_weather), read_parquet(layout.interim_calendar), config
+        read_parquet(layout.interim_weather),
+        read_parquet(layout.interim_calendar),
+        config,
+        typhoon_days=typhoon_days(load_typhoon_warnings(config.disruptions.typhoon_warnings)),
+        work_suspension_days=load_work_suspension_days(config.disruptions.work_suspensions),
     )
     write_parquet(hours, layout.hours)
     logger.info(
-        "Hours: %d (rainy %d, dry %d) by split %s",
+        "Hours: %d (rainy %d, dry %d) by split %s; typhoon days %d, work-suspension days %d",
         len(hours),
         int(hours["is_rainy"].sum()),
         int(hours["is_dry"].sum()),
         hours["split"].value_counts().to_dict(),
+        hours.loc[hours["is_typhoon_day"], "date"].nunique(),
+        hours.loc[hours["is_work_suspension_day"], "date"].nunique(),
     )
 
     stations = read_parquet(layout.interim_stations)

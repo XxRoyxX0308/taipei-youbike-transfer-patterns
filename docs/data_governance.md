@@ -12,6 +12,8 @@ licences recorded, and scripts and hashes kept in Git.
 | YouBike 2.0 stations, New Taipei City (live API) | New Taipei City Government | Open Government Data License v1.0 | [data.ntpc.gov.tw](https://data.ntpc.gov.tw/datasets/010e5b15-3823-4b20-b401-b1cf000550c5) |
 | Hourly observations, CWA station 466920 (Taipei) | Central Weather Administration | Open Government Data License v1.0 | [CODiS](https://codis.cwa.gov.tw/StationData) |
 | Government office calendar 2023 | Directorate-General of Personnel Administration | Open Government Data License v1.0 | [data.gov.tw/dataset/14718](https://data.gov.tw/dataset/14718) |
+| Typhoon warnings 2023 (issue and lift times, curated in `configs/typhoon_warnings.csv`) | Central Weather Administration | Open Government Data License v1.0 | [CWA typhoon database](https://rdc28.cwa.gov.tw/TDB/) |
+| Taipei work-suspension days (curated in `configs/work_suspensions.csv`) | Taipei City Government, as reported by the Central News Agency | Facts only; each row links its source | [CNA, 2 Aug 2023](https://www.cna.com.tw/news/ahel/202308025005.aspx) |
 
 The Open Government Data License v1.0 permits reuse, including commercial reuse, provided
 the source is attributed. This repository attributes each source here and in the README.
@@ -54,6 +56,8 @@ matching is quantified in `data/interim/cleansing_report.json`.
 
 * Source URLs, including the 12 pinned trip-file resource IDs, live in
   `configs/pipeline.toml`.
+* Hand-curated reference lists (station-name aliases, typhoon warnings,
+  work-suspension days) are CSV files in `configs/`, each row with its source.
 * All thresholds and the random seed are configuration values, versioned in Git.
 * Every derived file can be rebuilt from the raw files with `ybp cleanse`,
   `ybp organize`, `ybp analyze`, `ybp visualize` and `ybp report`.

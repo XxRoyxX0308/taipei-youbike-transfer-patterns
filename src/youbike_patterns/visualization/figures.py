@@ -296,40 +296,72 @@ def rain_effects(layout: DataLayout, breakdown: pd.DataFrame, metrics: dict) -> 
     save(fig, layout.figure("h3_rain_effect"))
 
 
-def lorenz(layout: DataLayout, curves: pd.DataFrame, metrics: dict, fraction: float) -> None:
-    test = curves[curves["split"] == "test"]
-    fig, ax = plt.subplots(figsize=(5.4, 4.2))
-    ax.plot([0, 1], [0, 1], color=MUTED, linewidth=1)
-    for color, (model, label) in zip(
-        SERIES,
-        (("observed", "Observed station pairs"), ("null_model", "Null model (independent ends)")),
-        strict=False,
-    ):
+# Colour follows the entity: observed trips first, then the null models in the order
+# they were introduced. Null models are dashed so the encoding never relies on hue alone.
+H4_MODELS = (
+    ("observed", "Observed station pairs", SERIES[0], "-"),
+    ("independent_null", "Null: independent ends", SERIES[1], "--"),
+    ("gravity_null", "Null: gravity (sizes + distance)", SERIES[2], "--"),
+)
+
+
+def _log_percent(value: float, _pos: int) -> str:
+    return f"{100 * value:g}%"
+
+
+def lorenz(
+    layout: DataLayout,
+    curves: pd.DataFrame,
+    bands: pd.DataFrame,
+    metrics: dict,
+    fraction: float,
+) -> None:
+    """Concentration over station pairs (left) and trip length (right), test split."""
+    test = curves[(curves["split"] == "test") & (curves["pair_share"] > 0)]
+    fig, (ax, ax_length) = plt.subplots(1, 2, figsize=(10.2, 4.2), gridspec_kw={"wspace": 0.3})
+    for model, label, color, style in H4_MODELS:
         part = test[test["model"] == model]
-        ax.plot(part["pair_share"], part["trip_share"], color=color, label=label)
-    observed = metrics["splits"]["test"]["observed"]["top_shares"][f"{fraction:g}"]
+        ax.plot(part["pair_share"], part["trip_share"], color=color, linestyle=style, label=label)
+    key = f"{fraction:g}"
+    test_metrics = metrics["splits"]["test"]
+    observed = test_metrics["observed"]["top_shares"][key]
+    nulls = {
+        model: values["top_shares"][key] for model, values in test_metrics["null_models"].items()
+    }
+    ax.axvline(fraction, color=MUTED, linewidth=1, zorder=0)
     ax.scatter(
         [fraction], [observed], s=40, color=SERIES[0], edgecolors="white", linewidths=2, zorder=3
     )
-    ax.annotate(
-        f"top {fraction:.0%} of pairs carry {observed:.0%} of trips",
-        (fraction, observed),
-        xytext=(10, -14),
-        textcoords="offset points",
-        color=INK,
-        fontsize=8.5,
-    )
-    ax.set_xlim(0, 1)
+    ax.set_xscale("log")
+    ax.set_xlim(1e-4, 1)
     ax.set_ylim(0, 1)
-    ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    ax.xaxis.set_major_formatter(FuncFormatter(_log_percent))
     ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
-    ax.set_xlabel("Share of station pairs (busiest first)")
+    ax.set_xlabel("Busiest share of station pairs (log scale)")
     ax.set_ylabel("Share of trips")
-    ax.legend(loc="lower right")
+    ax.legend(loc="upper left")
     titled(
         ax,
-        "H4: trips concentrate on few corridors",
-        "Lorenz curve of trips over station pairs, test split (Oct-Dec)",
+        "H4: busy pairs carry more than size and distance predict",
+        f"Test split; top {fraction:.0%} of pairs carry {observed:.0%} of trips "
+        f"(gravity null {nulls['gravity']:.0%}, independent {nulls['independent']:.0%})",
+    )
+
+    part = bands[(bands["split"] == "test") & np.isfinite(bands["band_end_km"])]
+    beyond = 1 - part["observed_share"].sum()
+    middle = (part["band_start_km"] + part["band_end_km"]) / 2
+    for model, label, color, style in H4_MODELS:
+        ax_length.plot(middle, part[f"{model}_share"], color=color, linestyle=style, label=label)
+    ax_length.set_xlim(0, part["band_end_km"].max())
+    ax_length.set_ylim(0, None)
+    ax_length.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    ax_length.set_xlabel("Straight-line distance between stations (km)")
+    ax_length.set_ylabel(f"Share of trips per {middle.diff().iloc[1]:g} km band")
+    titled(
+        ax_length,
+        "Only the gravity null rides as far as people do",
+        f"Distance decay fitted on learn, applied to test; {beyond:.1%} of trips are longer "
+        f"than {part['band_end_km'].max():g} km",
     )
     save(fig, layout.figure("h4_lorenz"))
 
@@ -399,6 +431,7 @@ def render_figures(config: Config) -> None:
     lorenz(
         layout,
         pd.read_csv(layout.table("h4_lorenz")),
+        pd.read_csv(layout.table("h4_distance_bands")),
         read_json(layout.metrics("h4_corridors")),
         config.corridors.top_pair_fraction,
     )

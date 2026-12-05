@@ -6,6 +6,8 @@ during that hour, including the rainy / dry flags used by the H3 analysis.
 
 from __future__ import annotations
 
+from collections.abc import Collection
+from datetime import date
 from itertools import pairwise
 
 import numpy as np
@@ -37,7 +39,14 @@ def rain_intensity_label(precipitation: pd.Series, bins_mm: tuple[float, ...]) -
     return binned.astype("object").where(binned.notna(), "")
 
 
-def build_hours(weather: pd.DataFrame, calendar: pd.DataFrame, config: Config) -> pd.DataFrame:
+def build_hours(
+    weather: pd.DataFrame,
+    calendar: pd.DataFrame,
+    config: Config,
+    typhoon_days: Collection[date] = (),
+    work_suspension_days: Collection[date] = (),
+) -> pd.DataFrame:
+    """One row per weather hour with calendar, split, rain and disruption context."""
     hours = weather.copy()
     hours["date"] = hours["hour_start"].dt.date
     hours["hour_of_day"] = hours["hour_start"].dt.hour.astype("int8")
@@ -53,6 +62,8 @@ def build_hours(weather: pd.DataFrame, calendar: pd.DataFrame, config: Config) -
     hours["is_day_off"] = hours["date"].map(day_off).astype(bool)
     hours["day_type"] = np.where(hours["is_day_off"], DAY_TYPE_DAY_OFF, DAY_TYPE_WORKDAY)
     hours["split"] = assign_split(hours["date"], config)
+    hours["is_typhoon_day"] = hours["date"].isin(set(typhoon_days))
+    hours["is_work_suspension_day"] = hours["date"].isin(set(work_suspension_days))
 
     settings = config.weather
     precipitation = hours["precipitation_mm"]

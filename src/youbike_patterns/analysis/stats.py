@@ -67,8 +67,16 @@ def top_share(values: np.ndarray, fraction: float) -> float:
 
 
 def lorenz_curve(values: np.ndarray, points: int = 400) -> pd.DataFrame:
-    """Cumulative share of trips vs. cumulative share of pairs (largest first)."""
+    """Cumulative share of trips vs. cumulative share of pairs (largest first).
+
+    Positions are spaced both linearly and geometrically, so the curve can be drawn on
+    a linear or a logarithmic pair axis.
+    """
     x = np.sort(np.asarray(values, dtype=float))[::-1]
     cumulative = np.concatenate([[0.0], np.cumsum(x) / x.sum()])
-    positions = np.linspace(0, len(x), points).round().astype(int)
+    positions = np.unique(
+        np.concatenate([np.linspace(0, len(x), points), np.geomspace(1, len(x), points)])
+        .round()
+        .astype(int)
+    )
     return pd.DataFrame({"pair_share": positions / len(x), "trip_share": cumulative[positions]})

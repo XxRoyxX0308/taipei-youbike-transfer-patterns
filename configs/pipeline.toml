@@ -109,6 +109,15 @@ rain_threshold_mm = 0.5
 # preceding `dry_buffer_hours` hours, so wet roads after rain do not count as dry.
 dry_buffer_hours = 2
 
+[disruptions]
+# Typhoon days stay in every main analysis (those were fixed before the test split was
+# examined); H3 repeats its estimate without them as a sensitivity analysis.
+# CWA sea and land typhoon warnings of the study year (local time), from the CWA
+# typhoon database. Any calendar day on which a warning was in effect is a typhoon day.
+typhoon_warnings = "configs/typhoon_warnings.csv"
+# Days on which Taipei City suspended work and classes because of a typhoon.
+work_suspensions = "configs/work_suspensions.csv"
+
 # --------------------------------------------------------------------------------------
 # 3. Organizing / splits
 # --------------------------------------------------------------------------------------
@@ -177,6 +186,14 @@ top_pair_fraction = 0.10
 min_top_share = 0.50
 reported_top_fractions = [0.001, 0.01, 0.05, 0.10, 0.20]
 stability_top_n = 100
+# Each null model is sampled this many times; "more than the null model" means more
+# than every sample.
+null_replicates = 20
+# Gravity null (robustness check added after the first test-split evaluation; it does
+# not change the verdict): distance decay is a step function over bands of
+# `distance_band_km` up to `max_band_km` (one open band beyond), fitted on learn.
+distance_band_km = 0.1
+max_band_km = 5.0
 
 [analysis.fpgrowth]
 min_support = 0.02

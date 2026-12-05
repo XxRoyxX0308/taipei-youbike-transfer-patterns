@@ -44,6 +44,22 @@ def test_calendar_and_split_labels(config: Config) -> None:
     assert hours["split"].tolist() == ["learn"] * 4 + ["validate"] * 2
 
 
+def test_typhoon_and_work_suspension_flags(config: Config) -> None:
+    hours = build_hours(
+        _weather([0.0] * 6),
+        _calendar(),
+        config,
+        typhoon_days={date(2023, 7, 1)},
+        work_suspension_days={date(2023, 6, 30)},
+    )
+    assert hours["is_typhoon_day"].tolist() == [False] * 4 + [True] * 2
+    assert hours["is_work_suspension_day"].tolist() == [True] * 4 + [False] * 2
+    # Without lists, no day is flagged.
+    plain = build_hours(_weather([0.0] * 6), _calendar(), config)
+    assert not plain["is_typhoon_day"].any()
+    assert not plain["is_work_suspension_day"].any()
+
+
 def test_rain_intensity_bins() -> None:
     labels = rain_intensity_label(pd.Series([0.0, 0.5, 1.9, 2.0, 7.0, 25.0]), (0.5, 2.0, 5.0, 10.0))
     assert labels.tolist() == ["", "0.5-2 mm", "0.5-2 mm", "2-5 mm", "5-10 mm", ">=10 mm"]

@@ -121,6 +121,14 @@ class WeatherSettings:
 
 
 @dataclass(frozen=True)
+class DisruptionSettings:
+    """Curated lists of typhoon warnings and work-suspension days (``configs/``)."""
+
+    typhoon_warnings: Path
+    work_suspensions: Path
+
+
+@dataclass(frozen=True)
 class Split:
     name: str
     start: date
@@ -177,6 +185,9 @@ class CorridorSettings:
     min_top_share: float
     reported_top_fractions: tuple[float, ...]
     stability_top_n: int
+    null_replicates: int
+    distance_band_km: float
+    max_band_km: float
 
 
 @dataclass(frozen=True)
@@ -208,6 +219,7 @@ class Config:
     http: HttpSettings
     cleansing: CleansingSettings
     weather: WeatherSettings
+    disruptions: DisruptionSettings
     splits: tuple[Split, ...]
     periods: Periods
     spark: SparkSettings
@@ -327,6 +339,10 @@ def load_config(path: str | Path | None = None, root: Path | None = None) -> Con
             rain_threshold_mm=float(raw["weather"]["rain_threshold_mm"]),
             dry_buffer_hours=int(raw["weather"]["dry_buffer_hours"]),
         ),
+        disruptions=DisruptionSettings(
+            typhoon_warnings=root / raw["disruptions"]["typhoon_warnings"],
+            work_suspensions=root / raw["disruptions"]["work_suspensions"],
+        ),
         splits=splits,
         periods=Periods(
             am_peak=tuple(raw["periods"]["am_peak"]),
@@ -356,6 +372,9 @@ def load_config(path: str | Path | None = None, root: Path | None = None) -> Con
             min_top_share=float(analysis["corridors"]["min_top_share"]),
             reported_top_fractions=tuple(analysis["corridors"]["reported_top_fractions"]),
             stability_top_n=int(analysis["corridors"]["stability_top_n"]),
+            null_replicates=int(analysis["corridors"]["null_replicates"]),
+            distance_band_km=float(analysis["corridors"]["distance_band_km"]),
+            max_band_km=float(analysis["corridors"]["max_band_km"]),
         ),
         fpgrowth=FPGrowthSettings(**analysis["fpgrowth"]),
         visualization=VisualizationSettings(

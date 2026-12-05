@@ -55,6 +55,8 @@ coverage.
 | `is_rainy` | precipitation >= 0.5 mm |
 | `is_dry` | no rain or trace in this hour and the 2 hours before |
 | `rain_intensity` | `0.5-2 mm`, `2-5 mm`, `5-10 mm`, `>=10 mm`, or empty |
+| `is_typhoon_day` | a CWA sea or land typhoon warning was in effect at some time that day |
+| `is_work_suspension_day` | Taipei City suspended work and classes that day |
 
 **`trips/month=YYYY-MM/part-0.parquet`**: interim trips joined with the rent-hour
 context (`split`, `day_type`, `period`, `hour_of_day`, `precipitation_mm`, `is_rainy`,

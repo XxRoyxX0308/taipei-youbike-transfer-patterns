@@ -55,5 +55,86 @@
       }
     }
   },
+  "sensitivity": {
+    "note": "added after the first test-split evaluation; reported next to the pre-registered verdict, which it does not change",
+    "scenarios": {
+      "without_work_suspension_days": {
+        "excluded_days": {
+          "learn": 0,
+          "validate": 1,
+          "test": 0
+        },
+        "splits": {
+          "learn": {
+            "rainy_hours": 167,
+            "rainy_days": 50,
+            "mean_rentals_rainy": 603.7125748502993,
+            "mean_rentals_matched_dry": 1436.7057862810293,
+            "change": -0.6410229416318878,
+            "ci_low": -0.6848567552870358,
+            "ci_high": -0.5898478184936516
+          },
+          "validate": {
+            "rainy_hours": 118,
+            "rainy_days": 36,
+            "mean_rentals_rainy": 513.2627118644068,
+            "mean_rentals_matched_dry": 1019.1118673796018,
+            "change": -0.5572233605337964,
+            "ci_low": -0.6255477815430646,
+            "ci_high": -0.47141087008464083
+          },
+          "test": {
+            "rainy_hours": 96,
+            "rainy_days": 21,
+            "mean_rentals_rainy": 449.59375,
+            "mean_rentals_matched_dry": 1061.2293450286097,
+            "change": -0.6256752928619038,
+            "ci_low": -0.700070632095837,
+            "ci_high": -0.5277453318896905
+          }
+        }
+      },
+      "without_typhoon_days": {
+        "excluded_days": {
+          "learn": 3,
+          "validate": 18,
+          "test": 5
+        },
+        "splits": {
+          "learn": {
+            "rainy_hours": 157,
+            "rainy_days": 48,
+            "mean_rentals_rainy": 592.9235668789809,
+            "mean_rentals_matched_dry": 1430.3586168352913,
+            "change": -0.6453879442686582,
+            "ci_low": -0.6889815850782158,
+            "ci_high": -0.591665793885983
+          },
+          "validate": {
+            "rainy_hours": 72,
+            "rainy_days": 26,
+            "mean_rentals_rainy": 535.4861111111111,
+            "mean_rentals_matched_dry": 1080.2899845524846,
+            "change": -0.5768898690461911,
+            "ci_low": -0.6650891016111887,
+            "ci_high": -0.446904093499403
+          },
+          "test": {
+            "rainy_hours": 72,
+            "rainy_days": 17,
+            "mean_rentals_rainy": 437.0833333333333,
+            "mean_rentals_matched_dry": 1038.99760625404,
+            "change": -0.6360226565812384,
+            "ci_low": -0.7180735972682715,
+            "ci_high": -0.508106585586074
+          }
+        }
+      }
+    },
+    "test_upper_bound_below_zero": {
+      "without_work_suspension_days": true,
+      "without_typhoon_days": true
+    }
+  },
   "verdict": "supported"
 }

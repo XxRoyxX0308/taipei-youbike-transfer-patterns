@@ -7,7 +7,17 @@ import pandas as pd
 import pytest
 
 from youbike_patterns.analysis.commute import share_difference
-from youbike_patterns.analysis.corridors import jaccard, null_model_sample, pair_counts
+from youbike_patterns.analysis.corridors import (
+    distance_band_edges,
+    fit_gravity,
+    haversine_km,
+    independent_null,
+    jaccard,
+    null_samples,
+    pair_counts,
+    summarise_null,
+    trip_table,
+)
 from youbike_patterns.analysis.rain import match_controls, percent_change
 from youbike_patterns.analysis.rules import score_rules
 from youbike_patterns.analysis.station_types import (
@@ -158,7 +168,22 @@ def test_match_controls_uses_same_hour_day_type_and_window() -> None:
 # ---- H4 -------------------------------------------------------------------------------
 
 
-def test_pair_counts_and_null_model() -> None:
+def _pairs(rows: dict[tuple[str, str], int], dtype: str = "int64") -> pd.Series:
+    return pd.Series(
+        np.array(list(rows.values()), dtype=dtype),
+        index=pd.MultiIndex.from_tuples(list(rows), names=["origin_id", "dest_id"]),
+    )
+
+
+# Four stations on a line, about 0.5 km apart (0.0045 degrees of latitude).
+COORDINATES = pd.DataFrame(
+    {"latitude": [25.0, 25.0045, 25.009, 25.0135], "longitude": 121.5},
+    index=pd.Index(["A", "B", "C", "D"], name="station_id"),
+)
+EDGES = distance_band_edges(0.6, 1.2)  # bands: < 0.6 km, 0.6-1.2 km, >= 1.2 km
+
+
+def test_pair_counts_drop_round_trips() -> None:
     od = pd.DataFrame(
         {
             "split": "test",
@@ -169,30 +194,88 @@ def test_pair_counts_and_null_model() -> None:
             "trips": [10, 5, 3, 2, 4],
         }
     )
-    counts = pair_counts(od, "test")
-    assert counts.to_dict() == {("A", "B"): 15, ("B", "C"): 3, ("C", "A"): 2}
-    sample = null_model_sample(counts, seed=0)
+    assert pair_counts(od, "test").to_dict() == {("A", "B"): 15, ("B", "C"): 3, ("C", "A"): 2}
+
+
+def test_haversine_and_distance_bands() -> None:
+    # One degree of latitude is about 111.2 km.
+    assert haversine_km(25.0, 121.5, 26.0, 121.5) == pytest.approx(111.19, abs=0.01)
+    np.testing.assert_allclose(EDGES, [0.0, 0.6, 1.2, np.inf])
+    with pytest.raises(ValueError, match="multiple"):
+        distance_band_edges(0.3, 1.0)
+
+
+def test_trip_table_places_counts_and_excludes_the_diagonal() -> None:
+    table = trip_table(_pairs({("A", "B"): 7, ("C", "A"): 2}), COORDINATES, EDGES)
+    assert list(table.stations) == ["A", "B", "C"]
+    assert table.observed[0, 1] == 7
+    assert table.observed[2, 0] == 2
+    assert (np.diag(table.band) == -1).all()
+    assert table.band[0, 1] == 0  # A-B is about 0.5 km
+    assert table.band[0, 2] == 1  # A-C is about 1.0 km
+    with pytest.raises(ValueError, match="Same-station"):
+        trip_table(_pairs({("A", "A"): 1}), COORDINATES, EDGES)
+    with pytest.raises(ValueError, match="lack coordinates"):
+        trip_table(_pairs({("A", "Z"): 1}), COORDINATES, EDGES)
+
+
+def test_independent_null_keeps_trips_and_never_assigns_round_trips() -> None:
+    table = trip_table(_pairs({("A", "B"): 100, ("B", "A"): 100}), COORDINATES, EDGES)
+    expected = independent_null(table)
+    assert expected.sum() == pytest.approx(200)
+    assert np.diag(expected).sum() == 0
+    (sample,) = null_samples(expected, table.trips, 1, np.random.default_rng(0))
+    assert sample.sum() == 200
+    assert len(sample) == 2  # only A->B and B->A are possible
+
+
+def test_independent_null_handles_counts_beyond_int32_products() -> None:
+    # 100,000 x 100,000 overflows int32; the probabilities must still be valid.
+    counts = _pairs({("A", "B"): 100_000, ("B", "A"): 100_000, ("A", "C"): 1}, "int32")
+    table = trip_table(counts, COORDINATES, EDGES)
+    (sample,) = null_samples(independent_null(table), table.trips, 1, np.random.default_rng(2))
     assert sample.sum() == counts.sum()
 
 
-def test_null_model_never_assigns_round_trips() -> None:
-    counts = pd.Series(
-        [100, 100],
-        index=pd.MultiIndex.from_tuples([("A", "B"), ("B", "A")], names=["origin_id", "dest_id"]),
+def test_gravity_fit_reproduces_station_margins_and_trip_lengths() -> None:
+    counts = _pairs(
+        {
+            ("A", "B"): 40,
+            ("B", "A"): 30,
+            ("B", "C"): 25,
+            ("C", "D"): 20,
+            ("A", "C"): 6,
+            ("D", "B"): 5,
+            ("A", "D"): 2,
+        }
     )
-    # Only A->B and B->A are possible once the diagonal is removed.
-    assert len(null_model_sample(counts, seed=1)) == 2
+    table = trip_table(counts, COORDINATES, EDGES)
+    fit = fit_gravity(table, tolerance=1e-9)
+    np.testing.assert_allclose(fit.expected.sum(axis=1), table.departures, rtol=1e-6)
+    np.testing.assert_allclose(fit.expected.sum(axis=0), table.arrivals, rtol=1e-6)
+    np.testing.assert_allclose(
+        table.band_totals(fit.expected), table.band_totals(table.observed), rtol=1e-6
+    )
+    assert np.diag(fit.expected).sum() == 0
+    assert fit.deterrence.max() == pytest.approx(1.0)
+    assert fit.deterrence[0] > fit.deterrence[1]  # short trips are favoured
 
 
-def test_null_model_handles_counts_beyond_int32_products() -> None:
-    # 100,000 x 100,000 overflows int32; the probabilities must still be valid.
-    counts = pd.Series(
-        np.array([100_000, 100_000, 1], dtype="int32"),
-        index=pd.MultiIndex.from_tuples(
-            [("A", "B"), ("B", "A"), ("A", "C")], names=["origin_id", "dest_id"]
-        ),
-    )
-    assert null_model_sample(counts, seed=2).sum() == counts.sum()
+def test_gravity_with_fixed_deterrence_only_fits_margins() -> None:
+    table = trip_table(_pairs({("A", "B"): 10, ("B", "C"): 10, ("C", "A"): 10}), COORDINATES, EDGES)
+    deterrence = np.array([1.0, 0.5, 0.25])
+    fit = fit_gravity(table, deterrence, tolerance=1e-9)
+    np.testing.assert_allclose(fit.deterrence, deterrence)
+    np.testing.assert_allclose(fit.expected.sum(axis=1), table.departures, rtol=1e-6)
+    np.testing.assert_allclose(fit.expected.sum(axis=0), table.arrivals, rtol=1e-6)
+
+
+def test_summarise_null_reports_mean_and_range() -> None:
+    samples = [np.array([8, 1, 1]), np.array([6, 2, 2])]
+    summary = summarise_null(samples, (0.3,))
+    assert summary["replicates"] == 2
+    assert summary["top_shares"]["0.3"] == pytest.approx(0.7)
+    assert summary["top_share_range"]["0.3"] == pytest.approx([0.6, 0.8])
 
 
 def test_jaccard() -> None:
