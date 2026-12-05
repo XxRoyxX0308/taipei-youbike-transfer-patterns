@@ -172,31 +172,22 @@ def test_trips_lost_to_station_level_jobs_recorded(d):
     assert (p["origin_id_null"], p["dest_id_null"]) == (30_736, 98_288)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="FINDING NAME-2: unmatched trips are dropped from "
-    "station-level jobs without being reported",
-)
 def test_cleansing_report_discloses_both_ends_and_unmatched_trips():
+    """FINDING NAME-2, fixed in 809ecc7: the report must state the both-ends match rate
+    and the trips with an unmatched end (skipped by analysis/mappers.py)."""
     import json
 
     rep = json.loads(
         (r_data.ROOT / "data" / "interim" / "cleansing_report.json").read_text("utf-8")
     )
-    keys: list[str] = []
-
-    def walk(o):
-        if isinstance(o, dict):
-            for k, v in o.items():
-                keys.append(k)
-                walk(v)
-        elif isinstance(o, list):
-            for v in o:
-                walk(v)
-
-    walk(rep)
-    assert any("both_ends" in k for k in keys)
-    assert any("unmatched_trip" in k for k in keys)
+    m = rep["station_matching"]
+    kept = rep["totals"]["rows_kept"]
+    assert kept == 7_386_834
+    assert m["unmatched_trips"] == {"origin": 30_736, "destination": 98_288, "either_end": 127_383}
+    assert m["both_ends_match_rate"] == pytest.approx(1 - 127_383 / 7_386_834, abs=1e-6)
+    assert m["both_ends_match_rate"] == pytest.approx(
+        1 - m["unmatched_trips"]["either_end"] / kept, abs=1e-6
+    )
 
 
 # ---------------------------------------------------------------- f. day type
