@@ -62,7 +62,7 @@ About 4,500 lines of Python in `src/youbike_patterns/`, 13 unit-test files, 3 do
 | 1 Collect (12 CSVs, station list, weather, each with date and hash) | **PARTIAL** | Trips, weather and calendar are pinned and hashed (`pipeline.toml:33-45`, `collect/manifest.py`). The station list is a **live 2026 feed** (`collect/stations.py:3-5`), so its hash changes every run: re-running `collect` on 2026-12-06 gave a different hash and 3,459 stations. No 2023 snapshot is used, although the v3 proposal names the Wayback 2023-10-07 snapshot. |
 | 2 Cleanse: broken names | DONE | `cleanse/station_names.py:115-121` (`?` wildcard), aliases CSV |
 | 2 Cleanse: return hour = rent hour + duration | DONE (with documented +30 min) | `cleanse/trips.py:112-117`. `return_time` is read only for an audit statistic (`:157-162`) |
-| 2 Cleanse: flag duplicates | **MISSING / WRONG** | No duplicate detection anywhere in `cleanse/` (grep "duplic"). 16,699 exact duplicates remain in every downstream table |
+| 2 Cleanse: flag duplicates | **MISSING** (flagging) | No duplicate detection anywhere in `cleanse/` (grep "duplic"). 16,699 exact duplicates stay in every table. The audit shows they are consistent with chance collisions (02 DATA-2), so keeping them is defensible, but it is not reported |
 | 2 Cleanse: odd durations | DONE | `cleanse/trips.py:143-148`, counted in the report |
 | 2 Cleanse: match names to station list | PARTIAL | Only the per-trip-end rate is reported (`cleanse/runner.py:114-136`). The both-ends rate and the trips lost from station-level analyses are not reported, and unmatched ends are skipped silently in `analysis/mappers.py:35-52` |
 | 3 Organize/store: Parquet trips, stations, weather | DONE | `organize/runner.py`, Hive-partitioned by month |
@@ -77,7 +77,7 @@ About 4,500 lines of Python in `src/youbike_patterns/`, 13 unit-test files, 3 do
 
 ## 4. Missing compared with the team brief
 
-1. Duplicate flagging and removal.
+1. Duplicate flagging (the evidence supports keeping them, but the count must be reported).
 2. Both-ends match rate; accounting of trips dropped from station-level work.
 3. A DataFrame `groupBy` equivalent of the MapReduce job, checked row by row against the RDD result and pandas.
 4. H1: a null reference (hour-shuffled profiles, random labels), the gap statistic, a Ward check, seed sensitivity and NMI.
@@ -95,7 +95,7 @@ Source of truth: the submitted one-page PDF (`113590032_YouBike_Proposal_OnePage
 |---|---|---|---|---|---|---|
 | D1 | Split | Jan–Jun / Jul–Sep / Oct–Dec | Same | **Same** (`pipeline.toml:126-128`) | See §6 | Only if we change it |
 | D2 | Return hour | rent hour + duration | rent hour + duration, spread over possible hours | floor(rent hour + **30 min** + duration) | Repo. The rent minute is unknown, and the mid-hour assumption is unbiased. This is documented in `docs/methodology.md:34-44` | Yes, one sentence |
-| D3 | Duplicates | not mentioned | report them, run with and without | **ignored** | v3. 16,699 rows are counted twice | Yes |
+| D3 | Duplicates | not mentioned | report them, run with and without | **ignored** | Keep them and report them: they look like chance collisions (02 DATA-2), and removing them moves H3 by < 0.001 | Yes |
 | D4 | Too-long trips | not mentioned | flag > 4 h, report with and without | drop > 6 h | Either works if fixed in advance. The repo's choice is documented | Yes, one sentence |
 | D5 | Station list | YouBike 2.0 station lists | Wayback 2023-10-07 first, then current feeds | current 2026 feeds only | v3, for reproducibility and for 2023 names | Yes |
 | D6 | Weather | CWA 466920 | NCHU mirror of CODiS, h+1 alignment | CODiS JSON API, h+1 alignment (`cleanse/weather.py:46-47`) | Equivalent if the values match (checked in 02) | No |

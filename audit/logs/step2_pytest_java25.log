@@ -1,0 +1,6 @@
+........................................................................ [ 93%]
+.....                                                                    [100%]
+77 passed in 34.21s
+SUCCESS: The process with PID 52684 (child process of PID 53172) has been terminated.
+SUCCESS: The process with PID 53172 (child process of PID 22128) has been terminated.
+SUCCESS: The process with PID 22128 (child process of PID 53084) has been terminated.

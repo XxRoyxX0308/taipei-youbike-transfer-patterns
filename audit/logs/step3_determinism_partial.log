@@ -1,0 +1,37 @@
+SAME [run2] interim/calendar.parquet
+SAME [run2] interim/cleansing_report.json
+SAME [run2] interim/station_name_map.csv
+SAME [run2] interim/stations.parquet
+SAME [run2] interim/trips\month=2023-01\from-2023-01.parquet
+SAME [run2] interim/trips\month=2023-02\from-2023-02.parquet
+SAME [run2] interim/trips\month=2023-03\from-2023-03.parquet
+SAME [run2] interim/trips\month=2023-04\from-2023-04.parquet
+SAME [run2] interim/trips\month=2023-05\from-2023-05.parquet
+SAME [run2] interim/trips\month=2023-06\from-2023-06.parquet
+SAME [run2] interim/trips\month=2023-07\from-2023-07.parquet
+SAME [run2] interim/trips\month=2023-08\from-2023-08.parquet
+SAME [run2] interim/trips\month=2023-09\from-2023-09.parquet
+SAME [run2] interim/trips\month=2023-10\from-2023-10.parquet
+SAME [run2] interim/trips\month=2023-11\from-2023-11.parquet
+SAME [run2] interim/trips\month=2023-12\from-2023-12.parquet
+SAME [run2] interim/weather_hourly.parquet
+SAME [STALE(run1-era file, not rewritten)] processed/counts\daily_destinations.parquet
+SAME [STALE(run1-era file, not rewritten)] processed/counts\hourly_rentals.parquet
+SAME [STALE(run1-era file, not rewritten)] processed/counts\od_pairs.parquet
+SAME [STALE(run1-era file, not rewritten)] processed/counts\station_hour.parquet
+SAME [run2] processed/hours.parquet
+SAME [STALE(run1-era file, not rewritten)] processed/station_types.parquet
+SAME [run2] processed/stations.parquet
+SAME [run2] processed/trips\month=2023-01\part-0.parquet
+SAME [run2] processed/trips\month=2023-02\part-0.parquet
+SAME [run2] processed/trips\month=2023-03\part-0.parquet
+SAME [run2] processed/trips\month=2023-04\part-0.parquet
+SAME [run2] processed/trips\month=2023-05\part-0.parquet
+SAME [run2] processed/trips\month=2023-06\part-0.parquet
+SAME [run2] processed/trips\month=2023-07\part-0.parquet
+SAME [run2] processed/trips\month=2023-08\part-0.parquet
+SAME [run2] processed/trips\month=2023-09\part-0.parquet
+SAME [run2] processed/trips\month=2023-10\part-0.parquet
+SAME [run2] processed/trips\month=2023-11\part-0.parquet
+SAME [run2] processed/trips\month=2023-12\part-0.parquet
+same=36 diff=0 missing=0

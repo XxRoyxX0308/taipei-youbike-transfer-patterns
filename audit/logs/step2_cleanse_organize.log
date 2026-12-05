@@ -1,0 +1,40 @@
+2026-12-06 04:54:50 | INFO    | youbike_patterns.cleanse.runner | Stations: 3459 ({'Taipei City': 1826, 'New Taipei City': 1633})
+2026-12-06 04:54:50 | INFO    | youbike_patterns.cleanse.runner | Weather: 8760 hours, 0 missing
+2026-12-06 04:54:50 | INFO    | youbike_patterns.cleanse.runner | Calendar: 365 days, 116 days off
+2026-12-06 04:54:57 | INFO    | youbike_patterns.cleanse.runner | youbike_transfer_2023-01.csv: 593616 read, 593490 kept, dropped {'too_short': 12, 'too_long': 114}
+2026-12-06 04:55:04 | INFO    | youbike_patterns.cleanse.runner | youbike_transfer_2023-02.csv: 643304 read, 643160 kept, dropped {'too_short': 13, 'too_long': 131}
+2026-12-06 04:55:12 | INFO    | youbike_patterns.cleanse.runner | youbike_transfer_2023-03.csv: 736321 read, 736161 kept, dropped {'too_short': 13, 'too_long': 147}
+2026-12-06 04:55:20 | INFO    | youbike_patterns.cleanse.runner | youbike_transfer_2023-04.csv: 725241 read, 725045 kept, dropped {'too_short': 16, 'too_long': 180}
+2026-12-06 04:55:28 | INFO    | youbike_patterns.cleanse.runner | youbike_transfer_2023-05.csv: 809291 read, 809102 kept, dropped {'too_short': 57, 'too_long': 132}
+2026-12-06 04:55:36 | INFO    | youbike_patterns.cleanse.runner | youbike_transfer_2023-06.csv: 737985 read, 737855 kept, dropped {'too_short': 16, 'too_long': 114}
+2026-12-06 04:55:40 | INFO    | youbike_patterns.cleanse.runner | youbike_transfer_2023-07.csv: 533900 read, 533773 kept, dropped {'missing_field': 1, 'too_short': 16, 'too_long': 110}
+2026-12-06 04:55:44 | INFO    | youbike_patterns.cleanse.runner | youbike_transfer_2023-08.csv: 505654 read, 505525 kept, dropped {'missing_field': 2, 'too_short': 10, 'too_long': 117}
+2026-12-06 04:55:50 | INFO    | youbike_patterns.cleanse.runner | youbike_transfer_2023-09.csv: 523099 read, 522985 kept, dropped {'missing_field': 4, 'too_short': 6, 'too_long': 104}
+2026-12-06 04:55:54 | INFO    | youbike_patterns.cleanse.runner | youbike_transfer_2023-10.csv: 516217 read, 516104 kept, dropped {'too_short': 12, 'too_long': 101}
+2026-12-06 04:56:00 | INFO    | youbike_patterns.cleanse.runner | youbike_transfer_2023-11.csv: 545662 read, 545543 kept, dropped {'too_short': 8, 'too_long': 111}
+2026-12-06 04:56:06 | INFO    | youbike_patterns.cleanse.runner | youbike_transfer_2023-12.csv: 518189 read, 518091 kept, dropped {'too_short': 6, 'too_long': 92}
+2026-12-06 04:56:06 | INFO    | youbike_patterns.cleanse.runner | Trips kept: 7386834 of 7388479; trip ends matched to a station: 99.13%
+2026-12-06 04:56:06 | INFO    | youbike_patterns | `cleanse` finished in 77.4 s
+
+real	1m17.759s
+user	0m0.000s
+sys	0m0.015s
+2026-12-06 04:56:08 | INFO    | youbike_patterns.organize.runner | Hours: 8760 (rainy 532, dry 6788) by split {'learn': 4344, 'validate': 2208, 'test': 2208}; typhoon days 26, work-suspension days 1
+2026-12-06 04:56:10 | INFO    | youbike_patterns.organize.runner | 2023-01: 593490 trips
+2026-12-06 04:56:11 | INFO    | youbike_patterns.organize.runner | 2023-02: 643160 trips
+2026-12-06 04:56:13 | INFO    | youbike_patterns.organize.runner | 2023-03: 736161 trips
+2026-12-06 04:56:15 | INFO    | youbike_patterns.organize.runner | 2023-04: 725045 trips
+2026-12-06 04:56:17 | INFO    | youbike_patterns.organize.runner | 2023-05: 809102 trips
+2026-12-06 04:56:18 | INFO    | youbike_patterns.organize.runner | 2023-06: 737855 trips
+2026-12-06 04:56:20 | INFO    | youbike_patterns.organize.runner | 2023-07: 533773 trips
+2026-12-06 04:56:21 | INFO    | youbike_patterns.organize.runner | 2023-08: 505525 trips
+2026-12-06 04:56:22 | INFO    | youbike_patterns.organize.runner | 2023-09: 522985 trips
+2026-12-06 04:56:24 | INFO    | youbike_patterns.organize.runner | 2023-10: 516104 trips
+2026-12-06 04:56:25 | INFO    | youbike_patterns.organize.runner | 2023-11: 545543 trips
+2026-12-06 04:56:26 | INFO    | youbike_patterns.organize.runner | 2023-12: 518091 trips
+2026-12-06 04:56:26 | INFO    | youbike_patterns.organize.runner | Organised 7386834 trips; 2263 of 3459 listed stations were used in 2023
+2026-12-06 04:56:26 | INFO    | youbike_patterns | `organize` finished in 19.5 s
+
+real	0m19.801s
+user	0m0.000s
+sys	0m0.015s
