@@ -1,0 +1,1679 @@
+{
+ "months": {
+  "2023-01": {
+   "rows": 593616,
+   "null_any_field": 0,
+   "exact_dup_rows": 1611,
+   "unique_rows": 592005,
+   "dup_same_station_share": 0.017381,
+   "all_same_station_share": 0.040622,
+   "adjacent_diff0": 1611,
+   "adjacent_diff1": 2788,
+   "adjacent_diff2": 2904,
+   "pairs_diff0": 1630,
+   "pairs_diff0_file_adjacent": 247,
+   "pairs_diff0_median_row_gap": 280.0,
+   "pairs_diff1": 2868,
+   "pairs_diff1_file_adjacent": 449,
+   "pairs_diff1_median_row_gap": 261.5,
+   "dur_unparseable": 0,
+   "dur_null": 0,
+   "dur_zero": 0,
+   "dur_negative_text": 0,
+   "dur_lt30": 12,
+   "dur_lt60_same_station": 0,
+   "dur_30_60_same_station": 0,
+   "dur_gt4h": 619,
+   "dur_gt6h": 114,
+   "dur_gt24h": 0,
+   "same_station_trips": 24114,
+   "return_time_eq_rent_time_str": 1.0,
+   "return_time_eq_rent_time_parsed": 1.0,
+   "rent_time_not_on_hour": 0,
+   "rent_date_mismatch": 0,
+   "wrong_offset": 0,
+   "rent_outside_2023": 0,
+   "rent_outside_file_month": 0,
+   "expected_kept": 593490,
+   "expected_kept_dedup": 591879,
+   "dups_among_kept": 1611,
+   "ret30_after_rent_hour_share": 0.085466,
+   "ret0_after_rent_hour_share": 0.034594,
+   "ret30_ne_ret0": 37112,
+   "cross_midnight_ret30": 530,
+   "cross_midnight_ret0": 163,
+   "into_2024_ret30": 0,
+   "into_2024_ret0": 0,
+   "kept_rent_names": 1235,
+   "kept_return_names": 1784,
+   "kept_all_names": 1784,
+   "match_rent_side": 0.990745,
+   "match_return_side": 0.976197,
+   "match_trip_ends": 0.983471,
+   "match_both_ends": 0.967873,
+   "raw_rent_stations": 1235,
+   "raw_all_names": 1784
+  },
+  "2023-02": {
+   "rows": 643304,
+   "null_any_field": 0,
+   "exact_dup_rows": 1805,
+   "unique_rows": 641499,
+   "dup_same_station_share": 0.009418,
+   "all_same_station_share": 0.036446,
+   "adjacent_diff0": 1805,
+   "adjacent_diff1": 3452,
+   "adjacent_diff2": 3221,
+   "pairs_diff0": 1822,
+   "pairs_diff0_file_adjacent": 219,
+   "pairs_diff0_median_row_gap": 515.5,
+   "pairs_diff1": 3573,
+   "pairs_diff1_file_adjacent": 445,
+   "pairs_diff1_median_row_gap": 404.0,
+   "dur_unparseable": 0,
+   "dur_null": 0,
+   "dur_zero": 0,
+   "dur_negative_text": 0,
+   "dur_lt30": 13,
+   "dur_lt60_same_station": 0,
+   "dur_30_60_same_station": 0,
+   "dur_gt4h": 655,
+   "dur_gt6h": 131,
+   "dur_gt24h": 3,
+   "same_station_trips": 23446,
+   "return_time_eq_rent_time_str": 1.0,
+   "return_time_eq_rent_time_parsed": 1.0,
+   "rent_time_not_on_hour": 0,
+   "rent_date_mismatch": 0,
+   "wrong_offset": 0,
+   "rent_outside_2023": 0,
+   "rent_outside_file_month": 0,
+   "expected_kept": 643160,
+   "expected_kept_dedup": 641355,
+   "dups_among_kept": 1805,
+   "ret30_after_rent_hour_share": 0.077648,
+   "ret0_after_rent_hour_share": 0.031252,
+   "ret30_ne_ret0": 36884,
+   "cross_midnight_ret30": 561,
+   "cross_midnight_ret0": 144,
+   "into_2024_ret30": 0,
+   "into_2024_ret0": 0,
+   "kept_rent_names": 1247,
+   "kept_return_names": 1813,
+   "kept_all_names": 1813,
+   "match_rent_side": 0.991204,
+   "match_return_side": 0.976157,
+   "match_trip_ends": 0.983681,
+   "match_both_ends": 0.968297,
+   "raw_rent_stations": 1247,
+   "raw_all_names": 1813
+  },
+  "2023-03": {
+   "rows": 736321,
+   "null_any_field": 0,
+   "exact_dup_rows": 1868,
+   "unique_rows": 734453,
+   "dup_same_station_share": 0.012848,
+   "all_same_station_share": 0.033274,
+   "adjacent_diff0": 1868,
+   "adjacent_diff1": 3587,
+   "adjacent_diff2": 3486,
+   "pairs_diff0": 1896,
+   "pairs_diff0_file_adjacent": 194,
+   "pairs_diff0_median_row_gap": 409.0,
+   "pairs_diff1": 3724,
+   "pairs_diff1_file_adjacent": 349,
+   "pairs_diff1_median_row_gap": 446.5,
+   "dur_unparseable": 0,
+   "dur_null": 0,
+   "dur_zero": 0,
+   "dur_negative_text": 0,
+   "dur_lt30": 13,
+   "dur_lt60_same_station": 0,
+   "dur_30_60_same_station": 0,
+   "dur_gt4h": 827,
+   "dur_gt6h": 147,
+   "dur_gt24h": 7,
+   "same_station_trips": 24500,
+   "return_time_eq_rent_time_str": 1.0,
+   "return_time_eq_rent_time_parsed": 1.0,
+   "rent_time_not_on_hour": 0,
+   "rent_date_mismatch": 0,
+   "wrong_offset": 0,
+   "rent_outside_2023": 0,
+   "rent_outside_file_month": 0,
+   "expected_kept": 736161,
+   "expected_kept_dedup": 734293,
+   "dups_among_kept": 1868,
+   "ret30_after_rent_hour_share": 0.07558,
+   "ret0_after_rent_hour_share": 0.030671,
+   "ret30_ne_ret0": 40922,
+   "cross_midnight_ret30": 522,
+   "cross_midnight_ret0": 156,
+   "into_2024_ret30": 0,
+   "into_2024_ret0": 0,
+   "kept_rent_names": 1274,
+   "kept_return_names": 1857,
+   "kept_all_names": 1857,
+   "match_rent_side": 0.991878,
+   "match_return_side": 0.977327,
+   "match_trip_ends": 0.984603,
+   "match_both_ends": 0.970015,
+   "raw_rent_stations": 1274,
+   "raw_all_names": 1858
+  },
+  "2023-04": {
+   "rows": 725241,
+   "null_any_field": 0,
+   "exact_dup_rows": 1952,
+   "unique_rows": 723289,
+   "dup_same_station_share": 0.007684,
+   "all_same_station_share": 0.034947,
+   "adjacent_diff0": 1952,
+   "adjacent_diff1": 3748,
+   "adjacent_diff2": 3660,
+   "pairs_diff0": 1984,
+   "pairs_diff0_file_adjacent": 287,
+   "pairs_diff0_median_row_gap": 401.5,
+   "pairs_diff1": 3875,
+   "pairs_diff1_file_adjacent": 452,
+   "pairs_diff1_median_row_gap": 542.0,
+   "dur_unparseable": 0,
+   "dur_null": 0,
+   "dur_zero": 0,
+   "dur_negative_text": 0,
+   "dur_lt30": 16,
+   "dur_lt60_same_station": 0,
+   "dur_30_60_same_station": 0,
+   "dur_gt4h": 1114,
+   "dur_gt6h": 180,
+   "dur_gt24h": 5,
+   "same_station_trips": 25345,
+   "return_time_eq_rent_time_str": 1.0,
+   "return_time_eq_rent_time_parsed": 1.0,
+   "rent_time_not_on_hour": 0,
+   "rent_date_mismatch": 0,
+   "wrong_offset": 0,
+   "rent_outside_2023": 0,
+   "rent_outside_file_month": 0,
+   "expected_kept": 725045,
+   "expected_kept_dedup": 723093,
+   "dups_among_kept": 1952,
+   "ret30_after_rent_hour_share": 0.081716,
+   "ret0_after_rent_hour_share": 0.035402,
+   "ret30_ne_ret0": 42928,
+   "cross_midnight_ret30": 706,
+   "cross_midnight_ret0": 234,
+   "into_2024_ret30": 0,
+   "into_2024_ret0": 0,
+   "kept_rent_names": 1275,
+   "kept_return_names": 1892,
+   "kept_all_names": 1892,
+   "match_rent_side": 0.991526,
+   "match_return_side": 0.976753,
+   "match_trip_ends": 0.98414,
+   "match_both_ends": 0.969119,
+   "raw_rent_stations": 1275,
+   "raw_all_names": 1893
+  },
+  "2023-05": {
+   "rows": 809291,
+   "null_any_field": 0,
+   "exact_dup_rows": 2147,
+   "unique_rows": 807144,
+   "dup_same_station_share": 0.00885,
+   "all_same_station_share": 0.034739,
+   "adjacent_diff0": 2147,
+   "adjacent_diff1": 4300,
+   "adjacent_diff2": 3996,
+   "pairs_diff0": 2189,
+   "pairs_diff0_file_adjacent": 173,
+   "pairs_diff0_median_row_gap": 1401.0,
+   "pairs_diff1": 4512,
+   "pairs_diff1_file_adjacent": 415,
+   "pairs_diff1_median_row_gap": 938.5,
+   "dur_unparseable": 0,
+   "dur_null": 0,
+   "dur_zero": 0,
+   "dur_negative_text": 0,
+   "dur_lt30": 57,
+   "dur_lt60_same_station": 0,
+   "dur_30_60_same_station": 0,
+   "dur_gt4h": 769,
+   "dur_gt6h": 132,
+   "dur_gt24h": 2,
+   "same_station_trips": 28114,
+   "return_time_eq_rent_time_str": 1.0,
+   "return_time_eq_rent_time_parsed": 1.0,
+   "rent_time_not_on_hour": 0,
+   "rent_date_mismatch": 0,
+   "wrong_offset": 0,
+   "rent_outside_2023": 0,
+   "rent_outside_file_month": 0,
+   "expected_kept": 809102,
+   "expected_kept_dedup": 806956,
+   "dups_among_kept": 2146,
+   "ret30_after_rent_hour_share": 0.070345,
+   "ret0_after_rent_hour_share": 0.027011,
+   "ret30_ne_ret0": 42375,
+   "cross_midnight_ret30": 655,
+   "cross_midnight_ret0": 204,
+   "into_2024_ret30": 0,
+   "into_2024_ret0": 0,
+   "kept_rent_names": 1276,
+   "kept_return_names": 1854,
+   "kept_all_names": 1854,
+   "match_rent_side": 0.991872,
+   "match_return_side": 0.976517,
+   "match_trip_ends": 0.984195,
+   "match_both_ends": 0.969218,
+   "raw_rent_stations": 1276,
+   "raw_all_names": 1854
+  },
+  "2023-06": {
+   "rows": 737985,
+   "null_any_field": 0,
+   "exact_dup_rows": 1949,
+   "unique_rows": 736036,
+   "dup_same_station_share": 0.015393,
+   "all_same_station_share": 0.035746,
+   "adjacent_diff0": 1949,
+   "adjacent_diff1": 3954,
+   "adjacent_diff2": 3710,
+   "pairs_diff0": 1976,
+   "pairs_diff0_file_adjacent": 215,
+   "pairs_diff0_median_row_gap": 541.5,
+   "pairs_diff1": 4138,
+   "pairs_diff1_file_adjacent": 444,
+   "pairs_diff1_median_row_gap": 547.0,
+   "dur_unparseable": 0,
+   "dur_null": 0,
+   "dur_zero": 0,
+   "dur_negative_text": 0,
+   "dur_lt30": 16,
+   "dur_lt60_same_station": 0,
+   "dur_30_60_same_station": 0,
+   "dur_gt4h": 717,
+   "dur_gt6h": 114,
+   "dur_gt24h": 1,
+   "same_station_trips": 26380,
+   "return_time_eq_rent_time_str": 1.0,
+   "return_time_eq_rent_time_parsed": 1.0,
+   "rent_time_not_on_hour": 0,
+   "rent_date_mismatch": 0,
+   "wrong_offset": 0,
+   "rent_outside_2023": 0,
+   "rent_outside_file_month": 0,
+   "expected_kept": 737855,
+   "expected_kept_dedup": 735906,
+   "dups_among_kept": 1949,
+   "ret30_after_rent_hour_share": 0.067722,
+   "ret0_after_rent_hour_share": 0.025609,
+   "ret30_ne_ret0": 37289,
+   "cross_midnight_ret30": 680,
+   "cross_midnight_ret0": 199,
+   "into_2024_ret30": 0,
+   "into_2024_ret0": 0,
+   "kept_rent_names": 1281,
+   "kept_return_names": 1856,
+   "kept_all_names": 1856,
+   "match_rent_side": 0.991921,
+   "match_return_side": 0.976312,
+   "match_trip_ends": 0.984117,
+   "match_both_ends": 0.969068,
+   "raw_rent_stations": 1281,
+   "raw_all_names": 1856
+  },
+  "2023-07": {
+   "rows": 533900,
+   "null_any_field": 1,
+   "exact_dup_rows": 939,
+   "unique_rows": 532961,
+   "dup_same_station_share": 0.013845,
+   "all_same_station_share": 0.034971,
+   "adjacent_diff0": 939,
+   "adjacent_diff1": 1811,
+   "adjacent_diff2": 1827,
+   "pairs_diff0": 943,
+   "pairs_diff0_file_adjacent": 207,
+   "pairs_diff0_median_row_gap": 20.0,
+   "pairs_diff1": 1851,
+   "pairs_diff1_file_adjacent": 366,
+   "pairs_diff1_median_row_gap": 41.0,
+   "dur_unparseable": 0,
+   "dur_null": 0,
+   "dur_zero": 0,
+   "dur_negative_text": 0,
+   "dur_lt30": 16,
+   "dur_lt60_same_station": 0,
+   "dur_30_60_same_station": 0,
+   "dur_gt4h": 558,
+   "dur_gt6h": 110,
+   "dur_gt24h": 3,
+   "same_station_trips": 18671,
+   "return_time_eq_rent_time_str": 1.0,
+   "return_time_eq_rent_time_parsed": 1.0,
+   "rent_time_not_on_hour": 0,
+   "rent_date_mismatch": 0,
+   "wrong_offset": 0,
+   "rent_outside_2023": 0,
+   "rent_outside_file_month": 0,
+   "expected_kept": 533773,
+   "expected_kept_dedup": 532834,
+   "dups_among_kept": 939,
+   "ret30_after_rent_hour_share": 0.077722,
+   "ret0_after_rent_hour_share": 0.030466,
+   "ret30_ne_ret0": 30713,
+   "cross_midnight_ret30": 642,
+   "cross_midnight_ret0": 183,
+   "into_2024_ret30": 0,
+   "into_2024_ret0": 0,
+   "kept_rent_names": 1288,
+   "kept_return_names": 1809,
+   "kept_all_names": 1809,
+   "match_rent_side": 0.991307,
+   "match_return_side": 0.977326,
+   "match_trip_ends": 0.984316,
+   "match_both_ends": 0.969532,
+   "raw_rent_stations": 1288,
+   "raw_all_names": 1809
+  },
+  "2023-08": {
+   "rows": 505654,
+   "null_any_field": 2,
+   "exact_dup_rows": 913,
+   "unique_rows": 504741,
+   "dup_same_station_share": 0.015334,
+   "all_same_station_share": 0.034658,
+   "adjacent_diff0": 913,
+   "adjacent_diff1": 1709,
+   "adjacent_diff2": 1694,
+   "pairs_diff0": 918,
+   "pairs_diff0_file_adjacent": 191,
+   "pairs_diff0_median_row_gap": 26.5,
+   "pairs_diff1": 1738,
+   "pairs_diff1_file_adjacent": 327,
+   "pairs_diff1_median_row_gap": 54.0,
+   "dur_unparseable": 0,
+   "dur_null": 0,
+   "dur_zero": 0,
+   "dur_negative_text": 0,
+   "dur_lt30": 10,
+   "dur_lt60_same_station": 0,
+   "dur_30_60_same_station": 0,
+   "dur_gt4h": 558,
+   "dur_gt6h": 117,
+   "dur_gt24h": 4,
+   "same_station_trips": 17525,
+   "return_time_eq_rent_time_str": 1.0,
+   "return_time_eq_rent_time_parsed": 1.0,
+   "rent_time_not_on_hour": 0,
+   "rent_date_mismatch": 0,
+   "wrong_offset": 0,
+   "rent_outside_2023": 0,
+   "rent_outside_file_month": 0,
+   "expected_kept": 505525,
+   "expected_kept_dedup": 504612,
+   "dups_among_kept": 913,
+   "ret30_after_rent_hour_share": 0.075421,
+   "ret0_after_rent_hour_share": 0.029743,
+   "ret30_ne_ret0": 28285,
+   "cross_midnight_ret30": 577,
+   "cross_midnight_ret0": 196,
+   "into_2024_ret30": 0,
+   "into_2024_ret0": 0,
+   "kept_rent_names": 1302,
+   "kept_return_names": 1815,
+   "kept_all_names": 1815,
+   "match_rent_side": 0.991316,
+   "match_return_side": 0.977431,
+   "match_trip_ends": 0.984374,
+   "match_both_ends": 0.969762,
+   "raw_rent_stations": 1302,
+   "raw_all_names": 1815
+  },
+  "2023-09": {
+   "rows": 523099,
+   "null_any_field": 4,
+   "exact_dup_rows": 920,
+   "unique_rows": 522179,
+   "dup_same_station_share": 0.011957,
+   "all_same_station_share": 0.034194,
+   "adjacent_diff0": 920,
+   "adjacent_diff1": 1807,
+   "adjacent_diff2": 1758,
+   "pairs_diff0": 926,
+   "pairs_diff0_file_adjacent": 170,
+   "pairs_diff0_median_row_gap": 67.5,
+   "pairs_diff1": 1849,
+   "pairs_diff1_file_adjacent": 356,
+   "pairs_diff1_median_row_gap": 51.0,
+   "dur_unparseable": 0,
+   "dur_null": 0,
+   "dur_zero": 0,
+   "dur_negative_text": 0,
+   "dur_lt30": 6,
+   "dur_lt60_same_station": 0,
+   "dur_30_60_same_station": 0,
+   "dur_gt4h": 567,
+   "dur_gt6h": 104,
+   "dur_gt24h": 2,
+   "same_station_trips": 17887,
+   "return_time_eq_rent_time_str": 1.0,
+   "return_time_eq_rent_time_parsed": 1.0,
+   "rent_time_not_on_hour": 0,
+   "rent_date_mismatch": 0,
+   "wrong_offset": 0,
+   "rent_outside_2023": 0,
+   "rent_outside_file_month": 0,
+   "expected_kept": 522985,
+   "expected_kept_dedup": 522065,
+   "dups_among_kept": 920,
+   "ret30_after_rent_hour_share": 0.076861,
+   "ret0_after_rent_hour_share": 0.030636,
+   "ret30_ne_ret0": 29677,
+   "cross_midnight_ret30": 565,
+   "cross_midnight_ret0": 195,
+   "into_2024_ret30": 0,
+   "into_2024_ret0": 0,
+   "kept_rent_names": 1306,
+   "kept_return_names": 1822,
+   "kept_all_names": 1822,
+   "match_rent_side": 0.990973,
+   "match_return_side": 0.977699,
+   "match_trip_ends": 0.984336,
+   "match_both_ends": 0.96973,
+   "raw_rent_stations": 1306,
+   "raw_all_names": 1822
+  },
+  "2023-10": {
+   "rows": 516217,
+   "null_any_field": 0,
+   "exact_dup_rows": 816,
+   "unique_rows": 515401,
+   "dup_same_station_share": 0.009804,
+   "all_same_station_share": 0.033945,
+   "adjacent_diff0": 816,
+   "adjacent_diff1": 1682,
+   "adjacent_diff2": 1574,
+   "pairs_diff0": 820,
+   "pairs_diff0_file_adjacent": 184,
+   "pairs_diff0_median_row_gap": 27.0,
+   "pairs_diff1": 1708,
+   "pairs_diff1_file_adjacent": 368,
+   "pairs_diff1_median_row_gap": 25.5,
+   "dur_unparseable": 0,
+   "dur_null": 0,
+   "dur_zero": 0,
+   "dur_negative_text": 0,
+   "dur_lt30": 12,
+   "dur_lt60_same_station": 0,
+   "dur_30_60_same_station": 0,
+   "dur_gt4h": 654,
+   "dur_gt6h": 101,
+   "dur_gt24h": 3,
+   "same_station_trips": 17523,
+   "return_time_eq_rent_time_str": 1.0,
+   "return_time_eq_rent_time_parsed": 1.0,
+   "rent_time_not_on_hour": 0,
+   "rent_date_mismatch": 0,
+   "wrong_offset": 0,
+   "rent_outside_2023": 0,
+   "rent_outside_file_month": 0,
+   "expected_kept": 516104,
+   "expected_kept_dedup": 515288,
+   "dups_among_kept": 816,
+   "ret30_after_rent_hour_share": 0.081177,
+   "ret0_after_rent_hour_share": 0.032511,
+   "ret30_ne_ret0": 30944,
+   "cross_midnight_ret30": 578,
+   "cross_midnight_ret0": 172,
+   "into_2024_ret30": 0,
+   "into_2024_ret0": 0,
+   "kept_rent_names": 1307,
+   "kept_return_names": 1859,
+   "kept_all_names": 1859,
+   "match_rent_side": 0.990492,
+   "match_return_side": 0.977636,
+   "match_trip_ends": 0.984064,
+   "match_both_ends": 0.9692,
+   "raw_rent_stations": 1307,
+   "raw_all_names": 1860
+  },
+  "2023-11": {
+   "rows": 545662,
+   "null_any_field": 0,
+   "exact_dup_rows": 921,
+   "unique_rows": 544741,
+   "dup_same_station_share": 0.014115,
+   "all_same_station_share": 0.032665,
+   "adjacent_diff0": 921,
+   "adjacent_diff1": 1780,
+   "adjacent_diff2": 1661,
+   "pairs_diff0": 923,
+   "pairs_diff0_file_adjacent": 161,
+   "pairs_diff0_median_row_gap": 80.0,
+   "pairs_diff1": 1810,
+   "pairs_diff1_file_adjacent": 341,
+   "pairs_diff1_median_row_gap": 78.5,
+   "dur_unparseable": 0,
+   "dur_null": 0,
+   "dur_zero": 0,
+   "dur_negative_text": 0,
+   "dur_lt30": 8,
+   "dur_lt60_same_station": 0,
+   "dur_30_60_same_station": 0,
+   "dur_gt4h": 733,
+   "dur_gt6h": 111,
+   "dur_gt24h": 1,
+   "same_station_trips": 17824,
+   "return_time_eq_rent_time_str": 1.0,
+   "return_time_eq_rent_time_parsed": 1.0,
+   "rent_time_not_on_hour": 0,
+   "rent_date_mismatch": 0,
+   "wrong_offset": 0,
+   "rent_outside_2023": 0,
+   "rent_outside_file_month": 0,
+   "expected_kept": 545543,
+   "expected_kept_dedup": 544622,
+   "dups_among_kept": 921,
+   "ret30_after_rent_hour_share": 0.079942,
+   "ret0_after_rent_hour_share": 0.032547,
+   "ret30_ne_ret0": 32014,
+   "cross_midnight_ret30": 533,
+   "cross_midnight_ret0": 179,
+   "into_2024_ret30": 0,
+   "into_2024_ret0": 0,
+   "kept_rent_names": 1310,
+   "kept_return_names": 1840,
+   "kept_all_names": 1841,
+   "match_rent_side": 0.990963,
+   "match_return_side": 0.978114,
+   "match_trip_ends": 0.984538,
+   "match_both_ends": 0.97001,
+   "raw_rent_stations": 1310,
+   "raw_all_names": 1842
+  },
+  "2023-12": {
+   "rows": 518189,
+   "null_any_field": 0,
+   "exact_dup_rows": 858,
+   "unique_rows": 517331,
+   "dup_same_station_share": 0.008159,
+   "all_same_station_share": 0.033301,
+   "adjacent_diff0": 858,
+   "adjacent_diff1": 1709,
+   "adjacent_diff2": 1628,
+   "pairs_diff0": 860,
+   "pairs_diff0_file_adjacent": 171,
+   "pairs_diff0_median_row_gap": 75.0,
+   "pairs_diff1": 1731,
+   "pairs_diff1_file_adjacent": 360,
+   "pairs_diff1_median_row_gap": 35.0,
+   "dur_unparseable": 0,
+   "dur_null": 0,
+   "dur_zero": 0,
+   "dur_negative_text": 0,
+   "dur_lt30": 6,
+   "dur_lt60_same_station": 0,
+   "dur_30_60_same_station": 0,
+   "dur_gt4h": 561,
+   "dur_gt6h": 92,
+   "dur_gt24h": 4,
+   "same_station_trips": 17256,
+   "return_time_eq_rent_time_str": 1.0,
+   "return_time_eq_rent_time_parsed": 1.0,
+   "rent_time_not_on_hour": 0,
+   "rent_date_mismatch": 0,
+   "wrong_offset": 0,
+   "rent_outside_2023": 0,
+   "rent_outside_file_month": 0,
+   "expected_kept": 518091,
+   "expected_kept_dedup": 517233,
+   "dups_among_kept": 858,
+   "ret30_after_rent_hour_share": 0.0754,
+   "ret0_after_rent_hour_share": 0.029221,
+   "ret30_ne_ret0": 28971,
+   "cross_midnight_ret30": 458,
+   "cross_midnight_ret0": 151,
+   "into_2024_ret30": 0,
+   "into_2024_ret0": 0,
+   "kept_rent_names": 1311,
+   "kept_return_names": 1834,
+   "kept_all_names": 1834,
+   "match_rent_side": 0.991027,
+   "match_return_side": 0.977848,
+   "match_trip_ends": 0.984437,
+   "match_both_ends": 0.969812,
+   "raw_rent_stations": 1311,
+   "raw_all_names": 1834
+  }
+ },
+ "notes": [],
+ "year": {
+  "rows": 7388479,
+  "exact_dup_rows": 16699,
+  "unique_rows": 7371780,
+  "null_any_field": 7,
+  "dur_unparseable": 0,
+  "dur_zero": 0,
+  "dur_negative_text": 0,
+  "dur_lt30": 185,
+  "dur_lt60_same_station": 0,
+  "dur_30_60_same_station": 0,
+  "dur_gt4h": 8332,
+  "dur_gt6h": 1453,
+  "dur_gt24h": 35,
+  "expected_kept": 7386834,
+  "expected_kept_dedup": 7370136,
+  "dups_among_kept": 16698,
+  "cross_midnight_ret30": 7007,
+  "cross_midnight_ret0": 2176,
+  "into_2024_ret30": 0,
+  "into_2024_ret0": 0,
+  "ret30_ne_ret0": 418114,
+  "pairs_diff0": 16887,
+  "pairs_diff1": 33377,
+  "pairs_diff0_file_adjacent": 2419,
+  "pairs_diff1_file_adjacent": 4672,
+  "adjacent_diff0": 16699,
+  "adjacent_diff1": 32327,
+  "adjacent_diff2": 31119,
+  "rent_time_not_on_hour": 0,
+  "rent_outside_2023": 0,
+  "rent_outside_file_month": 0,
+  "wrong_offset": 0,
+  "pairs_ratio_0_to_1": 0.505947,
+  "dup_twins_file_adjacent_share": 0.143246,
+  "onesec_pairs_file_adjacent_share": 0.139977,
+  "ret30_moves_later_than_ret0": 418114,
+  "return_time_eq_rent_time_all_months": 1.0,
+  "match_trip_ends": 0.984184,
+  "match_rent_side": 0.99133,
+  "match_return_side": 0.977038,
+  "match_both_ends": 0.96928,
+  "trips_with_unmatched_end_own_norm": 226927
+ },
+ "dup_multiplicity": {
+  "2": 16350,
+  "3": 161,
+  "4": 9
+ },
+ "dup_hour_of_day": {
+  "0": 69,
+  "1": 23,
+  "2": 1,
+  "3": 0,
+  "4": 1,
+  "5": 0,
+  "6": 137,
+  "7": 1470,
+  "8": 3262,
+  "9": 1294,
+  "10": 528,
+  "11": 398,
+  "12": 557,
+  "13": 620,
+  "14": 580,
+  "15": 573,
+  "16": 890,
+  "17": 1403,
+  "18": 1740,
+  "19": 1034,
+  "20": 693,
+  "21": 717,
+  "22": 512,
+  "23": 197
+ },
+ "dup_share_by_hour_of_day": {
+  "0": 0.000813,
+  "1": 0.002824,
+  "2": 0.001567,
+  "3": 0.0,
+  "4": 0.004505,
+  "5": 0.0,
+  "6": 0.001044,
+  "7": 0.003279,
+  "8": 0.004803,
+  "9": 0.002879,
+  "10": 0.001654,
+  "11": 0.001346,
+  "12": 0.001658,
+  "13": 0.001693,
+  "14": 0.001674,
+  "15": 0.001537,
+  "16": 0.001849,
+  "17": 0.002244,
+  "18": 0.00236,
+  "19": 0.001928,
+  "20": 0.00189,
+  "21": 0.002042,
+  "22": 0.001779,
+  "23": 0.001277
+ },
+ "dup_top_dates": {
+  "2023-06-20": 108,
+  "2023-04-18": 107,
+  "2023-02-24": 105,
+  "2023-03-08": 105,
+  "2023-05-10": 105,
+  "2023-04-11": 102,
+  "2023-04-21": 101,
+  "2023-03-02": 100,
+  "2023-06-09": 99,
+  "2023-06-13": 98,
+  "2023-03-15": 97,
+  "2023-05-26": 97,
+  "2023-02-17": 95,
+  "2023-03-09": 95,
+  "2023-03-10": 95
+ },
+ "dup_days_with_any": 364,
+ "pipeline_report": {
+  "rows_read": 7388479,
+  "rows_kept": 7386834,
+  "dropped": {
+   "missing_field": 7,
+   "unparseable_time_or_duration": 0,
+   "unexpected_utc_offset": 0,
+   "outside_study_year": 0,
+   "too_short": 185,
+   "same_station_docking_retry": 0,
+   "too_long": 1453
+  },
+  "trip_end_match_rate": 0.991267,
+  "distinct_names": 2298,
+  "files": {
+   "2023-01": {
+    "rows_read": 593616,
+    "rows_kept": 593490,
+    "dropped": {
+     "missing_field": 0,
+     "unparseable_time_or_duration": 0,
+     "unexpected_utc_offset": 0,
+     "outside_study_year": 0,
+     "too_short": 12,
+     "same_station_docking_retry": 0,
+     "too_long": 114
+    },
+    "reported_return_equals_rent_hour": 1.0,
+    "derived_return_after_rent_hour": 0.085466
+   },
+   "2023-02": {
+    "rows_read": 643304,
+    "rows_kept": 643160,
+    "dropped": {
+     "missing_field": 0,
+     "unparseable_time_or_duration": 0,
+     "unexpected_utc_offset": 0,
+     "outside_study_year": 0,
+     "too_short": 13,
+     "same_station_docking_retry": 0,
+     "too_long": 131
+    },
+    "reported_return_equals_rent_hour": 1.0,
+    "derived_return_after_rent_hour": 0.077648
+   },
+   "2023-03": {
+    "rows_read": 736321,
+    "rows_kept": 736161,
+    "dropped": {
+     "missing_field": 0,
+     "unparseable_time_or_duration": 0,
+     "unexpected_utc_offset": 0,
+     "outside_study_year": 0,
+     "too_short": 13,
+     "same_station_docking_retry": 0,
+     "too_long": 147
+    },
+    "reported_return_equals_rent_hour": 1.0,
+    "derived_return_after_rent_hour": 0.07558
+   },
+   "2023-04": {
+    "rows_read": 725241,
+    "rows_kept": 725045,
+    "dropped": {
+     "missing_field": 0,
+     "unparseable_time_or_duration": 0,
+     "unexpected_utc_offset": 0,
+     "outside_study_year": 0,
+     "too_short": 16,
+     "same_station_docking_retry": 0,
+     "too_long": 180
+    },
+    "reported_return_equals_rent_hour": 1.0,
+    "derived_return_after_rent_hour": 0.081716
+   },
+   "2023-05": {
+    "rows_read": 809291,
+    "rows_kept": 809102,
+    "dropped": {
+     "missing_field": 0,
+     "unparseable_time_or_duration": 0,
+     "unexpected_utc_offset": 0,
+     "outside_study_year": 0,
+     "too_short": 57,
+     "same_station_docking_retry": 0,
+     "too_long": 132
+    },
+    "reported_return_equals_rent_hour": 1.0,
+    "derived_return_after_rent_hour": 0.070345
+   },
+   "2023-06": {
+    "rows_read": 737985,
+    "rows_kept": 737855,
+    "dropped": {
+     "missing_field": 0,
+     "unparseable_time_or_duration": 0,
+     "unexpected_utc_offset": 0,
+     "outside_study_year": 0,
+     "too_short": 16,
+     "same_station_docking_retry": 0,
+     "too_long": 114
+    },
+    "reported_return_equals_rent_hour": 1.0,
+    "derived_return_after_rent_hour": 0.067722
+   },
+   "2023-07": {
+    "rows_read": 533900,
+    "rows_kept": 533773,
+    "dropped": {
+     "missing_field": 1,
+     "unparseable_time_or_duration": 0,
+     "unexpected_utc_offset": 0,
+     "outside_study_year": 0,
+     "too_short": 16,
+     "same_station_docking_retry": 0,
+     "too_long": 110
+    },
+    "reported_return_equals_rent_hour": 1.0,
+    "derived_return_after_rent_hour": 0.077722
+   },
+   "2023-08": {
+    "rows_read": 505654,
+    "rows_kept": 505525,
+    "dropped": {
+     "missing_field": 2,
+     "unparseable_time_or_duration": 0,
+     "unexpected_utc_offset": 0,
+     "outside_study_year": 0,
+     "too_short": 10,
+     "same_station_docking_retry": 0,
+     "too_long": 117
+    },
+    "reported_return_equals_rent_hour": 1.0,
+    "derived_return_after_rent_hour": 0.075421
+   },
+   "2023-09": {
+    "rows_read": 523099,
+    "rows_kept": 522985,
+    "dropped": {
+     "missing_field": 4,
+     "unparseable_time_or_duration": 0,
+     "unexpected_utc_offset": 0,
+     "outside_study_year": 0,
+     "too_short": 6,
+     "same_station_docking_retry": 0,
+     "too_long": 104
+    },
+    "reported_return_equals_rent_hour": 1.0,
+    "derived_return_after_rent_hour": 0.076861
+   },
+   "2023-10": {
+    "rows_read": 516217,
+    "rows_kept": 516104,
+    "dropped": {
+     "missing_field": 0,
+     "unparseable_time_or_duration": 0,
+     "unexpected_utc_offset": 0,
+     "outside_study_year": 0,
+     "too_short": 12,
+     "same_station_docking_retry": 0,
+     "too_long": 101
+    },
+    "reported_return_equals_rent_hour": 1.0,
+    "derived_return_after_rent_hour": 0.081177
+   },
+   "2023-11": {
+    "rows_read": 545662,
+    "rows_kept": 545543,
+    "dropped": {
+     "missing_field": 0,
+     "unparseable_time_or_duration": 0,
+     "unexpected_utc_offset": 0,
+     "outside_study_year": 0,
+     "too_short": 8,
+     "same_station_docking_retry": 0,
+     "too_long": 111
+    },
+    "reported_return_equals_rent_hour": 1.0,
+    "derived_return_after_rent_hour": 0.079942
+   },
+   "2023-12": {
+    "rows_read": 518189,
+    "rows_kept": 518091,
+    "dropped": {
+     "missing_field": 0,
+     "unparseable_time_or_duration": 0,
+     "unexpected_utc_offset": 0,
+     "outside_study_year": 0,
+     "too_short": 6,
+     "same_station_docking_retry": 0,
+     "too_long": 92
+    },
+    "reported_return_equals_rent_hour": 1.0,
+    "derived_return_after_rent_hour": 0.0754
+   }
+  }
+ },
+ "processed_trips": {
+  "months": {
+   "2023-01": {
+    "rows": 593490,
+    "mine": 593490,
+    "row_level": true,
+    "origin_id_null": 2836,
+    "dest_id_null": 8228,
+    "either_id_null": 10912
+   },
+   "2023-02": {
+    "rows": 643160,
+    "mine": 643160,
+    "row_level": true,
+    "origin_id_null": 2966,
+    "dest_id_null": 8977,
+    "either_id_null": 11792
+   },
+   "2023-03": {
+    "rows": 736161,
+    "mine": 736161,
+    "row_level": true,
+    "origin_id_null": 3009,
+    "dest_id_null": 9848,
+    "either_id_null": 12680
+   },
+   "2023-04": {
+    "rows": 725045,
+    "mine": 725045,
+    "row_level": true,
+    "origin_id_null": 3047,
+    "dest_id_null": 10016,
+    "either_id_null": 12899
+   },
+   "2023-05": {
+    "rows": 809102,
+    "mine": 809102,
+    "row_level": true,
+    "origin_id_null": 3227,
+    "dest_id_null": 11332,
+    "either_id_null": 14378
+   },
+   "2023-06": {
+    "rows": 737855,
+    "mine": 737855,
+    "row_level": true,
+    "origin_id_null": 2891,
+    "dest_id_null": 10065,
+    "either_id_null": 12785
+   },
+   "2023-07": {
+    "rows": 533773,
+    "mine": 533773,
+    "row_level": true,
+    "origin_id_null": 2159,
+    "dest_id_null": 6818,
+    "either_id_null": 8854
+   },
+   "2023-08": {
+    "rows": 505525,
+    "mine": 505525,
+    "row_level": true,
+    "origin_id_null": 1981,
+    "dest_id_null": 6519,
+    "either_id_null": 8392
+   },
+   "2023-09": {
+    "rows": 522985,
+    "mine": 522985,
+    "row_level": true,
+    "origin_id_null": 2054,
+    "dest_id_null": 6628,
+    "either_id_null": 8585
+   },
+   "2023-10": {
+    "rows": 516104,
+    "mine": 516104,
+    "row_level": true,
+    "origin_id_null": 2250,
+    "dest_id_null": 6570,
+    "either_id_null": 8715
+   },
+   "2023-11": {
+    "rows": 545543,
+    "mine": 545543,
+    "row_level": true,
+    "origin_id_null": 2272,
+    "dest_id_null": 6776,
+    "either_id_null": 8932
+   },
+   "2023-12": {
+    "rows": 518091,
+    "mine": 518091,
+    "row_level": true,
+    "origin_id_null": 2044,
+    "dest_id_null": 6511,
+    "either_id_null": 8459
+   }
+  },
+  "total_rows": 7386834,
+  "row_level_mismatches": {
+   "rent_hour": 0,
+   "return_hour": 0,
+   "duration_s": 0
+  },
+  "return_hour_dist_equal": true,
+  "return_hour_dist_cells_differ": 0,
+  "origin_id_null": 30736,
+  "dest_id_null": 98288,
+  "either_id_null": 127383,
+  "either_id_null_share": 0.017245,
+  "into_2024_return_hour": 0,
+  "split_values_by_rent_month": {
+   "2023-01": [
+    "learn"
+   ],
+   "2023-02": [
+    "learn"
+   ],
+   "2023-03": [
+    "learn"
+   ],
+   "2023-04": [
+    "learn"
+   ],
+   "2023-05": [
+    "learn"
+   ],
+   "2023-06": [
+    "learn"
+   ],
+   "2023-07": [
+    "validate"
+   ],
+   "2023-08": [
+    "validate"
+   ],
+   "2023-09": [
+    "validate"
+   ],
+   "2023-10": [
+    "test"
+   ],
+   "2023-11": [
+    "test"
+   ],
+   "2023-12": [
+    "test"
+   ]
+  }
+ },
+ "name_map": {
+  "rows": 2298,
+  "methods_names": {
+   "exact": 2253,
+   "unmatched": 31,
+   "wildcard": 7,
+   "alias": 6,
+   "fuzzy": 1
+  },
+  "methods_trip_ends": {
+   "alias": 69872,
+   "exact": 14547644,
+   "fuzzy": 4507,
+   "unmatched": 129024,
+   "wildcard": 22621
+  },
+  "volume_mismatch_names": 0,
+  "pipeline_exact_but_not_own_exact": [
+   "水源路11-1號旁",
+   "永安藝文館-表演36房"
+  ],
+  "own_exact_but_pipeline_not_exact": [],
+  "unmatched": [
+   [
+    "安強公園",
+    24770
+   ],
+   [
+    "南京林森路口(東南側)",
+    18614
+   ],
+   [
+    "忠孝東路三段217巷口",
+    9335
+   ],
+   [
+    "洲子二號公園",
+    8535
+   ],
+   [
+    "敬業三樂群三路口(西北側)",
+    7864
+   ],
+   [
+    "福林公園(中正路)",
+    6082
+   ],
+   [
+    "國立政治大學(萬壽路)",
+    6027
+   ],
+   [
+    "華江國小",
+    5636
+   ],
+   [
+    "中央北路四段30巷口",
+    5310
+   ],
+   [
+    "中山公民會館",
+    4959
+   ],
+   [
+    "光復南路58巷",
+    4827
+   ],
+   [
+    "忠孝東路五段215巷口",
+    4793
+   ],
+   [
+    "中原民生路口",
+    4572
+   ],
+   [
+    "重慶南海路口西南側",
+    4372
+   ],
+   [
+    "民福三號綠地",
+    3623
+   ],
+   [
+    "康寧街141巷口",
+    3092
+   ],
+   [
+    "週美里活動廣場",
+    1811
+   ],
+   [
+    "行善路383巷",
+    1716
+   ],
+   [
+    "辛亥路五段73巷口",
+    872
+   ],
+   [
+    "龍米停車場",
+    840
+   ],
+   [
+    "機場捷運台北車站(6號出口)",
+    650
+   ],
+   [
+    "延平北平路口",
+    317
+   ],
+   [
+    "淡水海關碼頭園區",
+    316
+   ],
+   [
+    "新生南路一段113號",
+    62
+   ],
+   [
+    "鶯歌陶瓷博物館(文化路)",
+    7
+   ],
+   [
+    "中正路183巷",
+    6
+   ],
+   [
+    "浮洲合宜住宅(合宜合安一路口)",
+    5
+   ],
+   [
+    "輕軌濱海義山站",
+    4
+   ],
+   [
+    "美麗新淡海影城",
+    4
+   ],
+   [
+    "輕軌淡水行政中心站",
+    2
+   ],
+   [
+    "樹林區衛生所",
+    1
+   ]
+  ],
+  "unmatched_trip_ends": 129024,
+  "unmatched_origin_trips": 30736,
+  "unmatched_dest_trips": 98288,
+  "non_exact_top20": [
+   [
+    "內政部營建署",
+    "alias",
+    "國土管理署",
+    "1.0",
+    21718
+   ],
+   [
+    "中華峨嵋街口",
+    "alias",
+    "中華峨眉街口",
+    "1.0",
+    20987
+   ],
+   [
+    "峨嵋停車場",
+    "alias",
+    "峨眉停車場",
+    "1.0",
+    12167
+   ],
+   [
+    "?公公園",
+    "wildcard",
+    "瑠公公園",
+    "1.0",
+    11805
+   ],
+   [
+    "芳和國中",
+    "alias",
+    "臺北市芳和實驗中學",
+    "1.0",
+    9751
+   ],
+   [
+    "糖?文化園區",
+    "wildcard",
+    "糖廍文化園區",
+    "1.0",
+    8249
+   ],
+   [
+    "景勤二號公園",
+    "alias",
+    "景勤二號公園(西南側)",
+    "1.0",
+    5129
+   ],
+   [
+    "臺北市電影主題公園(峨嵋街)",
+    "fuzzy",
+    "臺北市電影主題公園(峨眉街)",
+    "0.9286",
+    4507
+   ],
+   [
+    "崇仰公園(公?路255巷)",
+    "wildcard",
+    "崇仰公園(公舘路255巷)",
+    "1.0",
+    1619
+   ],
+   [
+    "公?承德路口",
+    "wildcard",
+    "公舘承德路口",
+    "1.0",
+    712
+   ],
+   [
+    "瓦?溝(福真里)",
+    "wildcard",
+    "瓦磘溝(福真里)",
+    "1.0",
+    205
+   ],
+   [
+    "環南市場",
+    "alias",
+    "環南綜合市場",
+    "1.0",
+    120
+   ],
+   [
+    "瓦?截流站",
+    "wildcard",
+    "瓦磘截流站",
+    "1.0",
+    30
+   ],
+   [
+    "金城?廷街口",
+    "wildcard",
+    "金城峯廷街口",
+    "1.0",
+    1
+   ]
+  ],
+  "ambiguous": [
+   [
+    "金龍公園",
+    "500108085",
+    5716
+   ],
+   [
+    "八德立體停車場",
+    "500110067",
+    5048
+   ],
+   [
+    "後港公園",
+    "500104063",
+    1773
+   ],
+   [
+    "中興公園",
+    "500111087",
+    1425
+   ],
+   [
+    "福壽公園",
+    "500108167",
+    433
+   ]
+  ],
+  "names_with_qmark": [
+   [
+    "?公公園",
+    "wildcard",
+    11805
+   ],
+   [
+    "糖?文化園區",
+    "wildcard",
+    8249
+   ],
+   [
+    "崇仰公園(公?路255巷)",
+    "wildcard",
+    1619
+   ],
+   [
+    "公?承德路口",
+    "wildcard",
+    712
+   ],
+   [
+    "瓦?溝(福真里)",
+    "wildcard",
+    205
+   ],
+   [
+    "瓦?截流站",
+    "wildcard",
+    30
+   ],
+   [
+    "金城?廷街口",
+    "wildcard",
+    1
+   ]
+  ]
+ },
+ "qmark_names_raw": {
+  "count": 7,
+  "trip_ends": 22621,
+  "fffd_count": 0
+ },
+ "calendar": {
+  "days": 365,
+  "days_off": 116,
+  "weekday_days_off": [
+   [
+    "2023-01-02",
+    "補假"
+   ],
+   [
+    "2023-01-20",
+    "小年夜"
+   ],
+   [
+    "2023-01-23",
+    "春節"
+   ],
+   [
+    "2023-01-24",
+    "春節"
+   ],
+   [
+    "2023-01-25",
+    "補假"
+   ],
+   [
+    "2023-01-26",
+    "補假"
+   ],
+   [
+    "2023-01-27",
+    "調整放假"
+   ],
+   [
+    "2023-02-27",
+    "調整放假"
+   ],
+   [
+    "2023-02-28",
+    "和平紀念日"
+   ],
+   [
+    "2023-04-03",
+    "調整放假"
+   ],
+   [
+    "2023-04-04",
+    "兒童節"
+   ],
+   [
+    "2023-04-05",
+    "民族掃墓節"
+   ],
+   [
+    "2023-06-22",
+    "端午節"
+   ],
+   [
+    "2023-06-23",
+    "調整放假"
+   ],
+   [
+    "2023-09-29",
+    "中秋節"
+   ],
+   [
+    "2023-10-09",
+    "調整放假"
+   ],
+   [
+    "2023-10-10",
+    "國慶日"
+   ]
+  ],
+  "weekend_workdays": [
+   [
+    "2023-01-07",
+    "補行上班"
+   ],
+   [
+    "2023-02-04",
+    "補行上班"
+   ],
+   [
+    "2023-02-18",
+    "補行上班"
+   ],
+   [
+    "2023-03-25",
+    "補行上班"
+   ],
+   [
+    "2023-06-17",
+    "補行上班"
+   ],
+   [
+    "2023-09-23",
+    "補行上班"
+   ]
+  ],
+  "hours_rows": 8760,
+  "hours_days": 365,
+  "hours_min": "2023-01-01 00:00:00",
+  "hours_max": "2023-12-31 23:00:00",
+  "days_with_multiple_day_types": 0,
+  "day_type_mismatch_dates": [],
+  "days_not_24h": [],
+  "typhoon_days_own": [
+   "2023-05-29",
+   "2023-05-30",
+   "2023-05-31",
+   "2023-07-24",
+   "2023-07-25",
+   "2023-07-26",
+   "2023-07-27",
+   "2023-07-28",
+   "2023-08-01",
+   "2023-08-02",
+   "2023-08-03",
+   "2023-08-04",
+   "2023-08-28",
+   "2023-08-29",
+   "2023-08-30",
+   "2023-08-31",
+   "2023-09-01",
+   "2023-09-02",
+   "2023-09-03",
+   "2023-09-04",
+   "2023-09-05",
+   "2023-10-02",
+   "2023-10-03",
+   "2023-10-04",
+   "2023-10-05",
+   "2023-10-06"
+  ],
+  "typhoon_days_pipeline": [
+   "2023-05-29",
+   "2023-05-30",
+   "2023-05-31",
+   "2023-07-24",
+   "2023-07-25",
+   "2023-07-26",
+   "2023-07-27",
+   "2023-07-28",
+   "2023-08-01",
+   "2023-08-02",
+   "2023-08-03",
+   "2023-08-04",
+   "2023-08-28",
+   "2023-08-29",
+   "2023-08-30",
+   "2023-08-31",
+   "2023-09-01",
+   "2023-09-02",
+   "2023-09-03",
+   "2023-09-04",
+   "2023-09-05",
+   "2023-10-02",
+   "2023-10-03",
+   "2023-10-04",
+   "2023-10-05",
+   "2023-10-06"
+  ],
+  "work_suspension_config": [
+   "2023-08-03"
+  ],
+  "work_suspension_pipeline": [
+   "2023-08-03"
+  ],
+  "work_suspension_day_type": {
+   "2023-08-03": "workday"
+  }
+ },
+ "splits": {
+  "config": {
+   "learn": [
+    "2023-01-01",
+    "2023-06-30"
+   ],
+   "validate": [
+    "2023-07-01",
+    "2023-09-30"
+   ],
+   "test": [
+    "2023-10-01",
+    "2023-12-31"
+   ]
+  },
+  "days_per_split": {
+   "learn": 181,
+   "validate": 92,
+   "test": 92
+  },
+  "days_in_multiple_splits": 0,
+  "dates_mismatching_config": [],
+  "unassigned_days": 0,
+  "splits_per_month": {
+   "2023-01": [
+    "learn"
+   ],
+   "2023-02": [
+    "learn"
+   ],
+   "2023-03": [
+    "learn"
+   ],
+   "2023-04": [
+    "learn"
+   ],
+   "2023-05": [
+    "learn"
+   ],
+   "2023-06": [
+    "learn"
+   ],
+   "2023-07": [
+    "validate"
+   ],
+   "2023-08": [
+    "validate"
+   ],
+   "2023-09": [
+    "validate"
+   ],
+   "2023-10": [
+    "test"
+   ],
+   "2023-11": [
+    "test"
+   ],
+   "2023-12": [
+    "test"
+   ]
+  },
+  "month_blocks": true,
+  "config_overlap": false
+ },
+ "arrivals_outside_hours_table": 0,
+ "arrivals_split_differs_from_rent_split": 58
+}

@@ -1,0 +1,652 @@
+{
+ "note": "audit agent C; independent recomputation from data/raw; association only",
+ "trips": {
+  "raw_rows": 7388479,
+  "exact_duplicate_rows": 16699,
+  "pipeline_kept_rows": 7386834,
+  "pipeline_kept_rows_that_are_duplicates": 16698,
+  "rows_with_rent_hour_outside_file_month": 0
+ },
+ "weather": {
+  "nchu_stamp_minus_codis_stamp_-1h": {
+   "hours_compared": 8760,
+   "precip_raw_equal_share": 0.859703196347032,
+   "temp_equal_share": 0.09429223744292238,
+   "temp_corr": 0.9907114485780268
+  },
+  "nchu_stamp_minus_codis_stamp_+0h": {
+   "hours_compared": 8760,
+   "precip_raw_equal_share": 1.0,
+   "temp_equal_share": 1.0,
+   "temp_corr": 1.0
+  },
+  "nchu_stamp_minus_codis_stamp_+1h": {
+   "hours_compared": 8760,
+   "precip_raw_equal_share": 0.8598173515981735,
+   "temp_equal_share": 0.09429223744292238,
+   "temp_corr": 0.9907115267180041
+  },
+  "precip_disagreements_same_stamp": [],
+  "nchu_records_in_year": 8760,
+  "codis_records_in_year": 8760,
+  "codis_missing_stamps": 0,
+  "stamp_convention": "Both sources stamp the END of the observation hour (CODiS writes 24:00 as 23:59, NCHU as next-day 00:00). CODiS 2023-01-01T01:00 == NCHU '2023-01-01 01:00' covers 00:00-01:00.",
+  "value_histogram_codis_raw": {
+   "-9.8": 806,
+   "0": 7422,
+   "0.5": 227,
+   "1": 63,
+   "1.5": 49,
+   "2": 25,
+   "2.5": 18
+  },
+  "positive_values_multiple_of_0_5_share": 1.0,
+  "counts_full_year": {
+   "trace_hours": 806,
+   "hours_ge_0_5": 532,
+   "hours_ge_1_0": 305,
+   "hours_between_0_and_0_5_exclusive": 0,
+   "missing_precip_hours": 0,
+   "other_negative_codes": {}
+  },
+  "counts_full_year_nchu": {
+   "trace_hours": 806,
+   "hours_ge_0_5": 532,
+   "hours_ge_1_0": 305
+  },
+  "nchu_available": true,
+  "nchu_independence_note": "NCHU is a mirror of the same CWA station 466920; identical values confirm the stamp convention, not an independent measurement"
+ },
+ "hourly": {
+  "sum_rentals_raw": 7388479.0,
+  "sum_rentals_pipe": 7386834.0,
+  "sum_rentals_pipe_dedup": 7370136.0,
+  "service_hours": 6570,
+  "service_hours_with_zero_rentals": 18,
+  "max_abs_hourly_diff_dedup_vs_not": 42.0
+ },
+ "hours_flags": {
+  "rainy_service_hours_by_split": {
+   "learn": 167,
+   "validate": 126,
+   "test": 96
+  },
+  "dry_service_hours_by_split": {
+   "learn": 2549,
+   "validate": 1322,
+   "test": 1193
+  },
+  "typhoon_days_by_split": {
+   "learn": 3,
+   "validate": 18,
+   "test": 5
+  }
+ },
+ "alignment": {
+  "stamp_h_covers_h-1_to_h": {
+   "k_hours": 0,
+   "rainy_hours": 385,
+   "corr_res_vs_precip": -0.3283142653195343,
+   "corr_res_vs_rainy_indicator": -0.5472981013552232,
+   "ratio_rainy_vs_dry_geomean": 0.5296783266766135
+  },
+  "stamp_h+1_covers_h_to_h+1_PIPELINE": {
+   "k_hours": 1,
+   "rainy_hours": 381,
+   "corr_res_vs_precip": -0.36805875946849864,
+   "corr_res_vs_rainy_indicator": -0.6102822047138544,
+   "ratio_rainy_vs_dry_geomean": 0.49261371536962295
+  },
+  "stamp_h+2_covers_h+1_to_h+2": {
+   "k_hours": 2,
+   "rainy_hours": 381,
+   "corr_res_vs_precip": -0.19390084413325262,
+   "corr_res_vs_rainy_indicator": -0.4951580178701511,
+   "ratio_rainy_vs_dry_geomean": 0.5611886509133776
+  },
+  "stamp_h-1_covers_h-2_to_h-1": {
+   "k_hours": -1,
+   "rainy_hours": 384,
+   "corr_res_vs_precip": -0.23025118858884308,
+   "corr_res_vs_rainy_indicator": -0.4298069425233413,
+   "ratio_rainy_vs_dry_geomean": 0.6035243404579158
+  },
+  "strongest_negative_association": "stamp_h+1_covers_h_to_h+1_PIPELINE"
+ },
+ "teammate_replication": {
+  "learn": {
+   "rainy_hours": 167,
+   "rainy_days": 50,
+   "change": -0.6410229416318878,
+   "mean_rentals_rainy": 603.7125748502993,
+   "mean_rentals_matched_dry": 1436.7057862810293,
+   "placebo_hours": 2539,
+   "placebo_change": -0.013950490751327866,
+   "ci_low": -0.6848567552870358,
+   "ci_high": -0.5898478184936516
+  },
+  "validate": {
+   "rainy_hours": 126,
+   "rainy_days": 37,
+   "change": -0.7013279346140449,
+   "mean_rentals_rainy": 480.6746031746032,
+   "mean_rentals_matched_dry": 1031.813867766091,
+   "placebo_hours": 1322,
+   "placebo_change": -0.01402376858676374,
+   "ci_low": -0.8676866626409531,
+   "ci_high": -0.49438947882632084
+  },
+  "test": {
+   "rainy_hours": 96,
+   "rainy_days": 21,
+   "change": -0.6256752928619038,
+   "mean_rentals_rainy": 449.59375,
+   "mean_rentals_matched_dry": 1061.2293450286097,
+   "placebo_hours": 1166,
+   "placebo_change": -0.00734562175758746,
+   "ci_low": -0.700070632095837,
+   "ci_high": -0.5277453318896905
+  },
+  "test_without_typhoon_days": {
+   "rainy_hours": 72,
+   "change": -0.6360226565812384
+  }
+ },
+ "teammate_replication_dedup": {
+  "learn": {
+   "rainy_hours": 167,
+   "rainy_days": 50,
+   "change": -0.6407545964275878,
+   "mean_rentals_rainy": 602.245508982036,
+   "mean_rentals_matched_dry": 1432.5015471860747,
+   "placebo_hours": 2539,
+   "placebo_change": -0.013917331215772447
+  },
+  "validate": {
+   "rainy_hours": 126,
+   "rainy_days": 37,
+   "change": -0.7011856324851287,
+   "mean_rentals_rainy": 479.9761904761905,
+   "mean_rentals_matched_dry": 1029.9215248110381,
+   "placebo_hours": 1322,
+   "placebo_change": -0.014024047979754073
+  },
+  "test": {
+   "rainy_hours": 96,
+   "rainy_days": 21,
+   "change": -0.625389711290453,
+   "mean_rentals_rainy": 449.1666666666667,
+   "mean_rentals_matched_dry": 1059.394650609977,
+   "placebo_hours": 1166,
+   "placebo_change": -0.007339176284818774
+  },
+  "test_without_typhoon_days": {
+   "rainy_hours": 72,
+   "change": -0.6357784697309179
+  }
+ },
+ "replication_outage_hours_as_missing": {
+  "learn": {
+   "rainy_hours": 167,
+   "rainy_days": 50,
+   "change": -0.6410229416318878,
+   "mean_rentals_rainy": 603.7125748502993,
+   "mean_rentals_matched_dry": 1436.7057862810293,
+   "placebo_hours": 2539,
+   "placebo_change": -0.013950490751327866,
+   "ci_low": -0.6848567552870358,
+   "ci_high": -0.5898478184936516
+  },
+  "validate": {
+   "rainy_hours": 126,
+   "rainy_days": 37,
+   "change": -0.5572233605337964,
+   "mean_rentals_rainy": 513.2627118644068,
+   "mean_rentals_matched_dry": 1033.075056037696,
+   "placebo_hours": 1322,
+   "placebo_change": -0.005795274534980511,
+   "ci_low": -0.6214959046886259,
+   "ci_high": -0.4725207794133779
+  },
+  "test": {
+   "rainy_hours": 96,
+   "rainy_days": 21,
+   "change": -0.6256752928619038,
+   "mean_rentals_rainy": 449.59375,
+   "mean_rentals_matched_dry": 1061.2293450286097,
+   "placebo_hours": 1166,
+   "placebo_change": -0.00734562175758746,
+   "ci_low": -0.700070632095837,
+   "ci_high": -0.5277453318896905
+  },
+  "test_without_typhoon_days": {
+   "rainy_hours": 72,
+   "change": -0.6360226565812384
+  }
+ },
+ "outage_definition": "date with zero rentals in every service hour 06-23 (hours 0-5 may have trips)",
+ "outage_day_rentals_hours_0_5": {
+  "2023-08-03": 9.0
+ },
+ "outage_days": [
+  "2023-08-03"
+ ],
+ "outage_rainy_service_hours": 8,
+ "outage_dry_service_hours": 2,
+ "strict_matched": {
+  "rain_ge_0_5": {
+   "full_year": {
+    "treated_hours": 222,
+    "treated_days": 69,
+    "median_controls": 3.0,
+    "change": -0.6142043568523066,
+    "ci_low": -0.6544105006867392,
+    "ci_high": -0.5631812129362416,
+    "days_resampled": 364
+   },
+   "learn": {
+    "treated_hours": 78,
+    "treated_days": 29,
+    "median_controls": 3.0,
+    "change": -0.6374874507161166,
+    "ci_low": -0.6954946161372489,
+    "ci_high": -0.5623436893649163,
+    "days_resampled": 181
+   },
+   "validate": {
+    "treated_hours": 70,
+    "treated_days": 24,
+    "median_controls": 3.0,
+    "change": -0.5610499488941731,
+    "ci_low": -0.6339816574956708,
+    "ci_high": -0.4743617350688001,
+    "days_resampled": 91
+   },
+   "test": {
+    "treated_hours": 74,
+    "treated_days": 16,
+    "median_controls": 3.0,
+    "change": -0.6353927755415728,
+    "ci_low": -0.6993728675928829,
+    "ci_high": -0.5446395115186442,
+    "days_resampled": 92
+   }
+  },
+  "rain_ge_1_0": {
+   "full_year": {
+    "treated_hours": 128,
+    "treated_days": 54,
+    "median_controls": 3.0,
+    "change": -0.6791362084307363,
+    "ci_low": -0.7205666678989131,
+    "ci_high": -0.6287813356238441,
+    "days_resampled": 364
+   },
+   "learn": {
+    "treated_hours": 52,
+    "treated_days": 22,
+    "median_controls": 3.0,
+    "change": -0.6914824680837114,
+    "ci_low": -0.7529171228304539,
+    "ci_high": -0.6130089917052702,
+    "days_resampled": 181
+   },
+   "validate": {
+    "treated_hours": 43,
+    "treated_days": 21,
+    "median_controls": 3.0,
+    "change": -0.6219483233713399,
+    "ci_low": -0.6899617285321475,
+    "ci_high": -0.5347199545433144,
+    "days_resampled": 91
+   },
+   "test": {
+    "treated_hours": 33,
+    "treated_days": 11,
+    "median_controls": 3.0,
+    "change": -0.7243502929325736,
+    "ci_low": -0.7794653381098977,
+    "ci_high": -0.6143538795184763,
+    "days_resampled": 92
+   }
+  },
+  "trace_only": {
+   "full_year": {
+    "treated_hours": 310,
+    "treated_days": 90,
+    "median_controls": 3.0,
+    "change": -0.26443375552617754,
+    "ci_low": -0.30829280084283583,
+    "ci_high": -0.21683117047753592,
+    "days_resampled": 364
+   },
+   "learn": {
+    "treated_hours": 132,
+    "treated_days": 38,
+    "median_controls": 3.0,
+    "change": -0.27825470267154234,
+    "ci_low": -0.3546008033747752,
+    "ci_high": -0.19624667825125602,
+    "days_resampled": 181
+   },
+   "validate": {
+    "treated_hours": 49,
+    "treated_days": 24,
+    "median_controls": 3.0,
+    "change": -0.2829963157642667,
+    "ci_low": -0.36782800093365486,
+    "ci_high": -0.17458405957592082,
+    "days_resampled": 91
+   },
+   "test": {
+    "treated_hours": 129,
+    "treated_days": 28,
+    "median_controls": 3.0,
+    "change": -0.24270057156150593,
+    "ci_low": -0.31188652609919965,
+    "ci_high": -0.17223225500868197,
+    "days_resampled": 92
+   }
+  },
+  "rain_ge_0_5_no_typhoon": {
+   "full_year": {
+    "treated_hours": 143,
+    "treated_days": 50,
+    "median_controls": 3.0,
+    "change": -0.6307797589783153,
+    "ci_low": -0.6779076739966822,
+    "ci_high": -0.5635151506525619,
+    "days_resampled": 339
+   },
+   "learn": {
+    "treated_hours": 66,
+    "treated_days": 27,
+    "median_controls": 3.0,
+    "change": -0.6382994851167979,
+    "ci_low": -0.6978740392839956,
+    "ci_high": -0.5509791003437801,
+    "days_resampled": 178
+   },
+   "validate": {
+    "treated_hours": 24,
+    "treated_days": 10,
+    "median_controls": 3.0,
+    "change": -0.5573807967155717,
+    "ci_low": -0.6713874992543831,
+    "ci_high": -0.2805551190386918,
+    "days_resampled": 74
+   },
+   "test": {
+    "treated_hours": 53,
+    "treated_days": 13,
+    "median_controls": 3.0,
+    "change": -0.6510559345877687,
+    "ci_low": -0.7216453206716521,
+    "ci_high": -0.5278421030033849,
+    "days_resampled": 87
+   }
+  },
+  "rain_ge_0_5_min1control": {
+   "full_year": {
+    "treated_hours": 373,
+    "treated_days": 105,
+    "median_controls": 3.0,
+    "change": -0.6093766088416823,
+    "ci_low": -0.6465118839989825,
+    "ci_high": -0.5620133307714216,
+    "days_resampled": 364
+   },
+   "test": {
+    "treated_hours": 96,
+    "treated_days": 21,
+    "median_controls": 3.0,
+    "change": -0.6268941425466135,
+    "ci_low": -0.7035710069255015,
+    "ci_high": -0.5295260158608339,
+    "days_resampled": 92
+   }
+  },
+  "spec": "outage days (zero service-hour rentals) excluded from every scope; treated hour vs dry hours with same hour-of-day, same day_key (weekday 0-6; DGPA weekday holidays and weekend make-up workdays as own types), same calendar month; >=3 controls; 2000 day-cluster bootstrap resampling all days in scope"
+ },
+ "nb_glm": {
+  "full_year": {
+   "rain_only": {
+    "n_hours": 6552,
+    "n_days": 364,
+    "alpha_nb2": 0.04674841010710899,
+    "poisson_pearson_dispersion": 38.761076462484795,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.47176924777657875,
+     "ci_low": 0.4308984869345223,
+     "ci_high": 0.5165166040174545,
+     "p": 2.2552987187199225e-59
+    }
+   },
+   "rain_trace_wetbuffer": {
+    "n_hours": 6552,
+    "n_days": 364,
+    "alpha_nb2": 0.04270261561532077,
+    "poisson_pearson_dispersion": 35.095420146492394,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.4494270671647309,
+     "ci_low": 0.4104669025135964,
+     "ci_high": 0.4920852021524463,
+     "p": 5.875492001237911e-67
+    },
+    "trace_i": {
+     "rate_ratio": 0.7933444586144753,
+     "ci_low": 0.7666240284267377,
+     "ci_high": 0.8209962206714776,
+     "p": 4.920086588807629e-40
+    },
+    "wet_recent": {
+     "rate_ratio": 0.9088045544801451,
+     "ci_low": 0.8858026182626462,
+     "ci_high": 0.9324037897559732,
+     "p": 2.6506329914621397e-13
+    }
+   },
+   "rain_only_without_typhoon_days": {
+    "n_hours": 6102,
+    "n_days": 339,
+    "alpha_nb2": 0.04552372065509977,
+    "poisson_pearson_dispersion": 38.35774805856945,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.4528248638194156,
+     "ci_low": 0.408095230559879,
+     "ci_high": 0.5024571274987878,
+     "p": 2.0975694730837332e-50
+    }
+   },
+   "rain_only_daykey_weekday_holiday": {
+    "n_hours": 6552,
+    "n_days": 364,
+    "alpha_nb2": 0.039510275343712514,
+    "poisson_pearson_dispersion": 33.82929200266743,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.4713490642141682,
+     "ci_low": 0.43116036445758016,
+     "ci_high": 0.515283775249314,
+     "p": 1.8207959134366128e-61
+    }
+   },
+   "rain_ge1_only": {
+    "n_hours": 6552,
+    "n_days": 364,
+    "alpha_nb2": 0.05015167072045222,
+    "poisson_pearson_dispersion": 41.719392035864345,
+    "alpha_profile_converged": true,
+    "rain_ge1": {
+     "rate_ratio": 0.39321816935277515,
+     "ci_low": 0.34871041000809216,
+     "ci_high": 0.44340669011160183,
+     "p": 2.242855416955768e-52
+    }
+   }
+  },
+  "learn": {
+   "rain_only": {
+    "n_hours": 3258,
+    "n_days": 181,
+    "alpha_nb2": 0.05085940493996406,
+    "poisson_pearson_dispersion": 46.111892067403744,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.44158051579604574,
+     "ci_low": 0.3929664871401221,
+     "ci_high": 0.49620860381707815,
+     "p": 6.193315522772413e-43
+    }
+   },
+   "rain_trace_wetbuffer": {
+    "n_hours": 3258,
+    "n_days": 181,
+    "alpha_nb2": 0.045370770955622426,
+    "poisson_pearson_dispersion": 40.57292689435127,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.42119216165707984,
+     "ci_low": 0.37488044108465224,
+     "ci_high": 0.47322510752515934,
+     "p": 5.890214045363437e-48
+    },
+    "trace_i": {
+     "rate_ratio": 0.7727931343527987,
+     "ci_low": 0.7379166927746506,
+     "ci_high": 0.8093179546558953,
+     "p": 7.484526974388084e-28
+    },
+    "wet_recent": {
+     "rate_ratio": 0.8793516965605,
+     "ci_low": 0.8481922202662504,
+     "ci_high": 0.9116558579152034,
+     "p": 2.8510604221071608e-12
+    }
+   },
+   "rain_only_without_typhoon_days": {
+    "n_hours": 3204,
+    "n_days": 178,
+    "alpha_nb2": 0.051053804554321236,
+    "poisson_pearson_dispersion": 46.18152911293289,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.43752732245097675,
+     "ci_low": 0.38742334606915346,
+     "ci_high": 0.4941110540533907,
+     "p": 1.7374606950385027e-40
+    }
+   }
+  },
+  "validate": {
+   "rain_only": {
+    "n_hours": 1638,
+    "n_days": 91,
+    "alpha_nb2": 0.032186123650790634,
+    "poisson_pearson_dispersion": 21.62183384295933,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.597704472809914,
+     "ci_low": 0.5305495481867113,
+     "ci_high": 0.6733596099327057,
+     "p": 2.589988160898703e-17
+    }
+   },
+   "rain_trace_wetbuffer": {
+    "n_hours": 1638,
+    "n_days": 91,
+    "alpha_nb2": 0.030852209797373985,
+    "poisson_pearson_dispersion": 20.75653462324959,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.5634510521731761,
+     "ci_low": 0.49811033173423896,
+     "ci_high": 0.6373629856054572,
+     "p": 7.355596270252726e-20
+    },
+    "trace_i": {
+     "rate_ratio": 0.8228892649363103,
+     "ci_low": 0.7584462439532146,
+     "ci_high": 0.8928078261920845,
+     "p": 2.798005935038901e-06
+    },
+    "wet_recent": {
+     "rate_ratio": 0.9407731970299356,
+     "ci_low": 0.8950002441778578,
+     "ci_high": 0.9888871137269151,
+     "p": 0.016433881744634546
+    }
+   },
+   "rain_only_without_typhoon_days": {
+    "n_hours": 1332,
+    "n_days": 74,
+    "alpha_nb2": 0.02781239854757369,
+    "poisson_pearson_dispersion": 18.667489340921943,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.5611235774988619,
+     "ci_low": 0.4708989464067814,
+     "ci_high": 0.6686353231997526,
+     "p": 1.0433693265108611e-10
+    }
+   }
+  },
+  "test": {
+   "rain_only": {
+    "n_hours": 1656,
+    "n_days": 92,
+    "alpha_nb2": 0.03345953972915128,
+    "poisson_pearson_dispersion": 22.35973430589189,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.4415237212240649,
+     "ci_low": 0.3565343019410303,
+     "ci_high": 0.5467726256414701,
+     "p": 6.652231880918971e-14
+    }
+   },
+   "rain_trace_wetbuffer": {
+    "n_hours": 1656,
+    "n_days": 92,
+    "alpha_nb2": 0.028837313965510848,
+    "poisson_pearson_dispersion": 18.870749361223837,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.4202027711726706,
+     "ci_low": 0.3404733370400411,
+     "ci_high": 0.518602632547483,
+     "p": 6.650974757766556e-16
+    },
+    "trace_i": {
+     "rate_ratio": 0.8040436946985074,
+     "ci_low": 0.7615227331284206,
+     "ci_high": 0.8489388889660442,
+     "p": 3.612799290143088e-15
+    },
+    "wet_recent": {
+     "rate_ratio": 0.9373293715013793,
+     "ci_low": 0.8996577277336986,
+     "ci_high": 0.9765784515544506,
+     "p": 0.001985298895531154
+    }
+   },
+   "rain_only_without_typhoon_days": {
+    "n_hours": 1566,
+    "n_days": 87,
+    "alpha_nb2": 0.030891668274892384,
+    "poisson_pearson_dispersion": 20.768960025589642,
+    "alpha_profile_converged": true,
+    "rain05": {
+     "rate_ratio": 0.43030526057818896,
+     "ci_low": 0.33230458750055913,
+     "ci_high": 0.5572075266067507,
+     "p": 1.6035165961369246e-10
+    }
+   }
+  },
+  "spec": "NB2 GLM, service hours 6-23, rentals ~ rain + C(hour)*C(day_type) + C(month) + temp + (temp-25)^2 + typhoon/suspension-day flag; separate work-suspension-day flag; alpha by profile likelihood; SE clustered by date"
+ }
+}
