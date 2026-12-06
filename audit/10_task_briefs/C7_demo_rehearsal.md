@@ -4,7 +4,7 @@
 The live demo runs with Wi-Fi off, in under 2 minutes per script, on the machine used for the presentation.
 
 ## Files
-None to change. Uses `demo/mapreduce_demo.py`, `demo/offline_map.py` and `demo/README.md` (on branch `audit/claude`; they reach `main` when that branch is merged).
+None to change. Uses `demo/mapreduce_demo.py`, `demo/offline_map.py` and `demo/README.md` (on branch `audit/review-v2`; they reach `main` when that branch is merged).
 
 ## Steps
 1. On the demo laptop, run `ybp run` once, about 40 minutes. The scripts need `data/processed/` and `reports/tables/`.

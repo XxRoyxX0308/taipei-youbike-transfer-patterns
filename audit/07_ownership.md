@@ -44,7 +44,7 @@ Paths are relative to `src/youbike_patterns/` unless stated. Line counts are as 
 | `visualization/maps.py` (120) | station types, corridors → `reports/maps/*.html` | folium / Leaflet. **Online tiles**, so it needs internet | "Will it work without Wi-Fi?" Not as written. Use `demo/offline_map.py` |
 | `visualization/figures.py` (444), `style.py` (101), `__init__.py` | metrics and tables → `reports/figures/*.png` | One style module; every figure has a CSV table behind it | "Which table backs this figure?" `reports/tables/` |
 | `tests/test_mappers.py`, `tests/test_spark_io.py` | synthetic trips | Mappers checked against a local (non-Spark) count | - |
-| `demo/mapreduce_demo.py`, `demo/offline_map.py` (new on `audit/claude`) | one month of trips; station types | See `demo/README.md` | "Show me the MapReduce running." |
+| `demo/mapreduce_demo.py`, `demo/offline_map.py` (new on `audit/review-v2`) | one month of trips; station types | See `demo/README.md` | "Show me the MapReduce running." |
 
 ## Shared
 

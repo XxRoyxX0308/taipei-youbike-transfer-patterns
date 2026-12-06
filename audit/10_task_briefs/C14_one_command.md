@@ -18,7 +18,7 @@ One command rebuilds everything and checks it:
 - **Failure handling:** a deliberately broken test makes the command exit non-zero.
 
 ## Values to match
-None new. The test counts above were measured on `audit/claude` (`audit/08_verification_g.md` §6).
+None new. The test counts above were measured on `audit/review-v2` (`audit/08_verification_g.md` §6).
 
 ## Pitfalls
 - **CI.** `pytest -m audit` needs the real data, so CI cannot run `ybp all`. Keep CI as it is.

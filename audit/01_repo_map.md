@@ -1,6 +1,6 @@
 # 01 - Repository map
 
-Audit of branch `main` at commit `e6c1138` (audit branch: `audit/claude`). Written 2026-12-06.
+Audit of branch `main` at commit `e6c1138` (audit branch: `audit/review-v2`). Written 2026-12-06.
 Line numbers refer to that commit.
 
 ## 1. History and authorship

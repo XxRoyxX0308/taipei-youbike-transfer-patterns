@@ -1,7 +1,7 @@
 # 05 - H2 pre-registration: a non-circular test using land-use zoning
 
 **Status: written before any outcome data was computed for this test. NOT RUN. Waiting for team approval.**
-Written on 2026-12-06, on branch `audit/claude`. Any change after approval must be recorded in §11 together with its date and reason.
+Written on 2026-12-06, on branch `audit/review-v2`. Any change after approval must be recorded in §11 together with its date and reason.
 
 ## 1. Why a new test
 
@@ -118,3 +118,4 @@ The verdict is decided in this order; the first matching row wins.
 |---|---|---|---|
 | 2026-12-06 | Created | - | `ec0032e` |
 | 2026-12-06 | Decision rule made consistent: explicit order of verdicts; "contradicted" now needs the 2.5th percentile and an interval below 0; falsification paragraph matches the table; null sampling stated as within-decile. No data had been seen (verifier G confirmed no zoning file exists) | Inconsistency found by verifier G (`08_verification_g.md`) | `a8cc87d` |
+| 2026-12-06 | Branch name in the text (line 4) updated to the published name `audit/review-v2`. No change to the method or the decision rule | Branch published under a different name | the commit that adds this row (`git log -- audit/05_h2_preregistration.md`) |
