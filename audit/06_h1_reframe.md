@@ -17,7 +17,7 @@ The original wording claimed more. It said stations form "office, campus, reside
 | Seeds | pairwise ARI ≥ 0.987 (n_init 25); test ARI 0.903–0.954 over 20 seeds | - | Not an artefact of one seed |
 | What the axis is | rental share of trip ends explains **η² = 0.87** of between-cluster variance | - | The types are mostly one dimension |
 | Link to MRT | "transit hub" type: 56% MRT-named stations (base rate 14%); 93% of MRT-named stations fall in it | - | The rental-heavy end of the axis is MRT exits |
-| After removing the axis (rentals and returns normalised separately) | silhouette 0.130 at k = 4; 0.203 at k = 3 | null p95 0.178 (k = 4); 0.196, max 0.219 (k = 3) | **Little structure is left** beyond the axis: k = 4 is below the null, k = 3 only just above its p95 (still below the null max), k = 5 at the p95 |
+| After removing the axis (rentals and returns normalised separately) | silhouette 0.130 at k = 4; 0.203 at k = 3 | null p95 0.178 (k = 4); 0.196, max 0.219 (k = 3) | **Little structure is left** beyond the axis: k = 4 is below the null, k = 3 only just above its p95 (still below the null max), k = 5 just above its p95 in all 5 seeds |
 | Volume | ARI vs log-volume quartiles 0.07 | - | The types are not just busy vs quiet stations |
 
 The four types in order along the axis, with the share of trip ends that are rentals:
