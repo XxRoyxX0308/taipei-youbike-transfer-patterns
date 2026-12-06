@@ -67,6 +67,11 @@ def dataframe_results(trips) -> dict[str, pd.DataFrame]:
     """The same four aggregates with DataFrame groupBy (no Python per row)."""
     from pyspark.sql import functions as F
 
+    # The full join below does not match NULL keys, while reduceByKey would merge them.
+    # The processed trips have no NULL hours; fail loudly if that ever changes.
+    null_hours = trips.where(F.col("rent_hour").isNull() | F.col("return_hour").isNull()).count()
+    if null_hours:
+        raise ValueError(f"{null_hours} trips have a NULL rent or return hour")
     dep = (
         trips.where(F.col("origin_id").isNotNull())
         .groupBy(F.col("origin_id").alias("station_id"), F.col("rent_hour").alias("hour"))
