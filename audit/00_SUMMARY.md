@@ -1,4 +1,4 @@
-Current version: branch audit/claude. audit/independent-review is outdated (numbers later corrected by verifiers G, H, I).
+Current version: branch audit/review-v2 (remote)
 
 # Audit summary: branch `audit/independent-review`
 
