@@ -1,3 +1,5 @@
+Current version: branch audit/claude. audit/independent-review is outdated (numbers later corrected by verifiers G, H, I).
+
 # Audit summary: branch `audit/independent-review`
 
 This summarises what was done on this branch, how, and what changed. Start here, then
