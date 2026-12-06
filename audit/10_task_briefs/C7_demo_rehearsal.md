@@ -26,7 +26,7 @@ None to change. Uses `demo/mapreduce_demo.py`, `demo/offline_map.py` and `demo/R
 - **Offline map.** It shows 1,222 typed stations and 50 corridors, and makes no network request (checked by verifier G with headless Chrome and the network cut off).
 
 ## Pitfalls
-- **Cold start.** The first Spark start is slow, 28 s on a cold machine. Run the demo once before presenting.
-- **Do not raise cores to `local[*]`.** On Windows that starts one Python worker per core; 48 shuffle partitions took 134 s. Use the defaults (`--cores 4 --partitions 8`), or `--cores 8` if the laptop has them.
+- **Cold start.** The first Spark start is slow: 28 s on a cold machine (*measured by the author only; C7 rehearsal must re-measure*). Run the demo once before presenting.
+- **Do not raise cores to `local[*]`.** On Windows that starts one Python worker per core; 48 shuffle partitions took 134 s (*measured by the author only; C7 rehearsal must re-measure*). Use the defaults (`--cores 4 --partitions 8`), or `--cores 8` if the laptop has them.
 - **Java.** If Java is missing or older than 17, Spark does not start. Check `java -version` beforehand.
 - **Use the offline map.** The folium maps in `reports/maps/` need internet. Present the offline map.

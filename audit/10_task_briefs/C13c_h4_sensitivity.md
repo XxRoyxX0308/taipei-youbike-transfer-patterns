@@ -14,4 +14,4 @@ H3 already reports results without typhoon days. Do the same check for H4, so ro
 
 ## Pitfalls
 - **OD counts.** The `counts/od_pairs` table is keyed by split, not by date. Excluding days needs `daily_destinations` or the processed trips. Do not drop whole months.
-- **Order.** Do this after C6 is merged. Keep the diff inside `_section_h4` and rebase on `main` before the PR.
+- **Order and shared files.** Do this after C6 is merged: C6 edits the same `_section_h4` and `corridors.py`. `reporting.py` is also edited by C2, C3, C4, C10, C11 and C13b. Keep the diff inside `_section_h4` and rebase on `main` before the PR.

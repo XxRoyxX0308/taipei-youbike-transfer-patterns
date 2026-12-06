@@ -5,6 +5,7 @@ Match station names against a station list from **2023**, the same year as the t
 
 ## Files
 - `src/youbike_patterns/collect/stations.py`;
+- `src/youbike_patterns/cleanse/stations.py`: parsing only, if the 2023 schema differs;
 - `configs/pipeline.toml`: only `[sources.stations]`;
 - `data/manifest.json`: written by `ybp collect`, never by hand.
 

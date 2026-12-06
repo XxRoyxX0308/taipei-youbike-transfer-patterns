@@ -28,5 +28,5 @@ Every `![...]` image in the regenerated `FINDINGS.md` is followed by a takeaway 
 None new. Every number used in a caption must come from that hypothesis's metrics JSON, not be typed by hand.
 
 ## Pitfalls
-- **Do this task last.** It touches the caption lines of **every** section, so it overlaps C2 (`_section_h3`), C3 (`_section_h1`), C4 (`_section_h2`), C6 (`_section_h4`) and C10 (Data). Start only after those are merged, rebase on `main`, and change only caption lines.
+- **Do this task last.** It touches the caption lines of **every** section, so it overlaps C2 and C13b (`_section_h3`), C3 (`_section_h1`), C4 (`_section_h2`), C6 and C13c (`_section_h4`) and C10 (Data). Start only after those are merged, rebase on `main`, and change only caption lines.
 - **H1 and H2 wording.** The captions for these must match what 魏提安 presents. Ask him before writing them.

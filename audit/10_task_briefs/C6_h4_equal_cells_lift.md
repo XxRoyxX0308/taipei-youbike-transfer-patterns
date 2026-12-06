@@ -10,6 +10,8 @@ Also add a pair-lift table that names corridors (H4-3).
 - `src/youbike_patterns/reporting.py`: only `_section_h4`.
 - `configs/pipeline.toml`: only `[analysis.corridors]`, adding e.g. `lift_min_expected = 5` and `lift_min_observed = 30`.
 - `tests/test_hypotheses.py`: one synthetic test of `top_k_share`.
+- `README.md`: only the H4 row of the Results table.
+- `docs/methodology.md`: only the H4 section.
 
 ## Acceptance test, with values to match (`audit/recomputed/r_corridors.json`)
 
@@ -24,11 +26,11 @@ Also add a pair-lift table that names corridors (H4-3).
 | Top lift | `lift.test.top20_filtered_expected_ge5_observed_ge30[0]` | 吳興公車總站 → 泰和公園, 1,447 trips, lift 283.8, 0.52 km | same pair at rank 1 |
 | Median distance of the top 20 lifts | `lift.test.top20_filtered_median_km` | 0.52 km | ± 0.05 |
 
-**Headline sentence for the slide:** "The busiest 10% of pairs carry 78.4% of trips. With the same number of cells, a size-and-distance (gravity) null gives about 72.5%: an excess of about 6 points."
+**Headline sentence for the slide:** "Among pairs with coordinates, the busiest 10% carry 78.4% of trips (`null_gravity.observed_top10pct` = 0.7844). With the same number of cells, a size-and-distance (gravity) null gives about 72.5%: an excess of about 6 points." Over all test pairs after removing exact duplicates, the observed share is 78.3% (0.7834); quote the figure from the same scope as the null.
 
 ## Pitfalls
 - **Same K for both.** Use the same K (from the observed data) for the null and the observed share. Mixing in each null's own 10% re-creates the bug.
 - **Coordinates.** The gravity null needs coordinates. Pairs without them are dropped (about 3% of trips, `null_gravity.trips_dropped_no_coords_share` = 0.0299). Report the observed share in the same scope.
 - **Lift and distance.** Lift against the independent null mostly reflects short distance (`lift.test.distance_note`). Present top lifts as "short hops", not as special corridors.
 - **Rare pairs.** Without the expected ≥ 5 / observed ≥ 30 filter, the top lifts are pairs with 1–6 trips (`lift.test.top20_unfiltered_max_observed` = 6). Always apply the filter.
-- **Shared files.** `reporting.py` is also edited by C2, C3, C4, C10 and C11; `pipeline.toml` by C2, C3, C4, C12 and C13a. Keep your diff inside `_section_h4` and `[analysis.corridors]`, and rebase on `main` before the PR.
+- **Shared files.** `reporting.py` is also edited by C2, C3, C4, C10, C11 and C13c (C13c edits `_section_h4` and `corridors.py` after you); `pipeline.toml` by C2, C3, C4, C12 and C13a; `README.md` by C1, C2, C3, C4 and C14; `docs/methodology.md` by C2 and C8. Keep your diff inside `_section_h4`, `[analysis.corridors]`, the H4 README row and the H4 methodology section, and rebase on `main` before the PR.

@@ -32,7 +32,7 @@ All counts must match exactly.
 - **Duplicates.** They are kept because the evidence says they are chance collisions (finding DATA-2). The table must say "kept" and give the reason, not "removed".
 - **Timeliness.** For a 2023 archive this means the outage hours and the data's publication date, not freshness.
 - **Shared files.**
-  - `reporting.py` is also edited by C2, C3, C4, C6 and C11. Keep your diff in the Data lines or your new function.
+  - `reporting.py` is also edited by C2, C3, C4, C6, C11, C13b and C13c. Keep your diff in the Data lines or your new function.
   - `cleanse/runner.py` changed in `809ecc7`.
 
   Rebase on `main` before the PR.

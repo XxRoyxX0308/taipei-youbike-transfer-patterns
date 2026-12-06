@@ -18,9 +18,9 @@ One command rebuilds everything and checks it:
 - **Failure handling:** a deliberately broken test makes the command exit non-zero.
 
 ## Values to match
-None new. The test counts above were measured on `audit/claude` (`audit/09_verification_h.md`, `audit/08_verification_g.md` §6).
+None new. The test counts above were measured on `audit/claude` (`audit/08_verification_g.md` §6).
 
 ## Pitfalls
 - **CI.** `pytest -m audit` needs the real data, so CI cannot run `ybp all`. Keep CI as it is.
 - **Runtime.** The pipeline takes about 40 minutes. Do not add `ybp all` to a pre-commit hook.
-- **Shared files.** `cli.py` has a test (`tests/test_cli.py::test_every_stage_is_exposed`); update it. `README.md` is also edited by C1–C6. Keep your diff in Development and rebase on `main` before the PR.
+- **Shared files.** `cli.py` has a test (`tests/test_cli.py::test_every_stage_is_exposed`); update it. `README.md` is also edited by C1, C2, C3, C4 and C6. Keep your diff in Development and rebase on `main` before the PR.

@@ -35,8 +35,10 @@ The plan's tasks are listed in `audit/03_plan.md` and the session plan (Part C).
 
 | File | Tasks (section each one may edit) |
 |---|---|
-| `src/youbike_patterns/reporting.py` | C2 `_section_h3`; C3 `_section_h1`; C4 `_section_h2`; C6 `_section_h4`; C10 Data lines in `write_findings`; C11 figure captions in every section (**do C11 last**) |
+| `src/youbike_patterns/reporting.py` | C2 and C13b `_section_h3` (C13b after C2); C3 `_section_h1`; C4 `_section_h2`; C6 and C13c `_section_h4` (C13c after C6); C10 Data lines in `write_findings`; C11 figure captions in every section (**do C11 last**) |
 | `configs/pipeline.toml` | C2 `[analysis.rain]`; C3 `[analysis.station_types]`; C4 `[analysis.commute]`; C6 `[analysis.corridors]`; C12 `[sources.stations]`; C13a a new table |
 | `README.md` | C1 Quick start; C3/C4 Results rows H1/H2; C6 Results row H4; C2 Results row H3; C14 Development |
 | `docs/methodology.md` | C2 H3 section; C6 H4 section; C8 Limitations |
+| `src/youbike_patterns/analysis/rain.py` | C2, then C13b |
+| `src/youbike_patterns/analysis/corridors.py` | C6, then C13c |
 | `pyproject.toml` | C1 (lock); C2 (adds `statsmodels`). Coordinate: C2 adds the dependency, then C1 regenerates the lock |

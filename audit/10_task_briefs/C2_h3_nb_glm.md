@@ -9,6 +9,8 @@ The proposal promised a model that adjusts for hour, day type, month and tempera
 - `src/youbike_patterns/reporting.py`: only `_section_h3`.
 - `pyproject.toml`: add `statsmodels` to the dependencies, then tell the C1 owner so the lock is regenerated.
 - `tests/test_hypotheses.py`: one synthetic test, e.g. a known rate ratio recovered within 5%.
+- `README.md`: only the H3 row of the Results table.
+- `docs/methodology.md`: only the H3 section.
 
 ## Specification
 The audit's version is in `tests/audit/recompute/r_rain.py`; read it before writing yours. Its spec, from `r_rain.json` → `nb_glm.spec`:
@@ -33,5 +35,5 @@ The audit's version is in `tests/audit/recompute/r_rain.py`; read it before writ
 - **Time alignment.** Use the h+1 alignment the pipeline already uses. The audit found it the strongest (`alignment.strongest_negative_association`). Re-aligning silently moves the estimate.
 - **Interpretation.** Report RR, not a percentage of "riders lost". The result is an association, not causal.
 - **Outage day.** 2023-08-03 has zero-rental hours (a work-suspension day). Treat it as missing for the validate headline and keep −70.1% in a footnote.
-- **Shared files.** `reporting.py` is also edited by C3, C4, C6, C10 and C11, and `pipeline.toml` by C3, C4, C6, C12 and C13a. Keep your diff inside `_section_h3` and `[analysis.rain]`, and rebase on `main` before the PR.
+- **Shared files.** `reporting.py` is also edited by C3, C4, C6, C10, C11 and C13b (C13b edits `_section_h3` and `rain.py` after you); `pipeline.toml` by C3, C4, C6, C12 and C13a; `README.md` by C1, C3, C4, C6 and C14; `docs/methodology.md` by C6 and C8. Keep your diff inside `_section_h3`, `[analysis.rain]`, the H3 README row and the H3 methodology section, and rebase on `main` before the PR.
 - **Dependency.** statsmodels is a new dependency, so coordinate with C1.
