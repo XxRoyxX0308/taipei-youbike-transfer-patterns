@@ -21,7 +21,7 @@ read `01` → `04`. The base is `main` at `e6c1138`. Nothing on `main` was chang
 | Review | A fourth agent re-derived seven key claims and found two interpretation errors, which the original agents then corrected | `audit/recomputed/review_D.md` |
 | Nulls | Every H1–H4 score compared with a null: hour-shuffled profiles, a citywide-mean multinomial, random labels, the label rule alone, random station sets, a placebo, and independent and gravity nulls at equal cell count | `04_metrics.md` |
 | Fix | Only bugs that are IMPORTANT or worse and have a small local fix: one fix (NAME-2), in two commits | see §4 |
-| Verify | A fresh agent that wrote no fix: clean clone, all tests, CRITICAL findings re-checked from raw data | `05_final_verification.md` |
+| Verify | A fresh agent that wrote no fix: clean clone, all tests, CRITICAL findings re-checked from raw data | `05a_final_verification.md` |
 
 ## 3. Files added or changed
 
@@ -32,7 +32,7 @@ read `01` → `04`. The base is `main` at `e6c1138`. Nothing on `main` was chang
 | `audit/02_findings.md` | new | All findings: id, label, severity, file:line, how verified |
 | `audit/03_plan.md` | new | Dec 14 minimal demo, Jan 8 report, future phase, owners, explainability risk |
 | `audit/04_metrics.md` | new | Every metric we would show, recomputed, against its null |
-| `audit/05_final_verification.md` | new | Report of the independent final verifier |
+| `audit/05a_final_verification.md` | new | Report of the independent final verifier |
 | `audit/env/requirements-lock.txt` | new | Exact package versions that reproduced the results |
 | `audit/logs/*.log` | new | Raw logs of every reproduction step |
 | `audit/recomputed/*.json`, `review_D.md` | new | Cached recompute results and the reviewer's report |
@@ -71,7 +71,7 @@ No teammate file was deleted. No analysis code or verdict logic was changed.
 * The machine's disk was nearly full (2.4 GB free of 448 GB). Raw trip CSVs in `data/raw/trips/` are hard links to the earlier audit's byte-identical copies.
 * Unverified independently: the FP-growth rule counts, the corridor Spearman, the gravity top-1% share. They are marked UNVERIFIED in `02_findings.md`.
 
-* Final verifier notes (`05_final_verification.md`):
+* Final verifier notes (`05a_final_verification.md`):
   * After pulling this branch, re-run `ybp cleanse` before `ybp report`. A cleansing report written by the old code lacks the new fields, so `ybp report` stops with a KeyError.
   * Audit tests that compare with the teammate's results use `git show main:`, so a local `main` branch must exist (`git branch main origin/main` in a single-branch clone).
   * `r_cluster.py` caches to a temp path on this machine; it is recomputed when the path is missing.

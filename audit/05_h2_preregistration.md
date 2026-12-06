@@ -117,4 +117,4 @@ The verdict is decided in this order; the first matching row wins.
 | Date | Change | Reason | Commit |
 |---|---|---|---|
 | 2026-12-06 | Created | - | `ec0032e` |
-| 2026-12-06 | Decision rule made consistent: explicit order of verdicts; "contradicted" now needs the 2.5th percentile and an interval below 0; falsification paragraph matches the table; null sampling stated as within-decile. No data had been seen (verifier G confirmed no zoning file exists) | Inconsistency found by verifier G (`08_verification_g.md`) | (this commit) |
+| 2026-12-06 | Decision rule made consistent: explicit order of verdicts; "contradicted" now needs the 2.5th percentile and an interval below 0; falsification paragraph matches the table; null sampling stated as within-decile. No data had been seen (verifier G confirmed no zoning file exists) | Inconsistency found by verifier G (`08_verification_g.md`) | `a8cc87d` |
