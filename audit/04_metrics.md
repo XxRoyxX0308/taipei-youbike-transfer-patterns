@@ -12,14 +12,14 @@ clearly outside the null or baseline.
 | 1 | Rows; kept after cleansing | 7,388,479; 7,386,834 | same | - | n/a | Yes, as a data fact |
 | 2 | Exact duplicate rows (kept) | not reported | 16,699 (0.23%) | 0-s vs 1-s collision ratio 0.506 vs chance 0.5 | consistent with chance | Yes, one line: "kept, consistent with chance collisions" |
 | 3 | Trip ends matched / both ends matched | 99.13% / - | 99.13% / 98.28% | - | n/a | Yes, both. Trips lost to station-level work: 127,383 (1.72%) |
-| 4 | H1 test ARI (learned types vs independent re-fit), k = 4 | 0.929 | 0.944 | hour-shuffle null max 0.43; citywide-mean multinomial null mean 0.33 / max 0.51; random labels 0.005 | **yes** | Yes, **with the null next to it** |
+| 4 | H1 test ARI (learned types vs independent re-fit), k = 4 | 0.929 | 0.944 | hour-shuffle null max 0.449; citywide-mean multinomial null mean 0.305 / max 0.420; random labels 0.005 | **yes** | Yes, **with the null next to it** |
 | 5 | H1 pre-registered bar "ARI ≥ 0.5" | passed | - | null maxima 0.42–0.66 over k = 2..8 | **no**: the bar is inside the null range | No. Replace it with "ARI vs null" (#4) |
-| 6 | H1 persistence (station keeps its type) | 0.900 | 0.902 | hour-shuffle null that keeps station identity: mean 0.877, p95 0.901 | **no** | No. It measures self-similarity, not types |
-| 7 | H1 silhouette, k = 4 | 0.233 | 0.231 | null p95 0.059 (hour-shuffle) / 0.152 (multinomial) | yes, but absolute value is weak (< 0.25) | Yes, with the null; say "weak but real structure" |
+| 6 | H1 persistence (station keeps its type) | 0.900 | 0.902 | hour-shuffle null that keeps station identity: mean 0.877, p95 0.894, max 0.902 | **no** | No. It measures self-similarity, not types |
+| 7 | H1 silhouette, k = 4 | 0.233 | 0.231 | null p95 0.049 (hour-shuffle) / 0.137 (multinomial) | yes, but absolute value is weak (< 0.25) | Yes, with the null; say "weak but real structure" |
 | 8 | H1 best k by silhouette / gap | k = 4 by stability rule | silhouette max at **k = 2** (0.342); gap rises to k = 8 | - | k = 4 not supported independently | Show the k table honestly |
 | 9 | H1 stability vs threshold N (trip ends per month) | N = 100 only | ARI 0.70 / 0.89 / 0.94 / 0.75 / 0.90 at N = 0 / 50 / 100 / 200 / 500 | - | not robust | Yes, in the report (not on a slide) |
 | 10 | H1 confound: departure-share η² across clusters | - | 0.87 | - | the types *are* mostly this axis | Yes, as the honest interpretation |
-| 11 | H1 structure after removing the departure axis | - | silhouette 0.13 (k = 4) | null p95 0.18 | **no** | Yes, report text |
+| 11 | H1 structure after removing the departure axis | - | silhouette 0.130 (k = 4); 0.203 (k = 3) | null p95 0.178 (k = 4); 0.196, max 0.219 (k = 3) | **no** at k = 4; barely at k = 3 | Yes, report text |
 | 12 | Ward vs k-means agreement (k = 4) | - | ARI 0.57 | random labels ≈ 0 | moderate | Report |
 | 13 | H2 work effect (AM − PM to "office" types) | +32.2 pp | +32.0 pp | **label rule alone: +37.2 pp**; permuted labels ≈ 0 | **circular**, so not a test | **No**, not as evidence for H2 |
 | 14 | H2 home effect (PM − AM to "residential") | +30.1 pp | +30.1 pp | rule alone +37.4 pp | circular | No |

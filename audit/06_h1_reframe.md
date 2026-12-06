@@ -12,12 +12,12 @@ The original wording claimed more. It said stations form "office, campus, reside
 
 | What | Value | Null or reference | Reading |
 |---|---|---|---|
-| Stability: test ARI, learned types vs an independent test-period fit, k = 4 | **0.944** (repo 0.929) | hour-shuffle null max 0.43; citywide-mean multinomial null mean 0.33, max 0.51; random labels 0.005 | The types are real, repeatable structure |
-| Separation: silhouette, k = 4 | **0.231** | null 95th percentiles 0.059 (hour-shuffle) and 0.152 (multinomial) | Above the null but weak in absolute terms (< 0.25): the types overlap |
+| Stability: test ARI, learned types vs an independent test-period fit, k = 4 | **0.944** (repo 0.929) | hour-shuffle null max 0.449; citywide-mean multinomial null mean 0.305, max 0.420; random labels 0.005 | The types are real, repeatable structure |
+| Separation: silhouette, k = 4 | **0.231** | null 95th percentiles 0.049 (hour-shuffle) and 0.137 (multinomial) | Above the null but weak in absolute terms (< 0.25): the types overlap |
 | Seeds | pairwise ARI ≥ 0.987 (n_init 25); test ARI 0.903–0.954 over 20 seeds | - | Not an artefact of one seed |
 | What the axis is | rental share of trip ends explains **η² = 0.87** of between-cluster variance | - | The types are mostly one dimension |
 | Link to MRT | "transit hub" type: 56% MRT-named stations (base rate 14%); 93% of MRT-named stations fall in it | - | The rental-heavy end of the axis is MRT exits |
-| After removing the axis (rentals and returns normalised separately) | silhouette 0.13 at k = 4 | null 95th percentile 0.18 | **No structure is left** beyond the axis, for any k from 2 to 8 |
+| After removing the axis (rentals and returns normalised separately) | silhouette 0.130 at k = 4; 0.203 at k = 3 | null p95 0.178 (k = 4); 0.196, max 0.219 (k = 3) | **Little structure is left** beyond the axis: k = 4 is below the null, k = 3 only just above its p95 (still below the null max), k = 5 at the p95 |
 | Volume | ARI vs log-volume quartiles 0.07 | - | The types are not just busy vs quiet stations |
 
 The four types in order along the axis, with the share of trip ends that are rentals:
@@ -29,7 +29,7 @@ The four types in order along the axis, with the share of trip ends that are ren
 | 1 | residential (two-way) | 320 | 0.34 | 0.08 | 0.12 |
 | 3 | transit hub | 290 | 0.77 | 0.03 | 0.04 |
 
-Types 0 and 2 have nearly the same low rental share and differ in *when* bikes arrive (AM vs PM). That is the only part of the structure that is not the rental/return axis, and it comes from AM/PM arrival timing. That is exactly why H2 cannot use these labels (H2-1).
+Types 0 and 2 are both low-rental (0.18 and 0.09) and differ mainly in *when* bikes arrive (AM vs PM). That is the main part of the structure that is not the rental/return axis, and it comes from AM/PM arrival timing. That is exactly why H2 cannot use these labels (H2-1).
 
 ## 3. k = 4 is a choice, not a discovery
 
@@ -67,7 +67,7 @@ Types 0 and 2 have nearly the same low rental share and differ in *when* bikes a
 
 ## 5. Known weaknesses to state in the report
 
-- **H1-3:** the pre-registered pass bars are uninformative. "ARI ≥ 0.5" lies inside the null range (null maxima 0.42–0.66), and persistence 0.902 equals the 95th percentile of the null (0.901). Report ARI against the null instead.
+- **H1-3:** the pre-registered pass bars are uninformative. "ARI ≥ 0.5" lies inside the null range (null maxima 0.42–0.66), and persistence 0.902 equals the maximum of the null (0.902; p95 0.894). Report ARI against the null instead.
 - **H1-6:** results depend on the eligibility threshold. Test ARI is 0.70 / 0.89 / 0.94 / 0.75 / 0.90 at N = 0 / 50 / 100 / 200 / 500 trip ends per month. Keep N = 100 as pre-registered and show the sweep.
 - **H1-7:** Ward vs k-means at k = 4 give ARI 0.57. The exact borders between types depend on the method; the axis does not.
 - The data covers MRT/bus-to-bike transfers only, so "rental-heavy" partly reflects how the dataset was built.
