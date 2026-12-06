@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>YouBike transfer stations - offline map</title>
+<style>
+body{margin:0;font:13px system-ui,-apple-system,"Segoe UI",sans-serif;color:#191919;background:#fafafa}
+header{padding:10px 16px;border-bottom:1px solid #e5e5e5;background:#fff}
+h1{font-size:16px;margin:0 0 4px}
+.wrap{display:flex;gap:12px;padding:12px}
+svg{background:#fff;border:1px solid #e5e5e5;width:min(80vh,70vw);height:min(80vh,70vw);cursor:grab}
+aside{min-width:260px}
+label{display:flex;align-items:center;gap:6px;margin:3px 0}
+.sw{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tip{min-height:3em;margin-top:12px;padding:8px;background:#fff;border:1px solid #e5e5e5}
+</style></head><body>
+<header><h1>Where and When Taipei Rides: station types and top corridors (offline)</h1>
+<div>Type names are descriptive (audit/06_h1_reframe.md). Scroll to zoom, drag to pan. No basemap: grey dots are all stations.</div></header>
+<div class="wrap"><svg id="map" viewBox="0 0 __W__ __H__"></svg>
+<aside><b>Layers</b><div id="layers"></div><div id="tip">Hover a station or corridor.</div></aside></div>
+<script>
+const D=__DATA__;
+const NS="http://www.w3.org/2000/svg",svg=document.getElementById("map"),tip=document.getElementById("tip");
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+const bg=el("g",{});D.background.forEach(([x,y])=>el("circle",{cx:x,cy:y,r:1.2,fill:"#cfcfcf"},bg));
+const groups={};
+const cg=el("g",{});groups.corr=cg;
+D.lines.forEach(l=>{const e=el("line",{x1:l.c[0],y1:l.c[1],x2:l.c[2],y2:l.c[3],stroke:"#191919","stroke-width":l.w,"stroke-opacity":0.55,"stroke-linecap":"round"},cg);
+ e.addEventListener("mouseenter",()=>{tip.textContent=l.tip;});});
+D.legend.forEach(t=>{groups[t.id]=el("g",{});});
+D.points.forEach(p=>{const t=D.legend.find(l=>l.id===p.t);const e=el("circle",{cx:p.x,cy:p.y,r:3.2,fill:t.color,stroke:"#fff","stroke-width":0.6},groups[p.t]);
+ e.addEventListener("mouseenter",()=>{tip.textContent=p.tip;});});
+const box=document.getElementById("layers");
+function toggle(key,text,color){const lab=document.createElement("label");const cb=document.createElement("input");cb.type="checkbox";cb.checked=true;
+ cb.onchange=()=>{groups[key].style.display=cb.checked?"":"none";};const sw=document.createElement("span");sw.className="sw";sw.style.background=color;
+ const tx=document.createElement("span");tx.textContent=text;lab.append(cb,sw,tx);box.appendChild(lab);}
+D.legend.forEach(t=>toggle(t.id,t.label+" ("+t.count+")",t.color));
+toggle("corr","Top "+D.lines.length+" corridors (width = trips)","#191919");
+let vb=[0,0,__W__,__H__],drag=null;
+function apply(){svg.setAttribute("viewBox",vb.join(" "));}
+svg.addEventListener("wheel",e=>{e.preventDefault();const r=svg.getBoundingClientRect();const mx=vb[0]+(e.clientX-r.left)/r.width*vb[2],my=vb[1]+(e.clientY-r.top)/r.height*vb[3];
+ const f=e.deltaY<0?0.8:1.25;vb=[mx-(mx-vb[0])*f,my-(my-vb[1])*f,vb[2]*f,vb[3]*f];apply();},{passive:false});
+svg.addEventListener("mousedown",e=>{drag=[e.clientX,e.clientY];svg.style.cursor="grabbing";});
+window.addEventListener("mouseup",()=>{drag=null;svg.style.cursor="grab";});
+window.addEventListener("mousemove",e=>{if(!drag)return;const r=svg.getBoundingClientRect();vb[0]-=(e.clientX-drag[0])/r.width*vb[2];vb[1]-=(e.clientY-drag[1])/r.height*vb[3];drag=[e.clientX,e.clientY];apply();});
+</script></body></html>
