@@ -55,7 +55,7 @@ No new trip data and no data about people.
 
 **Null: volume-matched random station sets.** For the CE set:
 1. Bin Taipei City stations into deciles of **learn-split** (Jan–Jun) total trip ends over all hours and day types.
-2. Draw a random set with the same number of stations from each decile as the CE set has, sampling without replacement from all Taipei City stations.
+2. Draw a random set by sampling, **within each decile**, as many stations as the CE set has in that decile, without replacement, from all Taipei City stations in that decile.
 3. Compute Δ for that set on test.
 
 Do this 2,000 times with seed **20261206**. Repeat the procedure for the R set.
@@ -71,14 +71,16 @@ A metric **passes** if all three conditions hold:
 - its bootstrap 95% interval excludes 0;
 - the effect is at least **2.0 percentage points**, the smallest effect we would call meaningful.
 
-| Result | Verdict for Dec 14 / Jan 8 |
-|---|---|
-| Δ_CE and Δ_R both pass | **H2 supported** (an association, at zoning level) |
-| Exactly one passes | **H2 partially supported**: name which half |
-| Neither passes | **H2 not supported** |
-| Δ_CE or Δ_R is below the 5th percentile of its null (the effect runs the other way) | **H2 contradicted** |
+The verdict is decided in this order; the first matching row wins.
 
-**What falsifies H2.** It is falsified if, on test, AM trips are no more likely than PM trips to end in commercial or educational zones beyond what random stations of the same busyness show, **or** if PM trips are no more likely than AM trips to end in residential zones beyond the same null.
+| Order | Result | Verdict for Dec 14 / Jan 8 |
+|---|---|---|
+| 1 | Δ_CE or Δ_R is **below the 2.5th percentile** of its null **and** its bootstrap interval lies entirely below 0 (the effect runs the other way) | **H2 contradicted**, naming which half |
+| 2 | Δ_CE and Δ_R both pass | **H2 supported** (an association, at zoning level) |
+| 3 | Exactly one passes | **H2 partially supported**: name which half; the other half is "not supported" |
+| 4 | Neither passes | **H2 not supported** |
+
+**What falsifies H2.** H2 as a whole holds only if **both** halves pass all three conditions (Holm-adjusted p ≤ 0.05, interval excluding 0, effect ≥ 2 pp). A half fails if any one condition fails. If one half fails, H2 is only partially supported (row 3). If both fail, H2 is not supported (row 4). If either half runs the other way (row 1), H2 is contradicted.
 
 ## 7. Locked procedure
 
@@ -114,4 +116,5 @@ A metric **passes** if all three conditions hold:
 
 | Date | Change | Reason | Commit |
 |---|---|---|---|
-| 2026-12-06 | Created | - | (this commit) |
+| 2026-12-06 | Created | - | `ec0032e` |
+| 2026-12-06 | Decision rule made consistent: explicit order of verdicts; "contradicted" now needs the 2.5th percentile and an interval below 0; falsification paragraph matches the table; null sampling stated as within-decile. No data had been seen (verifier G confirmed no zoning file exists) | Inconsistency found by verifier G (`08_verification_g.md`) | (this commit) |
