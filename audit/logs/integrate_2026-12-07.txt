@@ -1,0 +1,59 @@
+# integrate/audit-into-main @ a1863eb  (2026-12-07T08:38:09Z)
+## ruff check src tests demo
+All checks passed!
+EXIT=0
+
+## pytest -q
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 35%]
+sssssssssssssssssssssssssssssssssssssssssss............................. [ 71%]
+.........................................................                [100%]
+=========================== short test summary info ===========================
+SKIPPED [14] tests\audit\test_audit_cluster.py: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_cluster.py:100: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_cluster.py:111: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_cluster.py:121: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_cluster.py:133: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_cluster.py:142: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_cluster.py:152: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_cluster.py:168: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_cluster.py:181: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_cluster.py:196: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_cluster.py:218: audit test: run with `pytest -m audit`
+SKIPPED [12] tests\audit\test_audit_corridors.py: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_corridors.py:79: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_corridors.py:135: audit test: run with `pytest -m audit`
+SKIPPED [21] tests\audit\test_audit_data.py: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_data.py:130: audit test: run with `pytest -m audit`
+SKIPPED [10] tests\audit\test_audit_rain.py: audit test: run with `pytest -m audit`
+SKIPPED [3] tests\audit\test_audit_rain.py:94: audit test: run with `pytest -m audit`
+SKIPPED [1] tests\audit\test_audit_rain.py:110: audit test: run with `pytest -m audit`
+SKIPPED [12] tests\audit\test_audit_rain.py:126: audit test: run with `pytest -m audit`
+SKIPPED [12] tests\audit\test_audit_rain.py:153: audit test: run with `pytest -m audit`
+SKIPPED [12] tests\audit\test_audit_spark.py:31: audit test: run with `pytest -m audit`
+SKIPPED [5] tests\audit\test_audit_spark.py: audit test: run with `pytest -m audit`
+86 passed, 115 skipped in 53.29s
+SUCCESS: The process with PID 41536 (child process of PID 40648) has been terminated.
+SUCCESS: The process with PID 40648 (child process of PID 40964) has been terminated.
+SUCCESS: The process with PID 40964 (child process of PID 32520) has been terminated.
+EXIT=0
+
+## pytest -m audit tests/audit -q
+...........xxxxxx.xx.x.x.....x......x............x...................x.. [ 62%]
+...........................................                              [100%]
+=========================== short test summary info ===========================
+XFAIL tests/audit/test_audit_cluster.py::test_preregistered_ari_threshold_exceeds_null_max_across_k - FINDING H1-ARI-BAR: pre-registered min_test_ari=0.5 (configs/pipeline.toml) lies inside the multinomial-null ARI range across k=2..8 (null means 0.23-0.39, maxima 0.42-0.66, 20 runs per k), so passing the 0.5 bar is not evidence of structure
+XFAIL tests/audit/test_audit_cluster.py::test_persistence_above_identity_preserving_null - FINDING: persistence 0.90 is no higher than an hour-shuffled null that keeps station identity (p95 0.90); persistence measures station self-similarity, not types
+XFAIL tests/audit/test_audit_cluster.py::test_test_ari_robust_to_threshold - FINDING: test ARI is not robust to the eligibility threshold (5-seed means 0.89/0.95/0.75/0.91 at N=50/100/200/500 trip ends per month; N=200 dip 0.752-0.756 across seeds, so not a seed artefact)
+XFAIL tests/audit/test_audit_cluster.py::test_selected_k_best_by_silhouette - FINDING: silhouette is maximal at k=2 (0.342); k_candidates in configs/pipeline.toml start at 3, and k=4 is not best by silhouette
+XFAIL tests/audit/test_audit_cluster.py::test_gap_statistic_supports_k4 - FINDING: gap statistic (both references) increases monotonically to k=8; no Tibshirani k in 2..8, so gap gives no support for k=4
+XFAIL tests/audit/test_audit_cluster.py::test_clusters_not_reducible_to_departure_share - FINDING: departure share alone explains eta^2=0.87 of its variance across clusters and 76% of between-cluster SS is linear in departure share; types are mostly a departure-share (MRT-exit) axis
+XFAIL tests/audit/test_audit_cluster.py::test_role_normalised_k4_structure_above_null - FINDING: with departure and arrival blocks normalised separately, k=4 silhouette (0.128-0.132 over 5 seeds) is below the multinomial-null p95 (0.178, 20 runs); no k in 2..8 clears the null max; once the departure-share axis is removed, almost no structure is left
+XFAIL tests/audit/test_audit_cluster.py::test_ward_agrees_with_kmeans - FINDING: Ward k=4 agrees with k-means k=4 only at ARI 0.57; the partition is algorithm-dependent
+XFAIL tests/audit/test_audit_cluster.py::test_h2_clustering_adds_beyond_labelling_rule - FINDING (circularity, station_types.py:229-233 + commute.py): the per-station AM>PM arrival rule with NO clustering gives a larger effect (+37pp/+37pp) than the clusters (+32/+30pp); H2's effect is the labelling rule re-measured, not evidence of types
+XFAIL tests/audit/test_audit_cluster.py::test_campus_name_effect_beats_random_station_sets - FINDING H2-2: campus-name effect not above random station sets (+0.8pp vs random same-size set p95 +1.8pp, 300 sets); a day-only bootstrap CI ignores between-station variation
+XFAIL tests/audit/test_audit_corridors.py::test_independent_null_compared_at_same_number_of_pairs - FINDING H4-1: analysis/corridors.py:228/237 takes each null's top 10% of ITS OWN non-empty cells (independent null ~471k cells in the pipeline) and compares it with the top 10% of ~132k observed pairs. At the same NUMBER of top cells (K = 10% of observed pairs) the independent null carries ~25%, not 47%. Not like-for-like (conservative for the verdict).
+XFAIL tests/audit/test_audit_corridors.py::test_corridor_table_reports_lift_or_expected - FINDING H4-3: corridors ranked by raw volume; no pair lift with minimum support (main:reports/tables/h4_top_corridors.csv has no lift/expected column).
+XFAIL tests/audit/test_audit_data.py::test_arrivals_stay_in_rent_split - FINDING SPLIT-1 (MINOR): arrivals are assigned to the split of their return hour (station_types.py:105-107), so 58 arrivals of rentals on 06-30/09-30 cross into the next split
+XFAIL tests/audit/test_audit_rain.py::test_validate_estimate_not_driven_by_outage_hours - FINDING H3-1: the validate headline (-70.1%) counts 8 'rainy' hours on 2023-08-03, a day with 9 rentals in hours 0-5 and zero rentals in every service hour 06-23 (system closed for Typhoon Khanun); the missing hours are zero-filled at analysis/mapreduce.py:53. Treating them as missing gives -55.7%; a service outage is not a rider response to rain.
+101 passed, 14 xfailed in 5.55s
+EXIT=0
