@@ -153,6 +153,9 @@ class StationTypeSettings:
     min_trip_ends_per_month: int
     min_trip_ends_sweep: tuple[int, ...]
     n_init: int
+    gap_references: int
+    null_n_init: int
+    null_replicates: int
     min_test_ari: float
     min_test_persistence: float
     name_keywords: dict[str, tuple[str, ...]]

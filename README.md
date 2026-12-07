@@ -17,7 +17,7 @@ Full numbers, intervals and figures: [`reports/FINDINGS.md`](reports/FINDINGS.md
 
 | | Hypothesis | Verdict on the test split |
 |---|---|---|
-| **H1** | Stations form a few stable usage types | **Supported.** 4 types (office, residential, two-way residential, transit hub); ARI 0.93, 90% of stations keep their type. k = 4 is a modelling choice; k = 2 (transit hubs vs. the rest) is reported next to it, as are other activity thresholds (ARI 0.70-0.93) and a whole-day 8/1/1 split (ARI 0.90) |
+| **H1** | Stations form a few stable usage types | **Supported.** 4 types (AM-arrival, balanced, PM-arrival, rental-heavy); ARI 0.93, 90% of stations keep their type. k = 4 is a modelling choice; k = 2 (rental-heavy vs. mixed) is reported next to it, as are other activity thresholds (ARI 0.70-0.93) and a whole-day 8/1/1 split (ARI 0.90) |
 | **H2** | Morning riders head to offices and campuses; evening riders to homes | **Withdrawn.** The first test was circular (types are named from the same AM/PM contrast). A zoning-based test is pre-registered and runs once for the Jan 8 report |
 | **H3** | Riding drops in rainy hours compared with similar dry hours | **Supported.** Rentals are 63% lower than in matched dry hours (95% CI -70% to -53%); a dry-vs-dry placebo shows -0.7% |
 | **H4** | A few station-to-station trips carry a large share of all trips | **Supported.** The busiest 10% of pairs carry 78% of trips, against 47% under an independent-ends null. A gravity null (station sizes + trip length) explains most of it (74%) |

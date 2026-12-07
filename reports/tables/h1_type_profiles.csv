@@ -1,289 +1,289 @@
-type_id,day_type,role,hour,share,type_label
-0,workday,departures,6,0.001956644863395814,office
-0,workday,departures,7,0.00777212159029518,office
-0,workday,departures,8,0.019829678290254137,office
-0,workday,departures,9,0.0178523155552176,office
-0,workday,departures,10,0.011169034802046804,office
-0,workday,departures,11,0.007549772025142712,office
-0,workday,departures,12,0.0060649472419078984,office
-0,workday,departures,13,0.007076741205811834,office
-0,workday,departures,14,0.006829369822112498,office
-0,workday,departures,15,0.006426455545638793,office
-0,workday,departures,16,0.0068002893723523245,office
-0,workday,departures,17,0.00670094170535028,office
-0,workday,departures,18,0.00668978188747441,office
-0,workday,departures,19,0.0057208332934450355,office
-0,workday,departures,20,0.0032660567674045638,office
-0,workday,departures,21,0.002697096385013069,office
-0,workday,departures,22,0.0022945711738998594,office
-0,workday,departures,23,0.0010674547426925234,office
-0,workday,arrivals,6,0.019963098780309482,office
-0,workday,arrivals,7,0.08369471607520233,office
-0,workday,arrivals,8,0.1250258980819954,office
-0,workday,arrivals,9,0.062456500651037195,office
-0,workday,arrivals,10,0.030796569126235303,office
-0,workday,arrivals,11,0.0212177161118229,office
-0,workday,arrivals,12,0.024786746598238426,office
-0,workday,arrivals,13,0.027622978778851722,office
-0,workday,arrivals,14,0.021489002475343178,office
-0,workday,arrivals,15,0.019404741186447104,office
-0,workday,arrivals,16,0.021036676243713102,office
-0,workday,arrivals,17,0.02619164767451957,office
-0,workday,arrivals,18,0.03200661302718261,office
-0,workday,arrivals,19,0.021170189071613086,office
-0,workday,arrivals,20,0.013119958077880559,office
-0,workday,arrivals,21,0.012535765791077087,office
-0,workday,arrivals,22,0.010335601718410877,office
-0,workday,arrivals,23,0.005245541144961211,office
-0,day_off,departures,6,0.0008131841397486093,office
-0,day_off,departures,7,0.0011619200726587595,office
-0,day_off,departures,8,0.0022205995665304282,office
-0,day_off,departures,9,0.003048151715282179,office
-0,day_off,departures,10,0.0034503354877486103,office
-0,day_off,departures,11,0.0037830566587953134,office
-0,day_off,departures,12,0.0036214090949220294,office
-0,day_off,departures,13,0.004391919273496565,office
-0,day_off,departures,14,0.004960622776537935,office
-0,day_off,departures,15,0.005568789558304994,office
-0,day_off,departures,16,0.005102281672351995,office
-0,day_off,departures,17,0.004342887401456497,office
-0,day_off,departures,18,0.003656345208540497,office
-0,day_off,departures,19,0.0027863126031777573,office
-0,day_off,departures,20,0.0025472878850094664,office
-0,day_off,departures,21,0.002362192389388637,office
-0,day_off,departures,22,0.0020996259425704288,office
-0,day_off,departures,23,0.0010171469913742924,office
-0,day_off,arrivals,6,0.006469424612233486,office
-0,day_off,arrivals,7,0.012347290516286805,office
-0,day_off,arrivals,8,0.018264460130613818,office
-0,day_off,arrivals,9,0.016324465388004743,office
-0,day_off,arrivals,10,0.014974438969706629,office
-0,day_off,arrivals,11,0.01360489567700148,office
-0,day_off,arrivals,12,0.014874713777223486,office
-0,day_off,arrivals,13,0.01743751839790398,office
-0,day_off,arrivals,14,0.016517678844695554,office
-0,day_off,arrivals,15,0.015522005092026942,office
-0,day_off,arrivals,16,0.014025578181675403,office
-0,day_off,arrivals,17,0.015277425627513504,office
-0,day_off,arrivals,18,0.015358115741961473,office
-0,day_off,arrivals,19,0.011276677454200823,office
-0,day_off,arrivals,20,0.010099740844075084,office
-0,day_off,arrivals,21,0.010162271203538728,office
-0,day_off,arrivals,22,0.009155362639605095,office
-0,day_off,arrivals,23,0.005509801579541491,office
-1,workday,departures,6,0.002684234485024568,residential (two-way)
-1,workday,departures,7,0.009715411249373775,residential (two-way)
-1,workday,departures,8,0.015917727583064815,residential (two-way)
-1,workday,departures,9,0.01067317585987724,residential (two-way)
-1,workday,departures,10,0.0083563779042736,residential (two-way)
-1,workday,departures,11,0.008020871754392683,residential (two-way)
-1,workday,departures,12,0.008625937987333916,residential (two-way)
-1,workday,departures,13,0.009325612205178429,residential (two-way)
-1,workday,departures,14,0.009190317785115584,residential (two-way)
-1,workday,departures,15,0.010364837923164174,residential (two-way)
-1,workday,departures,16,0.013898841306463192,residential (two-way)
-1,workday,departures,17,0.018074910989506997,residential (two-way)
-1,workday,departures,18,0.02300434679561409,residential (two-way)
-1,workday,departures,19,0.020669886612205614,residential (two-way)
-1,workday,departures,20,0.012886392749920478,residential (two-way)
-1,workday,departures,21,0.010607690157785118,residential (two-way)
-1,workday,departures,22,0.010197521131664007,residential (two-way)
-1,workday,departures,23,0.00471034406077081,residential (two-way)
-1,workday,arrivals,6,0.006239539944896267,residential (two-way)
-1,workday,arrivals,7,0.024495971686816012,residential (two-way)
-1,workday,arrivals,8,0.03183597181414303,residential (two-way)
-1,workday,arrivals,9,0.02049323186734353,residential (two-way)
-1,workday,arrivals,10,0.014004730845738517,residential (two-way)
-1,workday,arrivals,11,0.013885574020930871,residential (two-way)
-1,workday,arrivals,12,0.015307390263004695,residential (two-way)
-1,workday,arrivals,13,0.016631971247118873,residential (two-way)
-1,workday,arrivals,14,0.015739627447972908,residential (two-way)
-1,workday,arrivals,15,0.017700419551650734,residential (two-way)
-1,workday,arrivals,16,0.026349224064548638,residential (two-way)
-1,workday,arrivals,17,0.03650566929909964,residential (two-way)
-1,workday,arrivals,18,0.04577001004087776,residential (two-way)
-1,workday,arrivals,19,0.035207125507170034,residential (two-way)
-1,workday,arrivals,20,0.02140531121309041,residential (two-way)
-1,workday,arrivals,21,0.019067200826260823,residential (two-way)
-1,workday,arrivals,22,0.015614782914300013,residential (two-way)
-1,workday,arrivals,23,0.008753986898877027,residential (two-way)
-1,day_off,departures,6,0.0013774787020029784,residential (two-way)
-1,day_off,departures,7,0.002607036395106012,residential (two-way)
-1,day_off,departures,8,0.0042680026830585575,residential (two-way)
-1,day_off,departures,9,0.005463577963158219,residential (two-way)
-1,day_off,departures,10,0.006609430468414908,residential (two-way)
-1,day_off,departures,11,0.00734170951973256,residential (two-way)
-1,day_off,departures,12,0.007715639813557833,residential (two-way)
-1,day_off,departures,13,0.00911901747480668,residential (two-way)
-1,day_off,departures,14,0.01005616512230874,residential (two-way)
-1,day_off,departures,15,0.011371816831213273,residential (two-way)
-1,day_off,departures,16,0.01159093921022878,residential (two-way)
-1,day_off,departures,17,0.011750408917946882,residential (two-way)
-1,day_off,departures,18,0.011100982887188216,residential (two-way)
-1,day_off,departures,19,0.008734542289608346,residential (two-way)
-1,day_off,departures,20,0.0070041520885161706,residential (two-way)
-1,day_off,departures,21,0.00746908304188966,residential (two-way)
-1,day_off,departures,22,0.007344102214685025,residential (two-way)
-1,day_off,departures,23,0.004012375528101293,residential (two-way)
-1,day_off,arrivals,6,0.004098356890285768,residential (two-way)
-1,day_off,arrivals,7,0.007281951357822144,residential (two-way)
-1,day_off,arrivals,8,0.010316622297898731,residential (two-way)
-1,day_off,arrivals,9,0.01238948037914241,residential (two-way)
-1,day_off,arrivals,10,0.012866984957791016,residential (two-way)
-1,day_off,arrivals,11,0.014985165550081095,residential (two-way)
-1,day_off,arrivals,12,0.016280402161674222,residential (two-way)
-1,day_off,arrivals,13,0.01818765021104842,residential (two-way)
-1,day_off,arrivals,14,0.018675818402016892,residential (two-way)
-1,day_off,arrivals,15,0.01937200455710166,residential (two-way)
-1,day_off,arrivals,16,0.021293491499647387,residential (two-way)
-1,day_off,arrivals,17,0.024150656097892,residential (two-way)
-1,day_off,arrivals,18,0.02285025396017798,residential (two-way)
-1,day_off,arrivals,19,0.018222192786152083,residential (two-way)
-1,day_off,arrivals,20,0.014913472031224376,residential (two-way)
-1,day_off,arrivals,21,0.014978284618779616,residential (two-way)
-1,day_off,arrivals,22,0.013457762538477505,residential (two-way)
-1,day_off,arrivals,23,0.008810810556693693,residential (two-way)
-2,workday,departures,6,0.0004318397844542852,residential
-2,workday,departures,7,0.0014290157907461982,residential
-2,workday,departures,8,0.002192499771868337,residential
-2,workday,departures,9,0.001629085570179341,residential
-2,workday,departures,10,0.0015757219617093918,residential
-2,workday,departures,11,0.001616067968632525,residential
-2,workday,departures,12,0.001810634822837837,residential
-2,workday,departures,13,0.001954516353268598,residential
-2,workday,departures,14,0.0021061243395050365,residential
-2,workday,departures,15,0.0024135515441116202,residential
-2,workday,departures,16,0.0037681541158790725,residential
-2,workday,departures,17,0.005918657220269003,residential
-2,workday,departures,18,0.007190674682930356,residential
-2,workday,departures,19,0.006790950144852544,residential
-2,workday,departures,20,0.004362244982127122,residential
-2,workday,departures,21,0.0033535603695031735,residential
-2,workday,departures,22,0.0031671540131076015,residential
-2,workday,departures,23,0.0016048241121420217,residential
-2,workday,arrivals,6,0.0060597164204900375,residential
-2,workday,arrivals,7,0.021971682823567637,residential
-2,workday,arrivals,8,0.028877857179704203,residential
-2,workday,arrivals,9,0.016684870409299158,residential
-2,workday,arrivals,10,0.012085035257273943,residential
-2,workday,arrivals,11,0.012116360846094291,residential
-2,workday,arrivals,12,0.01570486404096129,residential
-2,workday,arrivals,13,0.016335594991929953,residential
-2,workday,arrivals,14,0.01684858153408422,residential
-2,workday,arrivals,15,0.020694595933802365,residential
-2,workday,arrivals,16,0.0403305632309988,residential
-2,workday,arrivals,17,0.06258523580532699,residential
-2,workday,arrivals,18,0.08261776608713971,residential
-2,workday,arrivals,19,0.06016571794593306,residential
-2,workday,arrivals,20,0.04093851778869715,residential
-2,workday,arrivals,21,0.039852586868544926,residential
-2,workday,arrivals,22,0.03382423606519471,residential
-2,workday,arrivals,23,0.01725851824745289,residential
-2,day_off,departures,6,0.0002046505491886442,residential
-2,day_off,departures,7,0.0004779807147319694,residential
-2,day_off,departures,8,0.0008555821628872084,residential
-2,day_off,departures,9,0.0013370429390651762,residential
-2,day_off,departures,10,0.001759771198851087,residential
-2,day_off,departures,11,0.0018297272290054686,residential
-2,day_off,departures,12,0.0018539495189304534,residential
-2,day_off,departures,13,0.002215478923584243,residential
-2,day_off,departures,14,0.0025641661342814697,residential
-2,day_off,departures,15,0.0029406220422261834,residential
-2,day_off,departures,16,0.0034522394464103776,residential
-2,day_off,departures,17,0.0038251401738471987,residential
-2,day_off,departures,18,0.0032126533932724157,residential
-2,day_off,departures,19,0.002666631914817815,residential
-2,day_off,departures,20,0.0022160510798785744,residential
-2,day_off,departures,21,0.002317915575397878,residential
-2,day_off,departures,22,0.002109793457787402,residential
-2,day_off,departures,23,0.0013022170362368191,residential
-2,day_off,arrivals,6,0.0038382114326856523,residential
-2,day_off,arrivals,7,0.0071250197785479325,residential
-2,day_off,arrivals,8,0.010087049835055682,residential
-2,day_off,arrivals,9,0.011808587079051561,residential
-2,day_off,arrivals,10,0.012319008196743078,residential
-2,day_off,arrivals,11,0.013859267024353776,residential
-2,day_off,arrivals,12,0.01772954466471886,residential
-2,day_off,arrivals,13,0.019332777777748743,residential
-2,day_off,arrivals,14,0.021062090495328843,residential
-2,day_off,arrivals,15,0.023679063956549083,residential
-2,day_off,arrivals,16,0.027095150125841266,residential
-2,day_off,arrivals,17,0.03429696790753969,residential
-2,day_off,arrivals,18,0.03349202598344685,residential
-2,day_off,arrivals,19,0.02827272167017914,residential
-2,day_off,arrivals,20,0.02714826239129618,residential
-2,day_off,arrivals,21,0.0291314266661696,residential
-2,day_off,arrivals,22,0.0272075423546683,residential
-2,day_off,arrivals,23,0.01710609014505598,residential
-3,workday,departures,6,0.00906435467178873,transit hub
-3,workday,departures,7,0.039229200845952834,transit hub
-3,workday,departures,8,0.06361588682984057,transit hub
-3,workday,departures,9,0.034275717927889485,transit hub
-3,workday,departures,10,0.01972079737799471,transit hub
-3,workday,departures,11,0.016373535415312123,transit hub
-3,workday,departures,12,0.018423109138070985,transit hub
-3,workday,departures,13,0.020955815346467878,transit hub
-3,workday,departures,14,0.01869628724134714,transit hub
-3,workday,departures,15,0.01965312919137063,transit hub
-3,workday,departures,16,0.028531616172834465,transit hub
-3,workday,departures,17,0.0393733380821977,transit hub
-3,workday,departures,18,0.050351419437445255,transit hub
-3,workday,departures,19,0.036708165244552095,transit hub
-3,workday,departures,20,0.022873534539126928,transit hub
-3,workday,departures,21,0.02155243224337659,transit hub
-3,workday,departures,22,0.01817316598524506,transit hub
-3,workday,departures,23,0.00915504471554365,transit hub
-3,workday,arrivals,6,0.001998242656862272,transit hub
-3,workday,arrivals,7,0.007572860060684929,transit hub
-3,workday,arrivals,8,0.010500044398189797,transit hub
-3,workday,arrivals,9,0.007663582809111039,transit hub
-3,workday,arrivals,10,0.006106862579860794,transit hub
-3,workday,arrivals,11,0.006509896770168217,transit hub
-3,workday,arrivals,12,0.007080025265019857,transit hub
-3,workday,arrivals,13,0.007677307559060973,transit hub
-3,workday,arrivals,14,0.007154695020634455,transit hub
-3,workday,arrivals,15,0.008087429060312184,transit hub
-3,workday,arrivals,16,0.00989988837857135,transit hub
-3,workday,arrivals,17,0.0119268082972709,transit hub
-3,workday,arrivals,18,0.013324836348271299,transit hub
-3,workday,arrivals,19,0.010405902926988321,transit hub
-3,workday,arrivals,20,0.006576435162094824,transit hub
-3,workday,arrivals,21,0.004817757927339139,transit hub
-3,workday,arrivals,22,0.003382993433459545,transit hub
-3,workday,arrivals,23,0.0018629481053879164,transit hub
-3,day_off,departures,6,0.004232847099251197,transit hub
-3,day_off,departures,7,0.008183471338838743,transit hub
-3,day_off,departures,8,0.012382926588205336,transit hub
-3,day_off,departures,9,0.014325845046027578,transit hub
-3,day_off,departures,10,0.014442233962789987,transit hub
-3,day_off,departures,11,0.014670066190923245,transit hub
-3,day_off,departures,12,0.01618003425581012,transit hub
-3,day_off,departures,13,0.0191735294034244,transit hub
-3,day_off,departures,14,0.02003095660412092,transit hub
-3,day_off,departures,15,0.020651448041379385,transit hub
-3,day_off,departures,16,0.020841440045902652,transit hub
-3,day_off,departures,17,0.022979148948402934,transit hub
-3,day_off,departures,18,0.02178459418944814,transit hub
-3,day_off,departures,19,0.017527080537712077,transit hub
-3,day_off,departures,20,0.016174711598136708,transit hub
-3,day_off,departures,21,0.017087276233139333,transit hub
-3,day_off,departures,22,0.01586579995729086,transit hub
-3,day_off,departures,23,0.009696232601160109,transit hub
-3,day_off,arrivals,6,0.0008311606156239669,transit hub
-3,day_off,arrivals,7,0.001960294225572899,transit hub
-3,day_off,arrivals,8,0.002921141456003971,transit hub
-3,day_off,arrivals,9,0.004086768195520976,transit hub
-3,day_off,arrivals,10,0.004897454425199818,transit hub
-3,day_off,arrivals,11,0.00580951413341389,transit hub
-3,day_off,arrivals,12,0.006307566372912439,transit hub
-3,day_off,arrivals,13,0.007071344934878515,transit hub
-3,day_off,arrivals,14,0.0071908064676132,transit hub
-3,day_off,arrivals,15,0.007818431236385946,transit hub
-3,day_off,arrivals,16,0.008844576180661949,transit hub
-3,day_off,arrivals,17,0.009369742987520517,transit hub
-3,day_off,arrivals,18,0.007965201412638522,transit hub
-3,day_off,arrivals,19,0.0060314711463373945,transit hub
-3,day_off,arrivals,20,0.0045050778663279665,transit hub
-3,day_off,arrivals,21,0.0039825428140610524,transit hub
-3,day_off,arrivals,22,0.0030972317720236228,transit hub
-3,day_off,arrivals,23,0.0018049639496949795,transit hub
+type_id,day_type,role,hour,share,type_name,type_label
+0,workday,departures,6,0.001956644863395814,AM-arrival,office
+0,workday,departures,7,0.00777212159029518,AM-arrival,office
+0,workday,departures,8,0.019829678290254137,AM-arrival,office
+0,workday,departures,9,0.0178523155552176,AM-arrival,office
+0,workday,departures,10,0.011169034802046804,AM-arrival,office
+0,workday,departures,11,0.007549772025142712,AM-arrival,office
+0,workday,departures,12,0.0060649472419078984,AM-arrival,office
+0,workday,departures,13,0.007076741205811834,AM-arrival,office
+0,workday,departures,14,0.006829369822112498,AM-arrival,office
+0,workday,departures,15,0.006426455545638793,AM-arrival,office
+0,workday,departures,16,0.0068002893723523245,AM-arrival,office
+0,workday,departures,17,0.00670094170535028,AM-arrival,office
+0,workday,departures,18,0.00668978188747441,AM-arrival,office
+0,workday,departures,19,0.0057208332934450355,AM-arrival,office
+0,workday,departures,20,0.0032660567674045638,AM-arrival,office
+0,workday,departures,21,0.002697096385013069,AM-arrival,office
+0,workday,departures,22,0.0022945711738998594,AM-arrival,office
+0,workday,departures,23,0.0010674547426925234,AM-arrival,office
+0,workday,arrivals,6,0.019963098780309482,AM-arrival,office
+0,workday,arrivals,7,0.08369471607520233,AM-arrival,office
+0,workday,arrivals,8,0.1250258980819954,AM-arrival,office
+0,workday,arrivals,9,0.062456500651037195,AM-arrival,office
+0,workday,arrivals,10,0.030796569126235303,AM-arrival,office
+0,workday,arrivals,11,0.0212177161118229,AM-arrival,office
+0,workday,arrivals,12,0.024786746598238426,AM-arrival,office
+0,workday,arrivals,13,0.027622978778851722,AM-arrival,office
+0,workday,arrivals,14,0.021489002475343178,AM-arrival,office
+0,workday,arrivals,15,0.019404741186447104,AM-arrival,office
+0,workday,arrivals,16,0.021036676243713102,AM-arrival,office
+0,workday,arrivals,17,0.02619164767451957,AM-arrival,office
+0,workday,arrivals,18,0.03200661302718261,AM-arrival,office
+0,workday,arrivals,19,0.021170189071613086,AM-arrival,office
+0,workday,arrivals,20,0.013119958077880559,AM-arrival,office
+0,workday,arrivals,21,0.012535765791077087,AM-arrival,office
+0,workday,arrivals,22,0.010335601718410877,AM-arrival,office
+0,workday,arrivals,23,0.005245541144961211,AM-arrival,office
+0,day_off,departures,6,0.0008131841397486093,AM-arrival,office
+0,day_off,departures,7,0.0011619200726587595,AM-arrival,office
+0,day_off,departures,8,0.0022205995665304282,AM-arrival,office
+0,day_off,departures,9,0.003048151715282179,AM-arrival,office
+0,day_off,departures,10,0.0034503354877486103,AM-arrival,office
+0,day_off,departures,11,0.0037830566587953134,AM-arrival,office
+0,day_off,departures,12,0.0036214090949220294,AM-arrival,office
+0,day_off,departures,13,0.004391919273496565,AM-arrival,office
+0,day_off,departures,14,0.004960622776537935,AM-arrival,office
+0,day_off,departures,15,0.005568789558304994,AM-arrival,office
+0,day_off,departures,16,0.005102281672351995,AM-arrival,office
+0,day_off,departures,17,0.004342887401456497,AM-arrival,office
+0,day_off,departures,18,0.003656345208540497,AM-arrival,office
+0,day_off,departures,19,0.0027863126031777573,AM-arrival,office
+0,day_off,departures,20,0.0025472878850094664,AM-arrival,office
+0,day_off,departures,21,0.002362192389388637,AM-arrival,office
+0,day_off,departures,22,0.0020996259425704288,AM-arrival,office
+0,day_off,departures,23,0.0010171469913742924,AM-arrival,office
+0,day_off,arrivals,6,0.006469424612233486,AM-arrival,office
+0,day_off,arrivals,7,0.012347290516286805,AM-arrival,office
+0,day_off,arrivals,8,0.018264460130613818,AM-arrival,office
+0,day_off,arrivals,9,0.016324465388004743,AM-arrival,office
+0,day_off,arrivals,10,0.014974438969706629,AM-arrival,office
+0,day_off,arrivals,11,0.01360489567700148,AM-arrival,office
+0,day_off,arrivals,12,0.014874713777223486,AM-arrival,office
+0,day_off,arrivals,13,0.01743751839790398,AM-arrival,office
+0,day_off,arrivals,14,0.016517678844695554,AM-arrival,office
+0,day_off,arrivals,15,0.015522005092026942,AM-arrival,office
+0,day_off,arrivals,16,0.014025578181675403,AM-arrival,office
+0,day_off,arrivals,17,0.015277425627513504,AM-arrival,office
+0,day_off,arrivals,18,0.015358115741961473,AM-arrival,office
+0,day_off,arrivals,19,0.011276677454200823,AM-arrival,office
+0,day_off,arrivals,20,0.010099740844075084,AM-arrival,office
+0,day_off,arrivals,21,0.010162271203538728,AM-arrival,office
+0,day_off,arrivals,22,0.009155362639605095,AM-arrival,office
+0,day_off,arrivals,23,0.005509801579541491,AM-arrival,office
+1,workday,departures,6,0.002684234485024568,balanced,residential (two-way)
+1,workday,departures,7,0.009715411249373775,balanced,residential (two-way)
+1,workday,departures,8,0.015917727583064815,balanced,residential (two-way)
+1,workday,departures,9,0.01067317585987724,balanced,residential (two-way)
+1,workday,departures,10,0.0083563779042736,balanced,residential (two-way)
+1,workday,departures,11,0.008020871754392683,balanced,residential (two-way)
+1,workday,departures,12,0.008625937987333916,balanced,residential (two-way)
+1,workday,departures,13,0.009325612205178429,balanced,residential (two-way)
+1,workday,departures,14,0.009190317785115584,balanced,residential (two-way)
+1,workday,departures,15,0.010364837923164174,balanced,residential (two-way)
+1,workday,departures,16,0.013898841306463192,balanced,residential (two-way)
+1,workday,departures,17,0.018074910989506997,balanced,residential (two-way)
+1,workday,departures,18,0.02300434679561409,balanced,residential (two-way)
+1,workday,departures,19,0.020669886612205614,balanced,residential (two-way)
+1,workday,departures,20,0.012886392749920478,balanced,residential (two-way)
+1,workday,departures,21,0.010607690157785118,balanced,residential (two-way)
+1,workday,departures,22,0.010197521131664007,balanced,residential (two-way)
+1,workday,departures,23,0.00471034406077081,balanced,residential (two-way)
+1,workday,arrivals,6,0.006239539944896267,balanced,residential (two-way)
+1,workday,arrivals,7,0.024495971686816012,balanced,residential (two-way)
+1,workday,arrivals,8,0.03183597181414303,balanced,residential (two-way)
+1,workday,arrivals,9,0.02049323186734353,balanced,residential (two-way)
+1,workday,arrivals,10,0.014004730845738517,balanced,residential (two-way)
+1,workday,arrivals,11,0.013885574020930871,balanced,residential (two-way)
+1,workday,arrivals,12,0.015307390263004695,balanced,residential (two-way)
+1,workday,arrivals,13,0.016631971247118873,balanced,residential (two-way)
+1,workday,arrivals,14,0.015739627447972908,balanced,residential (two-way)
+1,workday,arrivals,15,0.017700419551650734,balanced,residential (two-way)
+1,workday,arrivals,16,0.026349224064548638,balanced,residential (two-way)
+1,workday,arrivals,17,0.03650566929909964,balanced,residential (two-way)
+1,workday,arrivals,18,0.04577001004087776,balanced,residential (two-way)
+1,workday,arrivals,19,0.035207125507170034,balanced,residential (two-way)
+1,workday,arrivals,20,0.02140531121309041,balanced,residential (two-way)
+1,workday,arrivals,21,0.019067200826260823,balanced,residential (two-way)
+1,workday,arrivals,22,0.015614782914300013,balanced,residential (two-way)
+1,workday,arrivals,23,0.008753986898877027,balanced,residential (two-way)
+1,day_off,departures,6,0.0013774787020029784,balanced,residential (two-way)
+1,day_off,departures,7,0.002607036395106012,balanced,residential (two-way)
+1,day_off,departures,8,0.0042680026830585575,balanced,residential (two-way)
+1,day_off,departures,9,0.005463577963158219,balanced,residential (two-way)
+1,day_off,departures,10,0.006609430468414908,balanced,residential (two-way)
+1,day_off,departures,11,0.00734170951973256,balanced,residential (two-way)
+1,day_off,departures,12,0.007715639813557833,balanced,residential (two-way)
+1,day_off,departures,13,0.00911901747480668,balanced,residential (two-way)
+1,day_off,departures,14,0.01005616512230874,balanced,residential (two-way)
+1,day_off,departures,15,0.011371816831213273,balanced,residential (two-way)
+1,day_off,departures,16,0.01159093921022878,balanced,residential (two-way)
+1,day_off,departures,17,0.011750408917946882,balanced,residential (two-way)
+1,day_off,departures,18,0.011100982887188216,balanced,residential (two-way)
+1,day_off,departures,19,0.008734542289608346,balanced,residential (two-way)
+1,day_off,departures,20,0.0070041520885161706,balanced,residential (two-way)
+1,day_off,departures,21,0.00746908304188966,balanced,residential (two-way)
+1,day_off,departures,22,0.007344102214685025,balanced,residential (two-way)
+1,day_off,departures,23,0.004012375528101293,balanced,residential (two-way)
+1,day_off,arrivals,6,0.004098356890285768,balanced,residential (two-way)
+1,day_off,arrivals,7,0.007281951357822144,balanced,residential (two-way)
+1,day_off,arrivals,8,0.010316622297898731,balanced,residential (two-way)
+1,day_off,arrivals,9,0.01238948037914241,balanced,residential (two-way)
+1,day_off,arrivals,10,0.012866984957791016,balanced,residential (two-way)
+1,day_off,arrivals,11,0.014985165550081095,balanced,residential (two-way)
+1,day_off,arrivals,12,0.016280402161674222,balanced,residential (two-way)
+1,day_off,arrivals,13,0.01818765021104842,balanced,residential (two-way)
+1,day_off,arrivals,14,0.018675818402016892,balanced,residential (two-way)
+1,day_off,arrivals,15,0.01937200455710166,balanced,residential (two-way)
+1,day_off,arrivals,16,0.021293491499647387,balanced,residential (two-way)
+1,day_off,arrivals,17,0.024150656097892,balanced,residential (two-way)
+1,day_off,arrivals,18,0.02285025396017798,balanced,residential (two-way)
+1,day_off,arrivals,19,0.018222192786152083,balanced,residential (two-way)
+1,day_off,arrivals,20,0.014913472031224376,balanced,residential (two-way)
+1,day_off,arrivals,21,0.014978284618779616,balanced,residential (two-way)
+1,day_off,arrivals,22,0.013457762538477505,balanced,residential (two-way)
+1,day_off,arrivals,23,0.008810810556693693,balanced,residential (two-way)
+2,workday,departures,6,0.0004318397844542852,PM-arrival,residential
+2,workday,departures,7,0.0014290157907461982,PM-arrival,residential
+2,workday,departures,8,0.002192499771868337,PM-arrival,residential
+2,workday,departures,9,0.001629085570179341,PM-arrival,residential
+2,workday,departures,10,0.0015757219617093918,PM-arrival,residential
+2,workday,departures,11,0.001616067968632525,PM-arrival,residential
+2,workday,departures,12,0.001810634822837837,PM-arrival,residential
+2,workday,departures,13,0.001954516353268598,PM-arrival,residential
+2,workday,departures,14,0.0021061243395050365,PM-arrival,residential
+2,workday,departures,15,0.0024135515441116202,PM-arrival,residential
+2,workday,departures,16,0.0037681541158790725,PM-arrival,residential
+2,workday,departures,17,0.005918657220269003,PM-arrival,residential
+2,workday,departures,18,0.007190674682930356,PM-arrival,residential
+2,workday,departures,19,0.006790950144852544,PM-arrival,residential
+2,workday,departures,20,0.004362244982127122,PM-arrival,residential
+2,workday,departures,21,0.0033535603695031735,PM-arrival,residential
+2,workday,departures,22,0.0031671540131076015,PM-arrival,residential
+2,workday,departures,23,0.0016048241121420217,PM-arrival,residential
+2,workday,arrivals,6,0.0060597164204900375,PM-arrival,residential
+2,workday,arrivals,7,0.021971682823567637,PM-arrival,residential
+2,workday,arrivals,8,0.028877857179704203,PM-arrival,residential
+2,workday,arrivals,9,0.016684870409299158,PM-arrival,residential
+2,workday,arrivals,10,0.012085035257273943,PM-arrival,residential
+2,workday,arrivals,11,0.012116360846094291,PM-arrival,residential
+2,workday,arrivals,12,0.01570486404096129,PM-arrival,residential
+2,workday,arrivals,13,0.016335594991929953,PM-arrival,residential
+2,workday,arrivals,14,0.01684858153408422,PM-arrival,residential
+2,workday,arrivals,15,0.020694595933802365,PM-arrival,residential
+2,workday,arrivals,16,0.0403305632309988,PM-arrival,residential
+2,workday,arrivals,17,0.06258523580532699,PM-arrival,residential
+2,workday,arrivals,18,0.08261776608713971,PM-arrival,residential
+2,workday,arrivals,19,0.06016571794593306,PM-arrival,residential
+2,workday,arrivals,20,0.04093851778869715,PM-arrival,residential
+2,workday,arrivals,21,0.039852586868544926,PM-arrival,residential
+2,workday,arrivals,22,0.03382423606519471,PM-arrival,residential
+2,workday,arrivals,23,0.01725851824745289,PM-arrival,residential
+2,day_off,departures,6,0.0002046505491886442,PM-arrival,residential
+2,day_off,departures,7,0.0004779807147319694,PM-arrival,residential
+2,day_off,departures,8,0.0008555821628872084,PM-arrival,residential
+2,day_off,departures,9,0.0013370429390651762,PM-arrival,residential
+2,day_off,departures,10,0.001759771198851087,PM-arrival,residential
+2,day_off,departures,11,0.0018297272290054686,PM-arrival,residential
+2,day_off,departures,12,0.0018539495189304534,PM-arrival,residential
+2,day_off,departures,13,0.002215478923584243,PM-arrival,residential
+2,day_off,departures,14,0.0025641661342814697,PM-arrival,residential
+2,day_off,departures,15,0.0029406220422261834,PM-arrival,residential
+2,day_off,departures,16,0.0034522394464103776,PM-arrival,residential
+2,day_off,departures,17,0.0038251401738471987,PM-arrival,residential
+2,day_off,departures,18,0.0032126533932724157,PM-arrival,residential
+2,day_off,departures,19,0.002666631914817815,PM-arrival,residential
+2,day_off,departures,20,0.0022160510798785744,PM-arrival,residential
+2,day_off,departures,21,0.002317915575397878,PM-arrival,residential
+2,day_off,departures,22,0.002109793457787402,PM-arrival,residential
+2,day_off,departures,23,0.0013022170362368191,PM-arrival,residential
+2,day_off,arrivals,6,0.0038382114326856523,PM-arrival,residential
+2,day_off,arrivals,7,0.0071250197785479325,PM-arrival,residential
+2,day_off,arrivals,8,0.010087049835055682,PM-arrival,residential
+2,day_off,arrivals,9,0.011808587079051561,PM-arrival,residential
+2,day_off,arrivals,10,0.012319008196743078,PM-arrival,residential
+2,day_off,arrivals,11,0.013859267024353776,PM-arrival,residential
+2,day_off,arrivals,12,0.01772954466471886,PM-arrival,residential
+2,day_off,arrivals,13,0.019332777777748743,PM-arrival,residential
+2,day_off,arrivals,14,0.021062090495328843,PM-arrival,residential
+2,day_off,arrivals,15,0.023679063956549083,PM-arrival,residential
+2,day_off,arrivals,16,0.027095150125841266,PM-arrival,residential
+2,day_off,arrivals,17,0.03429696790753969,PM-arrival,residential
+2,day_off,arrivals,18,0.03349202598344685,PM-arrival,residential
+2,day_off,arrivals,19,0.02827272167017914,PM-arrival,residential
+2,day_off,arrivals,20,0.02714826239129618,PM-arrival,residential
+2,day_off,arrivals,21,0.0291314266661696,PM-arrival,residential
+2,day_off,arrivals,22,0.0272075423546683,PM-arrival,residential
+2,day_off,arrivals,23,0.01710609014505598,PM-arrival,residential
+3,workday,departures,6,0.00906435467178873,rental-heavy,transit hub
+3,workday,departures,7,0.039229200845952834,rental-heavy,transit hub
+3,workday,departures,8,0.06361588682984057,rental-heavy,transit hub
+3,workday,departures,9,0.034275717927889485,rental-heavy,transit hub
+3,workday,departures,10,0.01972079737799471,rental-heavy,transit hub
+3,workday,departures,11,0.016373535415312123,rental-heavy,transit hub
+3,workday,departures,12,0.018423109138070985,rental-heavy,transit hub
+3,workday,departures,13,0.020955815346467878,rental-heavy,transit hub
+3,workday,departures,14,0.01869628724134714,rental-heavy,transit hub
+3,workday,departures,15,0.01965312919137063,rental-heavy,transit hub
+3,workday,departures,16,0.028531616172834465,rental-heavy,transit hub
+3,workday,departures,17,0.0393733380821977,rental-heavy,transit hub
+3,workday,departures,18,0.050351419437445255,rental-heavy,transit hub
+3,workday,departures,19,0.036708165244552095,rental-heavy,transit hub
+3,workday,departures,20,0.022873534539126928,rental-heavy,transit hub
+3,workday,departures,21,0.02155243224337659,rental-heavy,transit hub
+3,workday,departures,22,0.01817316598524506,rental-heavy,transit hub
+3,workday,departures,23,0.00915504471554365,rental-heavy,transit hub
+3,workday,arrivals,6,0.001998242656862272,rental-heavy,transit hub
+3,workday,arrivals,7,0.007572860060684929,rental-heavy,transit hub
+3,workday,arrivals,8,0.010500044398189797,rental-heavy,transit hub
+3,workday,arrivals,9,0.007663582809111039,rental-heavy,transit hub
+3,workday,arrivals,10,0.006106862579860794,rental-heavy,transit hub
+3,workday,arrivals,11,0.006509896770168217,rental-heavy,transit hub
+3,workday,arrivals,12,0.007080025265019857,rental-heavy,transit hub
+3,workday,arrivals,13,0.007677307559060973,rental-heavy,transit hub
+3,workday,arrivals,14,0.007154695020634455,rental-heavy,transit hub
+3,workday,arrivals,15,0.008087429060312184,rental-heavy,transit hub
+3,workday,arrivals,16,0.00989988837857135,rental-heavy,transit hub
+3,workday,arrivals,17,0.0119268082972709,rental-heavy,transit hub
+3,workday,arrivals,18,0.013324836348271299,rental-heavy,transit hub
+3,workday,arrivals,19,0.010405902926988321,rental-heavy,transit hub
+3,workday,arrivals,20,0.006576435162094824,rental-heavy,transit hub
+3,workday,arrivals,21,0.004817757927339139,rental-heavy,transit hub
+3,workday,arrivals,22,0.003382993433459545,rental-heavy,transit hub
+3,workday,arrivals,23,0.0018629481053879164,rental-heavy,transit hub
+3,day_off,departures,6,0.004232847099251197,rental-heavy,transit hub
+3,day_off,departures,7,0.008183471338838743,rental-heavy,transit hub
+3,day_off,departures,8,0.012382926588205336,rental-heavy,transit hub
+3,day_off,departures,9,0.014325845046027578,rental-heavy,transit hub
+3,day_off,departures,10,0.014442233962789987,rental-heavy,transit hub
+3,day_off,departures,11,0.014670066190923245,rental-heavy,transit hub
+3,day_off,departures,12,0.01618003425581012,rental-heavy,transit hub
+3,day_off,departures,13,0.0191735294034244,rental-heavy,transit hub
+3,day_off,departures,14,0.02003095660412092,rental-heavy,transit hub
+3,day_off,departures,15,0.020651448041379385,rental-heavy,transit hub
+3,day_off,departures,16,0.020841440045902652,rental-heavy,transit hub
+3,day_off,departures,17,0.022979148948402934,rental-heavy,transit hub
+3,day_off,departures,18,0.02178459418944814,rental-heavy,transit hub
+3,day_off,departures,19,0.017527080537712077,rental-heavy,transit hub
+3,day_off,departures,20,0.016174711598136708,rental-heavy,transit hub
+3,day_off,departures,21,0.017087276233139333,rental-heavy,transit hub
+3,day_off,departures,22,0.01586579995729086,rental-heavy,transit hub
+3,day_off,departures,23,0.009696232601160109,rental-heavy,transit hub
+3,day_off,arrivals,6,0.0008311606156239669,rental-heavy,transit hub
+3,day_off,arrivals,7,0.001960294225572899,rental-heavy,transit hub
+3,day_off,arrivals,8,0.002921141456003971,rental-heavy,transit hub
+3,day_off,arrivals,9,0.004086768195520976,rental-heavy,transit hub
+3,day_off,arrivals,10,0.004897454425199818,rental-heavy,transit hub
+3,day_off,arrivals,11,0.00580951413341389,rental-heavy,transit hub
+3,day_off,arrivals,12,0.006307566372912439,rental-heavy,transit hub
+3,day_off,arrivals,13,0.007071344934878515,rental-heavy,transit hub
+3,day_off,arrivals,14,0.0071908064676132,rental-heavy,transit hub
+3,day_off,arrivals,15,0.007818431236385946,rental-heavy,transit hub
+3,day_off,arrivals,16,0.008844576180661949,rental-heavy,transit hub
+3,day_off,arrivals,17,0.009369742987520517,rental-heavy,transit hub
+3,day_off,arrivals,18,0.007965201412638522,rental-heavy,transit hub
+3,day_off,arrivals,19,0.0060314711463373945,rental-heavy,transit hub
+3,day_off,arrivals,20,0.0045050778663279665,rental-heavy,transit hub
+3,day_off,arrivals,21,0.0039825428140610524,rental-heavy,transit hub
+3,day_off,arrivals,22,0.0030972317720236228,rental-heavy,transit hub
+3,day_off,arrivals,23,0.0018049639496949795,rental-heavy,transit hub

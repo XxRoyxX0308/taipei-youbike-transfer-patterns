@@ -48,14 +48,16 @@ are plain Python, tested against a pure-Python reference and on Spark.
 2. **k-means** on the square root of the shares (Hellinger distance).
 3. **k = 4 is a modelling choice**: the smallest k that separates the AM-arrival and
    PM-arrival ends of the low-rental stations. Silhouette and validate stability are
-   highest at k = 2, which only splits transit hubs from everything else, so k = 2 is
+   highest at k = 2, which only splits rental-heavy stations from the rest, so k = 2 is
    reported next to k = 4. Stability compares the learned types, applied to another
    split, with an independent k-means fit there (ARI, NMI).
 4. **Test.** H1 holds if test ARI >= 0.5 and at least 70% of stations keep their type.
-5. **Naming** from the centroids: departure-dominated -> *transit hub*; day-off-heavy ->
-   *leisure*; AM arrivals >= 1.25x PM -> *office* (*campus* if school-named stations are
-   over-represented 2x); PM >= 1.25x AM -> *residential*; otherwise *mixed*; a
-   *(two-way)* qualifier marks non-hub types with at least 25% departures.
+5. **Naming** from the centroid shares, in order: departures >= 65% of trip ends ->
+   *rental-heavy*; departures >= 25% -> *balanced*; workday AM-peak arrivals >= 1.25x
+   PM-peak -> *AM-arrival*; PM >= 1.25x AM -> *PM-arrival*; otherwise *mixed*. The names
+   describe when a station is used, not what is there; whether AM-arrival stations are
+   workplaces is left to the pre-registered zoning test. The code keeps its older labels
+   (`type_label`: transit hub, office, residential, ...), which the FP-growth rules use.
 
 ## H2 - Morning riders head to offices and campuses; evening riders to homes
 

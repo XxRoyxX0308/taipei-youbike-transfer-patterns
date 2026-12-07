@@ -47,41 +47,202 @@ def _table(header: list[str], rows: list[list[str]], align: str) -> list[str]:
     ]
 
 
+NULL_NAMES = {"hour_shuffle": "Hour-shuffle null", "multinomial": "Multinomial null"}
+NULL_ROWS = (
+    ("ari", "Test ARI", "{:.3f}"),
+    ("nmi", "Test NMI", "{:.3f}"),
+    ("persistence", "Keep type in test", "{:.1%}"),
+    ("learn_silhouette", "Learn silhouette", "{:.3f}"),
+)
+
+
+def _null_table(m: dict) -> list[str]:
+    ref = m["null_reference"]
+    nulls = ref["nulls"]
+    names = [n for n in NULL_NAMES if n in nulls]
+    lines = [
+        "### Real vs null",
+        "",
+        f"{ref['note'][:1].upper()}{ref['note'][1:]}. k = {ref['k']}, "
+        f"{ref['replicates']} replicates per null. "
+        "The hour-shuffle null permutes each station's 72 values (same permutation in "
+        "learn and test), so it keeps each station's own values and identity. The "
+        "multinomial null gives every station the citywide average profile at its own "
+        "volume. Null columns show mean / 95th percentile / max.",
+        "",
+        "| | Real | " + " | ".join(NULL_NAMES[n] for n in names) + " |",
+        "|---|---:|" + "---:|" * len(names),
+    ]
+    for stat, label, fmt in NULL_ROWS:
+        cells = [
+            " / ".join(fmt.format(nulls[n][stat][q]) for q in ("mean", "p95", "max")) for n in names
+        ]
+        lines.append(f"| {label} | {fmt.format(ref['real'][stat])} | " + " | ".join(cells) + " |")
+    if "hour_shuffle" in nulls:
+        real_p = ref["real"]["persistence"]
+        null_p = nulls["hour_shuffle"]["persistence"]["p95"]
+        if real_p <= null_p + 0.05:
+            lines += [
+                "",
+                f"Keeping the type ({_pct(real_p)}) is not clearly above the hour-shuffle null "
+                f"(95th percentile {_pct(null_p)}), which keeps each station's identity, so "
+                "it measures how much a station resembles itself, not whether types exist. "
+                "The ARI margin over both nulls is the evidence for structure.",
+            ]
+    return [*lines, ""]
+
+
+def _model_selection_table(m: dict) -> list[str]:
+    rows = m["model_selection"]
+    ks = [row["k"] for row in rows]
+    if m["gap_tibshirani_k"] is None:
+        gap_text = (
+            f"The gap statistic picks no k in {min(ks)}..{max(ks)}: no k has "
+            "Gap(k) >= Gap(k+1) - s(k+1) (Tibshirani rule)."
+        )
+    else:
+        gap_text = f"The gap statistic (Tibshirani rule) picks k = {m['gap_tibshirani_k']}."
+    lines = [
+        f"### Model selection, k = {min(ks)}..{max(ks)}",
+        "",
+        f"Fitted on learn; stability on validate. Gap uses {m['gap_reference']}. {gap_text}",
+        "",
+    ]
+    table = [
+        [
+            f"{row['k']}{' (main)' if row['k'] == m['chosen_k'] else ''}",
+            f"{row['learn_silhouette']:.3f}",
+            f"{row['validate_ari']:.3f}",
+            f"{row['validate_nmi']:.3f}",
+            f"{row['gap']:.3f}",
+            f"{row['gap_s']:.4f}",
+        ]
+        for row in rows
+    ]
+    return lines + _table(
+        ["k", "Learn silhouette", "Validate ARI", "Validate NMI", "Gap", "Gap s.e."],
+        table,
+        "rrrrrr",
+    )
+
+
+TYPE_NAME_NOTE = (
+    "Type names describe the usage profile only (rental-heavy: departures >= 65% of trip "
+    "ends; balanced: >= 25%; AM- or PM-arrival: that peak's arrivals >= 1.25x the other's). "
+    "Whether AM-arrival stations are workplaces is not tested here (see the pre-registered "
+    "zoning test). Code labels are the names the code uses (FP-growth rules)."
+)
+
+
+def _criteria_caveat(m: dict) -> list[str]:
+    """Why passing the pre-registered bars is not, by itself, evidence of types.
+
+    Every number cited names its threshold N. A null that was not run is left out; with
+    no null at all there is no caveat.
+    """
+    criteria = m["criteria"]
+    sweep = m["min_activity_sweep"]
+    rows = [r for r in sweep["rows"] if "null_test_ari_max" in r]
+    main_n = next(
+        (r["min_trip_ends_per_month"] for r in sweep["rows"] if r["is_main"]),
+        None,
+    )
+    nulls = m.get("null_reference", {}).get("nulls", {})
+    facts = []
+    if rows:
+        top = max(rows, key=lambda r: r["null_test_ari_max"])
+        value, n = top["null_test_ari_max"], top["min_trip_ends_per_month"]
+        if value >= criteria["min_test_ari"]:
+            facts.append(
+                f"a no-structure null reaches test ARI {value:.3f} at N = {n}, "
+                f"above the {criteria['min_test_ari']} bar"
+            )
+        else:
+            facts.append(
+                f"the highest null test ARI, {value:.3f} at N = {n}, is only "
+                f"{criteria['min_test_ari'] - value:.3f} below the {criteria['min_test_ari']} bar"
+            )
+    if "hour_shuffle" in nulls and main_n is not None:
+        facts.append(
+            f"the hour-shuffle null keeps {_pct(nulls['hour_shuffle']['persistence']['p95'])} "
+            f"of stations in their type at N = {main_n} (95th percentile)"
+        )
+    if not facts:
+        return []
+    note = sweep.get("null", "")
+    lead = f"_{note[:1].upper()}{note[1:]}._ " if note else ""
+    return [
+        f"{lead}The pre-registered bars (test ARI >= {criteria['min_test_ari']}, "
+        f"{_pct(criteria['min_test_persistence'], 0)} keep their type) are not by themselves "
+        f"evidence of types: {', and '.join(facts)}. "
+        "The evidence is the margin of the real test ARI over the null column.",
+    ]
+
+
+def _null_bullet(m: dict) -> str:
+    null = m.get("null_reference", {}).get("nulls", {}).get("multinomial")
+    if null is None:
+        return ""
+    return (
+        f" Multinomial null test ARI: 95th percentile {null['ari']['p95']:.3f}, "
+        f"max {null['ari']['max']:.3f}."
+    )
+
+
+def _null_margin(m: dict) -> str:
+    """Real test ARI against the multinomial null max, for the verdict line ('' if no null)."""
+    null = m.get("null_reference", {}).get("nulls", {}).get("multinomial")
+    if null is None:
+        return ""
+    return f": test ARI {m['test']['ari']:.3f} vs multinomial null max {null['ari']['max']:.3f}"
+
+
 def _section_h1(m: dict) -> list[str]:
     lines = [
         "## H1 - Stations form a few stable usage types",
         "",
-        f"Verdict on the test split: {_verdict(m)}.",
+        f"Verdict on the test split: {_verdict(m)}{_null_margin(m)}.",
         "",
         f"* **k = {m['chosen_k']} types** for {m['stations_typed']:,} stations. The number of "
         f"types is a {m['selection_rule']}. Silhouette is highest at k = "
         f"{m['best_silhouette_k']} and validate ARI at k = {m['best_validate_ari_k']}.",
         f"* Test split: ARI {m['test']['ari']:.3f} (criterion >= {m['criteria']['min_test_ari']}), "
         f"{_pct(m['test']['persistence'])} keep their type "
-        f"(criterion >= {_pct(m['criteria']['min_test_persistence'], 0)}).",
+        f"(criterion >= {_pct(m['criteria']['min_test_persistence'], 0)}).{_null_bullet(m)}",
         "",
         "![Station type profiles](figures/h1_type_profiles.png)",
         "",
         "![Station type map](figures/h1_station_type_map.png)",
         "",
+        *_null_table(m),
+        *_model_selection_table(m),
         "### Other numbers of types",
         "",
     ]
     rows = [
         [
             f"{alt['k']}{' (main)' if alt['k'] == m['chosen_k'] else ''}",
-            ", ".join(f"{t['type_label']} ({t['stations']:,})" for t in alt["types"]),
+            ", ".join(f"{t['type_name']} ({t['stations']:,})" for t in alt["types"]),
             f"{alt['learn_silhouette']:.3f}",
             f"{alt['test']['ari']:.3f}",
             _pct(alt["test"]["persistence"]),
+            ", ".join(t["type_label"] for t in alt["types"]),
         ]
         for alt in [{**m, "k": m["chosen_k"]}, *m["alternatives"]]
     ]
     lines += _table(
-        ["k", "Types (stations)", "Learn silhouette", "Test ARI", "Keep type in test"],
+        [
+            "k",
+            "Types (stations)",
+            "Learn silhouette",
+            "Test ARI",
+            "Keep type in test",
+            "Code labels",
+        ],
         rows,
-        "rlrrr",
+        "rlrrrl",
     )
+    lines += [TYPE_NAME_NOTE, ""]
 
     sweep = m["min_activity_sweep"]
     lines += [
@@ -96,14 +257,24 @@ def _section_h1(m: dict) -> list[str]:
             f"{r['stations_learn']:,} / {r['stations_validate']:,} / {r['stations_test']:,}",
             f"{r['test_ari']:.3f}",
             _pct(r["test_persistence"]),
+            f"{r['null_test_ari_p95']:.3f}",
+            "yes" if r["test_ari_above_null_max"] else "no",
         ]
         for r in sweep["rows"]
     ]
     lines += _table(
-        ["Trip ends per month", "Stations (learn / validate / test)", "Test ARI", "Keep type"],
+        [
+            "Trip ends per month",
+            "Stations (learn / validate / test)",
+            "Test ARI",
+            "Keep type",
+            "Null test ARI p95",
+            "Test ARI > null max",
+        ],
         rows,
-        "rlrr",
+        "rlrrrl",
     )
+    lines += [*_criteria_caveat(m), ""]
 
     check = m["day_split_check"]
     days = check["days"]
