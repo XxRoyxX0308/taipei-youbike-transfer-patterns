@@ -151,6 +151,11 @@ k_candidates = [2, 3, 4, 5, 6, 7, 8]
 min_trip_ends_per_month = 100
 min_trip_ends_sweep = [0, 50, 100, 200, 500]
 n_init = 25
+# Reference data for the gap statistic in the k table: each feature column of the learn
+# profiles is permuted independently, `gap_references` times. Reference fits (and, later,
+# null-model fits) use `null_n_init` k-means restarts.
+gap_references = 10
+null_n_init = 10
 # Pre-registered success criteria on the test split.
 min_test_ari = 0.5
 min_test_persistence = 0.7

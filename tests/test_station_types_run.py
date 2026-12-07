@@ -90,6 +90,10 @@ def test_h1_reports_main_k_alternatives_sweep_and_day_split(config: Config) -> N
     layout = DataLayout(config.paths)
     selection = pd.read_csv(layout.table("h1_model_selection"))
     assert selection["k"].tolist() == [2, 3, 4, 5, 6, 7, 8]
+    assert {"gap", "gap_s"} <= set(selection.columns)
+    assert selection["gap"].notna().all()
+    assert len(metrics["model_selection"]) == 7
+    assert metrics["gap_tibshirani_k"] in (None, *range(2, 9))
     assert layout.table("h1_min_activity_sweep").exists()
     assert layout.table("h1_day_split_check").exists()
 
@@ -97,4 +101,6 @@ def test_h1_reports_main_k_alternatives_sweep_and_day_split(config: Config) -> N
     assert "modelling choice" in text
     assert "| 4 (main) |" in text
     assert "| 100 (main) |" in text
+    assert "### Model selection, k = 2..8" in text
+    assert "Gap s.e." in text
     assert "whole-day split" in text

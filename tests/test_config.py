@@ -37,6 +37,8 @@ def test_team_decisions_are_in_the_config() -> None:
     assert 2 in settings.k_candidates
     assert settings.min_trip_ends_per_month == 100
     assert settings.min_trip_ends_sweep == (0, 50, 100, 200, 500)
+    assert settings.gap_references == 10
+    assert settings.null_n_init == 10
 
 
 @pytest.mark.parametrize("fractions", [(0.8, 0.1), (0.8, 0.2, 0.1), (1.0, 0.0, 0.0)])

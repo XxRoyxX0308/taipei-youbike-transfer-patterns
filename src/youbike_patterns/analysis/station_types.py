@@ -137,6 +137,48 @@ def fit_kmeans(features: np.ndarray, k: int, n_init: int, seed: int) -> KMeans:
     return KMeans(n_clusters=k, n_init=n_init, random_state=seed).fit(features)
 
 
+def gap_statistic(
+    features: np.ndarray,
+    ks: tuple[int, ...],
+    n_refs: int,
+    n_init: int,
+    seed: int,
+    rng: np.random.Generator,
+) -> pd.DataFrame:
+    """Gap statistic (Tibshirani et al. 2001) with a column-permutation reference.
+
+    Each reference data set permutes every feature column independently, which keeps each
+    feature's distribution and removes any joint structure between features. The same
+    references are used for every k. Gap(k) = mean log W_ref(k) - log W(k), and
+    ``gap_s`` = sd(log W_ref(k)) * sqrt(1 + 1/B).
+    """
+    references = [
+        np.column_stack([rng.permutation(features[:, j]) for j in range(features.shape[1])])
+        for _ in range(n_refs)
+    ]
+    rows = []
+    for k in ks:
+        log_w = np.log(fit_kmeans(features, k, n_init, seed).inertia_)
+        log_ref = np.array([np.log(fit_kmeans(r, k, n_init, seed).inertia_) for r in references])
+        rows.append(
+            {
+                "k": k,
+                "gap": float(log_ref.mean() - log_w),
+                "gap_s": float(log_ref.std(ddof=0) * np.sqrt(1 + 1 / n_refs)),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def tibshirani_k(table: pd.DataFrame) -> int | None:
+    """Smallest k with Gap(k) >= Gap(k+1) - s(k+1); None when no k in the table qualifies."""
+    ordered = table.sort_values("k").reset_index(drop=True)
+    for i in range(len(ordered) - 1):
+        if ordered.loc[i, "gap"] >= ordered.loc[i + 1, "gap"] - ordered.loc[i + 1, "gap_s"]:
+            return int(ordered.loc[i, "k"])
+    return None
+
+
 def canonical_order(
     model: KMeans, shares_columns: pd.MultiIndex, am_peak: tuple[int, int]
 ) -> np.ndarray:
@@ -453,6 +495,8 @@ def run_station_types(config: Config) -> dict:
         logger.info("%s: %d stations with a stable profile", name, len(split_profile.shares))
 
     learn, test = profiles["learn"], profiles["test"]
+    # One generator for every random reference/null draw; k-means seeds stay at random_seed.
+    rng = np.random.default_rng(config.random_seed + 1)
 
     # Every candidate k is reported; k itself is a modelling choice made in the config.
     results: dict[int, KResult] = {}
@@ -480,7 +524,17 @@ def run_station_types(config: Config) -> dict:
             result.validate["ari"],
             result.validate["persistence"],
         )
-    selection = pd.DataFrame(rows)
+    gap = gap_statistic(
+        learn.features,
+        tuple(settings.k_candidates),
+        settings.gap_references,
+        settings.null_n_init,
+        config.random_seed,
+        rng,
+    )
+    selection = pd.DataFrame(rows).merge(gap, on="k", how="left")
+    gap_k = tibshirani_k(gap)
+    logger.info("Gap statistic: %s; Tibshirani k = %s", gap["gap"].round(3).tolist(), gap_k)
 
     k = settings.k
     main = results[k]
@@ -525,6 +579,11 @@ def run_station_types(config: Config) -> dict:
         "selection_rule": K_CHOICE,
         "best_silhouette_k": best_silhouette_k,
         "best_validate_ari_k": int(selection.loc[selection["validate_ari"].idxmax(), "k"]),
+        "gap_tibshirani_k": gap_k,
+        "gap_reference": (
+            f"{settings.gap_references} column-permutation references of the learn profiles"
+        ),
+        "model_selection": selection.to_dict("records"),
         "stations_typed": len(assignment),
         "types": summary[["type_id", "type_label", "stations"]].to_dict("records"),
         "learn_silhouette": main.learn_silhouette,

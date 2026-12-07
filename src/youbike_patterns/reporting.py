@@ -47,6 +47,40 @@ def _table(header: list[str], rows: list[list[str]], align: str) -> list[str]:
     ]
 
 
+def _model_selection_table(m: dict) -> list[str]:
+    rows = m["model_selection"]
+    ks = [row["k"] for row in rows]
+    if m["gap_tibshirani_k"] is None:
+        gap_text = (
+            f"The gap statistic picks no k in {min(ks)}..{max(ks)}: no k has "
+            "Gap(k) >= Gap(k+1) - s(k+1) (Tibshirani rule)."
+        )
+    else:
+        gap_text = f"The gap statistic (Tibshirani rule) picks k = {m['gap_tibshirani_k']}."
+    lines = [
+        f"### Model selection, k = {min(ks)}..{max(ks)}",
+        "",
+        f"Fitted on learn; stability on validate. Gap uses {m['gap_reference']}. {gap_text}",
+        "",
+    ]
+    table = [
+        [
+            f"{row['k']}{' (main)' if row['k'] == m['chosen_k'] else ''}",
+            f"{row['learn_silhouette']:.3f}",
+            f"{row['validate_ari']:.3f}",
+            f"{row['validate_nmi']:.3f}",
+            f"{row['gap']:.3f}",
+            f"{row['gap_s']:.4f}",
+        ]
+        for row in rows
+    ]
+    return lines + _table(
+        ["k", "Learn silhouette", "Validate ARI", "Validate NMI", "Gap", "Gap s.e."],
+        table,
+        "rrrrrr",
+    )
+
+
 def _section_h1(m: dict) -> list[str]:
     lines = [
         "## H1 - Stations form a few stable usage types",
@@ -64,6 +98,7 @@ def _section_h1(m: dict) -> list[str]:
         "",
         "![Station type map](figures/h1_station_type_map.png)",
         "",
+        *_model_selection_table(m),
         "### Other numbers of types",
         "",
     ]
