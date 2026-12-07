@@ -8,11 +8,16 @@ Method
    *when* and *how* a station is used, not how busy it is.
 2. Square-root (Hellinger) transform the profiles, so Euclidean k-means compares
    distributions sensibly.
-3. Fit k-means on the learn split for each candidate k. Choose k on the validate
-   split by stability: the learned types are applied to validate profiles and
-   compared (adjusted Rand index) with an independent k-means fit on validate.
+3. Fit k-means on the learn split for each candidate k and report its stability:
+   the learned types are applied to validate profiles and compared (adjusted Rand
+   index, NMI) with an independent k-means fit on validate. The main k is a modelling
+   choice fixed in the config, not picked by a score; ``alternative_k`` (k = 2, which
+   silhouette prefers) is reported next to it.
 4. Evaluate once on the test split: H1 holds if both the ARI and the share of
    stations that keep their learn-split type reach the pre-registered thresholds.
+5. Report, without changing the verdict: the main k at other minimum-activity
+   thresholds (``min_trip_ends_sweep``), and the same comparison on a whole-day
+   8/1/1 split, which separates "other days" from "other season".
 
 Types are named from their centroid shape (see :func:`label_types`) and checked
 against name-based tags (campus, MRT, park...) that the clustering never sees.
@@ -26,11 +31,12 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
-from sklearn.metrics import adjusted_rand_score, silhouette_score
+from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score, silhouette_score
 
-from youbike_patterns.config import Config
+from youbike_patterns.config import SPLIT_NAMES, Config
 from youbike_patterns.io import read_parquet, write_csv, write_json, write_parquet
 from youbike_patterns.layout import DataLayout
+from youbike_patterns.organize.hours import assign_day_split
 
 logger = logging.getLogger(__name__)
 
@@ -91,7 +97,7 @@ def build_profiles(
     hours: pd.DataFrame,
     split: str,
     service_hours: tuple[int, int],
-    min_trip_ends: int,
+    min_trip_ends: float,
 ) -> Profiles:
     """Per-station hourly usage profiles for one split.
 
@@ -162,19 +168,97 @@ def stability(
     independent = fit_kmeans(profiles_other.features, k, n_init, seed)
     applied = learned.predict(profiles_other.features)
     ari = adjusted_rand_score(applied, independent.labels_)
+    nmi = normalized_mutual_info_score(applied, independent.labels_)
 
     common = profiles_other.shares.index.intersection(profiles_learn.shares.index)
     learn_labels = pd.Series(learned.labels_, index=profiles_learn.shares.index)
     other_labels = pd.Series(applied, index=profiles_other.shares.index)
     persistence = float((learn_labels[common] == other_labels[common]).mean())
-    return {"ari": float(ari), "persistence": persistence, "stations_compared": len(common)}
+    return {
+        "ari": float(ari),
+        "nmi": float(nmi),
+        "persistence": persistence,
+        "stations_compared": len(common),
+    }
 
 
-def select_k(table: pd.DataFrame, tolerance: float) -> int:
-    """Highest validate ARI; near-ties (within ``tolerance``) go to higher silhouette."""
-    best = table["validate_ari"].max()
-    contenders = table[table["validate_ari"] >= best - tolerance]
-    return int(contenders.sort_values("learn_silhouette", ascending=False).iloc[0]["k"])
+def split_months(hours: pd.DataFrame, config: Config, by_day: bool) -> dict[str, float]:
+    """Length of each split in months, used to scale the minimum activity per station.
+
+    Month blocks count calendar months (6 / 3 / 3). In the day split a part is a set of
+    days spread over the year, so its length is its days over the mean days per month.
+    """
+    if not by_day:
+        return {
+            split.name: float(len(pd.period_range(split.start, split.end, freq="M")))
+            for split in config.splits
+        }
+    days = hours.drop_duplicates("date")
+    per_month = days["date"].nunique() / 12
+    counts = days["split"].value_counts()
+    return {name: float(counts.get(name, 0)) / per_month for name in SPLIT_NAMES}
+
+
+def split_profiles(
+    station_hour: pd.DataFrame,
+    hours: pd.DataFrame,
+    months: dict[str, float],
+    service_hours: tuple[int, int],
+    min_trip_ends_per_month: float,
+) -> dict[str, Profiles]:
+    """Profiles for every split; a station needs at least one trip end in any case."""
+    return {
+        name: build_profiles(
+            station_hour,
+            hours,
+            name,
+            service_hours,
+            max(1.0, min_trip_ends_per_month * length),
+        )
+        for name, length in months.items()
+    }
+
+
+@dataclass(frozen=True)
+class KResult:
+    """One k fitted on learn and compared with validate and test."""
+
+    k: int
+    model: KMeans
+    learn_types: pd.Series  # canonical type IDs of the learn stations
+    mapping: np.ndarray  # raw k-means label -> canonical type ID
+    learn_silhouette: float
+    validate: dict[str, float]
+    test: dict[str, float]
+
+
+def evaluate_k(profiles: dict[str, Profiles], k: int, config: Config) -> KResult:
+    settings = config.station_types
+    learn = profiles["learn"]
+    model = fit_kmeans(learn.features, k, settings.n_init, config.random_seed)
+    mapping = canonical_order(model, learn.shares.columns, config.periods.am_peak)
+    learn_types = pd.Series(mapping[model.labels_], index=learn.shares.index, name="type_id")
+    other = {
+        name: stability(model, profiles[name], learn, k, settings.n_init, config.random_seed)
+        for name in ("validate", "test")
+    }
+    return KResult(
+        k=k,
+        model=model,
+        learn_types=learn_types,
+        mapping=mapping,
+        learn_silhouette=float(silhouette_score(learn.features, model.labels_)),
+        validate=other["validate"],
+        test=other["test"],
+    )
+
+
+def is_supported(result: KResult, config: Config) -> bool:
+    settings = config.station_types
+    return (
+        result.test["ari"] >= settings.min_test_ari
+        and result.test["persistence"] >= settings.min_test_persistence
+    )
 
 
 def summarise_types(
@@ -263,6 +347,109 @@ def type_profiles_long(shares: pd.DataFrame, type_ids: pd.Series) -> pd.DataFram
     return long.reset_index()
 
 
+K_CHOICE = (
+    "modelling choice fixed in the config: the smallest k that separates the AM-arrival "
+    "and PM-arrival ends of the low-rental stations; other k are reported next to it"
+)
+
+
+def _alternative_summary(
+    result: KResult, learn: Profiles, stations: pd.DataFrame, config: Config
+) -> dict:
+    """The H1 numbers for a k that is reported next to the main one."""
+    summary = label_types(summarise_types(learn.shares, result.learn_types, stations, config))
+    return {
+        "k": result.k,
+        "types": summary[["type_id", "type_label", "role_group", "stations"]].to_dict("records"),
+        "learn_silhouette": result.learn_silhouette,
+        "validate": result.validate,
+        "test": result.test,
+        "meets_criteria": is_supported(result, config),
+    }
+
+
+def min_activity_sweep(
+    station_hour: pd.DataFrame,
+    hours: pd.DataFrame,
+    months: dict[str, float],
+    config: Config,
+) -> list[dict]:
+    """The main k at every minimum-activity threshold of the sweep (month blocks)."""
+    settings = config.station_types
+    rows = []
+    for per_month in settings.min_trip_ends_sweep:
+        profiles = split_profiles(
+            station_hour, hours, months, config.periods.service_hours, per_month
+        )
+        result = evaluate_k(profiles, settings.k, config)
+        rows.append(
+            {
+                "min_trip_ends_per_month": per_month,
+                "is_main": per_month == settings.min_trip_ends_per_month,
+                **{f"stations_{name}": len(p.shares) for name, p in profiles.items()},
+                "learn_silhouette": result.learn_silhouette,
+                "validate_ari": result.validate["ari"],
+                "test_ari": result.test["ari"],
+                "test_nmi": result.test["nmi"],
+                "test_persistence": result.test["persistence"],
+                "meets_criteria": is_supported(result, config),
+            }
+        )
+        logger.info(
+            "N=%d: test ARI %.3f, persistence %.3f",
+            per_month,
+            result.test["ari"],
+            result.test["persistence"],
+        )
+    return rows
+
+
+def day_split_check(station_hour: pd.DataFrame, hours: pd.DataFrame, config: Config) -> dict:
+    """Repeat the learn -> validate / test comparison on the whole-day split.
+
+    A stability check only: it shows whether the types hold on other days of the
+    same seasons, which month blocks cannot separate from seasonal change.
+    """
+    settings = config.station_types
+    days = hours.drop_duplicates("date")[["date", "day_type"]].reset_index(drop=True)
+    days["split"] = assign_day_split(days, config.day_split.fractions, config.random_seed)
+    day_hours = hours.drop(columns="split").merge(days[["date", "split"]], on="date")
+    months = split_months(day_hours, config, by_day=True)
+    profiles = split_profiles(
+        station_hour,
+        day_hours,
+        months,
+        config.periods.service_hours,
+        settings.min_trip_ends_per_month,
+    )
+    rows = []
+    for k in (settings.k, *settings.alternative_k):
+        result = evaluate_k(profiles, k, config)
+        rows.append(
+            {
+                "k": k,
+                **{f"stations_{name}": len(p.shares) for name, p in profiles.items()},
+                **{
+                    f"{part}_{stat}": getattr(result, part)[stat]
+                    for part in ("validate", "test")
+                    for stat in ("ari", "nmi", "persistence")
+                },
+            }
+        )
+        logger.info(
+            "Day split, k=%d: test ARI %.3f, persistence %.3f",
+            k,
+            result.test["ari"],
+            result.test["persistence"],
+        )
+    return {
+        "note": "stability check only; the verdict uses the month-block split",
+        "fractions": list(config.day_split.fractions),
+        "days": {name: int((days["split"] == name).sum()) for name in SPLIT_NAMES},
+        "rows": rows,
+    }
+
+
 def run_station_types(config: Config) -> dict:
     layout = DataLayout(config.paths)
     settings = config.station_types
@@ -270,55 +457,59 @@ def run_station_types(config: Config) -> dict:
     hours = read_parquet(layout.hours)
     stations = read_parquet(layout.stations)
 
-    profiles: dict[str, Profiles] = {}
-    for split in config.splits:
-        months = len(pd.period_range(split.start, split.end, freq="M"))
-        profiles[split.name] = build_profiles(
-            station_hour,
-            hours,
-            split.name,
-            config.periods.service_hours,
-            settings.min_trip_ends_per_month * months,
-        )
-        logger.info(
-            "%s: %d stations with a stable profile", split.name, len(profiles[split.name].shares)
-        )
+    service_hours = config.periods.service_hours
+    month_blocks = split_months(hours, config, by_day=False)
+    profiles = split_profiles(
+        station_hour, hours, month_blocks, service_hours, settings.min_trip_ends_per_month
+    )
+    for name, split_profile in profiles.items():
+        logger.info("%s: %d stations with a stable profile", name, len(split_profile.shares))
 
-    learn, validate, test = profiles["learn"], profiles["validate"], profiles["test"]
+    learn, test = profiles["learn"], profiles["test"]
+
+    # Every candidate k is reported; k itself is a modelling choice made in the config.
+    results: dict[int, KResult] = {}
     rows = []
-    models: dict[int, KMeans] = {}
-    for k in settings.k_candidates:
-        model = fit_kmeans(learn.features, k, settings.n_init, config.random_seed)
-        models[k] = model
-        stab = stability(model, validate, learn, k, settings.n_init, config.random_seed)
+    for k in sorted({*settings.k_candidates, settings.k, *settings.alternative_k}):
+        result = evaluate_k(profiles, k, config)
+        results[k] = result
+        if k not in settings.k_candidates:
+            continue
         rows.append(
             {
                 "k": k,
-                "learn_inertia": float(model.inertia_),
-                "learn_silhouette": float(silhouette_score(learn.features, model.labels_)),
-                "validate_ari": stab["ari"],
-                "validate_persistence": stab["persistence"],
-                "stations_compared": stab["stations_compared"],
+                "learn_inertia": float(result.model.inertia_),
+                "learn_silhouette": result.learn_silhouette,
+                "validate_ari": result.validate["ari"],
+                "validate_nmi": result.validate["nmi"],
+                "validate_persistence": result.validate["persistence"],
+                "stations_compared": result.validate["stations_compared"],
             }
         )
         logger.info(
             "k=%d: silhouette %.3f, validate ARI %.3f, persistence %.3f",
             k,
-            rows[-1]["learn_silhouette"],
-            stab["ari"],
-            stab["persistence"],
+            result.learn_silhouette,
+            result.validate["ari"],
+            result.validate["persistence"],
         )
     selection = pd.DataFrame(rows)
-    k = select_k(selection, settings.stability_tolerance)
-    model = models[k]
-    mapping = canonical_order(model, learn.shares.columns, config.periods.am_peak)
-    learn_types = pd.Series(mapping[model.labels_], index=learn.shares.index, name="type_id")
 
-    test_stab = stability(model, test, learn, k, settings.n_init, config.random_seed)
+    k = settings.k
+    main = results[k]
+    model, mapping, learn_types = main.model, main.mapping, main.learn_types
+    test_stab = main.test
     test_types = pd.Series(mapping[model.predict(test.features)], index=test.shares.index)
 
     summary = label_types(summarise_types(learn.shares, learn_types, stations, config))
     names = summary.set_index("type_id")[["type_label", "role_group"]]
+
+    alternatives = [
+        _alternative_summary(results[alt], learn, stations, config)
+        for alt in settings.alternative_k
+    ]
+    sweep = min_activity_sweep(station_hour, hours, month_blocks, config)
+    day_split = day_split_check(station_hour, hours, config)
 
     assignment = stations[
         ["station_id", "name", "name_en", "district", "latitude", "longitude"]
@@ -337,29 +528,36 @@ def run_station_types(config: Config) -> dict:
     write_csv(summary, layout.table("h1_type_summary"))
     profile_table = type_profiles_long(learn.shares, learn_types).join(names, on="type_id")
     write_csv(profile_table, layout.table("h1_type_profiles"))
+    write_csv(pd.DataFrame(sweep), layout.table("h1_min_activity_sweep"))
+    write_csv(pd.DataFrame(day_split["rows"]), layout.table("h1_day_split_check"))
 
-    supported = (
-        test_stab["ari"] >= settings.min_test_ari
-        and test_stab["persistence"] >= settings.min_test_persistence
-    )
+    best_silhouette_k = int(selection.loc[selection["learn_silhouette"].idxmax(), "k"])
     metrics = {
         "hypothesis": "H1: Stations form a few stable usage types.",
         "chosen_k": k,
-        "selection_rule": "max validate ARI; ties within tolerance -> max learn silhouette",
+        "selection_rule": K_CHOICE,
+        "best_silhouette_k": best_silhouette_k,
+        "best_validate_ari_k": int(selection.loc[selection["validate_ari"].idxmax(), "k"]),
         "stations_typed": len(assignment),
         "types": summary[["type_id", "type_label", "role_group", "stations"]].to_dict("records"),
-        "validate": {
-            "ari": float(selection.loc[selection["k"] == k, "validate_ari"].iloc[0]),
-            "persistence": float(
-                selection.loc[selection["k"] == k, "validate_persistence"].iloc[0]
-            ),
-        },
+        "learn_silhouette": main.learn_silhouette,
+        "validate": main.validate,
         "test": test_stab,
         "criteria": {
             "min_test_ari": settings.min_test_ari,
             "min_test_persistence": settings.min_test_persistence,
         },
-        "verdict": "supported" if supported else "not supported",
+        "verdict": "supported" if is_supported(main, config) else "not supported",
+        "alternatives": alternatives,
+        "min_activity_sweep": {
+            "note": (
+                f"main threshold {settings.min_trip_ends_per_month} trip ends per month, "
+                "fixed before the sweep; the other values are shown, none is picked as best"
+            ),
+            "k": k,
+            "rows": sweep,
+        },
+        "day_split_check": day_split,
     }
     write_json(metrics, layout.metrics("h1_station_types"))
     logger.info(

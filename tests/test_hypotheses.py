@@ -27,8 +27,11 @@ from youbike_patterns.analysis.station_types import (
     build_profiles,
     label_types,
     role_group,
-    select_k,
+    split_months,
+    split_profiles,
 )
+from youbike_patterns.config import load_config
+from youbike_patterns.organize.hours import assign_day_split
 
 # ---- H1 -------------------------------------------------------------------------------
 
@@ -63,12 +66,66 @@ def test_profiles_are_normalised_per_station_and_filtered_by_volume() -> None:
     assert profiles.volume["busy"] == 50
 
 
-def test_select_k_prefers_stability_then_silhouette() -> None:
-    table = pd.DataFrame(
-        {"k": [3, 4, 5], "validate_ari": [0.80, 0.81, 0.60], "learn_silhouette": [0.30, 0.20, 0.40]}
+def test_profiles_keep_stations_with_any_trip_at_a_zero_threshold() -> None:
+    hours = _hours()
+    station_hour = pd.DataFrame(
+        {
+            "station_id": ["busy", "quiet"],
+            "hour_start": hours["hour_start"].iloc[[8, 8]].to_numpy(),
+            "departures": [30, 1],
+            "arrivals": [10, 0],
+        }
     )
-    assert select_k(table, tolerance=0.02) == 3
-    assert select_k(table, tolerance=0.0) == 4
+    profiles = split_profiles(station_hour, hours, {"learn": 1.0}, (6, 24), 0)
+    assert sorted(profiles["learn"].shares.index) == ["busy", "quiet"]
+    assert not profiles["learn"].shares.isna().any().any()
+
+
+def _year_days() -> pd.DataFrame:
+    dates = pd.date_range("2023-01-01", "2023-12-31", freq="D")
+    return pd.DataFrame(
+        {
+            "date": dates.astype("datetime64[us]"),
+            "day_type": np.where(dates.dayofweek >= 5, "day_off", "workday"),
+        }
+    )
+
+
+def test_day_split_is_stratified_by_month_and_day_type() -> None:
+    days = _year_days()
+    labels = assign_day_split(days, (0.8, 0.1, 0.1), seed=42)
+    assert set(labels) == {"learn", "validate", "test"}
+    counts = labels.value_counts()
+    assert counts["learn"] == pytest.approx(0.8 * len(days), abs=12)
+    # Every month has workdays in every part, so every part covers every season.
+    workdays = days["day_type"] == "workday"
+    per_month = pd.crosstab(days.loc[workdays, "date"].dt.month, labels[workdays])
+    assert (per_month > 0).all().all()
+
+
+def test_day_split_is_reproducible_and_ignores_row_order() -> None:
+    days = _year_days()
+    first = assign_day_split(days, (0.8, 0.1, 0.1), seed=7)
+    shuffled = days.sample(frac=1, random_state=0)
+    second = assign_day_split(shuffled, (0.8, 0.1, 0.1), seed=7)
+    assert first.equals(second.loc[first.index])
+    assert not first.equals(assign_day_split(days, (0.8, 0.1, 0.1), seed=8))
+    with pytest.raises(ValueError, match="one row per date"):
+        assign_day_split(pd.concat([days, days.head(1)]), (0.8, 0.1, 0.1), seed=7)
+
+
+def test_split_months_scales_the_day_split_by_its_days() -> None:
+    config = load_config()
+    hours = _year_days().assign(split="learn")
+    hours.loc[hours.index[:73], "split"] = "test"
+    months = split_months(hours, config, by_day=True)
+    assert months["test"] == pytest.approx(73 / (365 / 12))
+    assert months["validate"] == 0
+    assert split_months(hours, config, by_day=False) == {
+        "learn": 6.0,
+        "validate": 3.0,
+        "test": 3.0,
+    }
 
 
 def test_label_rules() -> None:

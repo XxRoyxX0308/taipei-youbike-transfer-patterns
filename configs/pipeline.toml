@@ -123,9 +123,17 @@ work_suspensions = "configs/work_suspensions.csv"
 # --------------------------------------------------------------------------------------
 
 [splits]
+# Main split (team decision 2026-12-07): the month blocks of the submitted proposal.
 learn = ["2023-01-01", "2023-06-30"]
 validate = ["2023-07-01", "2023-09-30"]
 test = ["2023-10-01", "2023-12-31"]
+
+[day_split]
+# Stability check only, never used for a verdict (team decision 2026-12-07). Whole days
+# are shuffled within each month and day type (fixed seed = project.random_seed) and
+# cut learn / validate / test in these proportions, so every part sees every season.
+# Month blocks mix "other days" with "other season"; this split separates the two.
+fractions = [0.8, 0.1, 0.1]
 
 [periods]
 # Rent-hour bands (inclusive start, exclusive end, 24h clock).
@@ -145,14 +153,20 @@ log_level = "ERROR"
 
 [analysis.station_types]
 # H1: k-means on workday/day-off hourly arrival and departure profiles.
-k_candidates = [3, 4, 5, 6, 7, 8]
+# Main k (team decision 2026-12-07): a modelling choice, not a discovery. k = 4 is the
+# smallest k that separates the AM-arrival and PM-arrival ends of the low-rental
+# stations. Silhouette prefers k = 2 and the gap statistic settles on no k, so
+# `alternative_k` is reported next to it. The table covers all `k_candidates`.
+k = 4
+alternative_k = [2]
+k_candidates = [2, 3, 4, 5, 6, 7, 8]
 # Stations need at least this many trip ends per month of a split to get a stable
 # profile (600 in the 6-month learn split, 300 in the 3-month validate/test splits).
+# Kept at 100 (team decision 2026-12-07); results for the other values in
+# `min_trip_ends_sweep` are reported next to it, and none is picked as "best".
 min_trip_ends_per_month = 100
+min_trip_ends_sweep = [0, 50, 100, 200, 500]
 n_init = 25
-# Selection rule: the k with the highest learn->validate stability (ARI);
-# ties within `stability_tolerance` go to the higher learn silhouette.
-stability_tolerance = 0.02
 # Pre-registered success criteria on the test split.
 min_test_ari = 0.5
 min_test_persistence = 0.7
@@ -167,6 +181,12 @@ market = ["市場", "商圈", "夜市"]
 
 [analysis.commute]
 # H2: workday trips only; effect = share(AM) - share(PM) of trips ending at a type.
+# This test is WITHDRAWN (team decision 2026-12-07): the station types are named from
+# their AM/PM arrival shares, so it measures the quantity that defined the labels. Its
+# numbers are still computed and shown as a description, never as a verdict. The
+# replacement test labels destinations from land-use zoning only and is pre-registered.
+withdrawn = true
+replacement = "audit/05_h2_preregistration.md"
 bootstrap_resamples = 2000
 confidence_level = 0.95
 

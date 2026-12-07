@@ -86,7 +86,7 @@ def model_selection(layout: DataLayout, selection: pd.DataFrame, chosen_k: int) 
         )
     ax.axvline(chosen_k, color=MUTED, linewidth=1)
     ax.annotate(
-        f"chosen k = {chosen_k}",
+        f"main k = {chosen_k}",
         (chosen_k, 0.55),
         xycoords=("data", "axes fraction"),
         xytext=(5, 0),
@@ -102,7 +102,7 @@ def model_selection(layout: DataLayout, selection: pd.DataFrame, chosen_k: int) 
     titled(
         ax,
         "Choosing the number of station types",
-        "k with the most stable types on the validate split; near-ties go to the higher silhouette",
+        "k is a modelling choice; silhouette and stability are shown for every k",
     )
     save(fig, layout.figure("h1_model_selection"))
 
@@ -241,13 +241,20 @@ def commute_effects(layout: DataLayout, metrics: dict) -> None:
     ax.xaxis.set_major_formatter(FuncFormatter(_percentage_points))
     ax.set_xlabel("Difference in share of workday peak-hour trips")
     ax.legend(loc="lower right")
+    withdrawn = metrics["verdict"] == "withdrawn"
     subtitle = (
         f"Point estimates with {int(100 * metrics['definition']['confidence_level'])}% "
-        "workday-bootstrap intervals; > 0 supports H2"
+        "workday-bootstrap intervals"
+        + ("; circular test, withdrawn: not evidence for H2" if withdrawn else "; > 0 supports H2")
     )
     if (frame["ci_high"] - frame["ci_low"]).max() < 0.01:
         subtitle += " (intervals are narrower than the dots)"
-    titled(ax, "H2: morning trips end at work, evening trips at home", subtitle)
+    title = (
+        "H2 (withdrawn): destination-type shares by peak"
+        if withdrawn
+        else "H2: morning trips end at work, evening trips at home"
+    )
+    titled(ax, title, subtitle)
     save(fig, layout.figure("h2_commute_effects"))
 
 

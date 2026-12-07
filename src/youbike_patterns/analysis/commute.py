@@ -16,6 +16,12 @@ on the clustering at all, the same AM-minus-PM contrast is computed for stations
 whose *name* marks them as a school or university.
 
 H2 holds if both effects have a lower confidence bound above zero on the test split.
+
+Status: this test is **withdrawn** (``[analysis.commute] withdrawn``). The station types
+are named from their AM and PM arrival shares, so the effects above measure the quantity
+that defined the labels. The numbers are still computed and shown as a description, and
+the verdict is ``withdrawn``. The replacement test labels destinations from land-use
+zoning only; it is pre-registered in the file named by ``[analysis.commute] replacement``.
 """
 
 from __future__ import annotations
@@ -37,6 +43,12 @@ from youbike_patterns.layout import DataLayout
 logger = logging.getLogger(__name__)
 
 AM, PM = "am_peak", "pm_peak"
+
+VERDICT_WITHDRAWN = "withdrawn"
+WITHDRAWN_REASON = (
+    "circular: the station types are named from their AM and PM arrival shares, so the "
+    "AM-PM contrast in trips ending at those types is built into the labels"
+)
 
 
 def daily_group_counts(
@@ -138,6 +150,10 @@ def run_commute(config: Config) -> dict:
 
     test = results["test"]
     supported = test["work_effect"]["ci_low"] > 0 and test["home_effect"]["ci_low"] > 0
+    if settings.withdrawn:
+        verdict = VERDICT_WITHDRAWN
+    else:
+        verdict = "supported" if supported else "not supported"
     metrics = {
         "hypothesis": "H2: Morning riders head to offices and campuses; evening riders to homes.",
         "definition": {
@@ -149,8 +165,10 @@ def run_commute(config: Config) -> dict:
             "bootstrap": f"{settings.bootstrap_resamples} workday-level resamples",
         },
         "splits": results,
-        "verdict": "supported" if supported else "not supported",
+        "verdict": verdict,
     }
+    if settings.withdrawn:
+        metrics["withdrawn"] = {"reason": WITHDRAWN_REASON, "replacement": settings.replacement}
     write_json(metrics, layout.metrics("h2_commute"))
     logger.info("H2 %s", metrics["verdict"])
     return metrics

@@ -139,6 +139,13 @@ class Split:
 
 
 @dataclass(frozen=True)
+class DaySplitSettings:
+    """Whole-day learn/validate/test split used only as a stability check."""
+
+    fractions: tuple[float, ...]  # learn, validate, test
+
+
+@dataclass(frozen=True)
 class Periods:
     am_peak: tuple[int, int]
     pm_peak: tuple[int, int]
@@ -155,10 +162,12 @@ class SparkSettings:
 
 @dataclass(frozen=True)
 class StationTypeSettings:
+    k: int
+    alternative_k: tuple[int, ...]
     k_candidates: tuple[int, ...]
     min_trip_ends_per_month: int
+    min_trip_ends_sweep: tuple[int, ...]
     n_init: int
-    stability_tolerance: float
     min_test_ari: float
     min_test_persistence: float
     name_keywords: dict[str, tuple[str, ...]]
@@ -168,6 +177,8 @@ class StationTypeSettings:
 class CommuteSettings:
     bootstrap_resamples: int
     confidence_level: float
+    withdrawn: bool = False
+    replacement: str = ""
 
 
 @dataclass(frozen=True)
@@ -221,6 +232,7 @@ class Config:
     weather: WeatherSettings
     disruptions: DisruptionSettings
     splits: tuple[Split, ...]
+    day_split: DaySplitSettings
     periods: Periods
     spark: SparkSettings
     station_types: StationTypeSettings
@@ -310,6 +322,8 @@ def load_config(path: str | Path | None = None, root: Path | None = None) -> Con
         for name in SPLIT_NAMES
     )
     _validate_splits(splits)
+    day_split = DaySplitSettings(fractions=tuple(float(f) for f in raw["day_split"]["fractions"]))
+    _validate_day_split(day_split)
 
     cleansing_raw = raw["cleansing"]
     analysis = raw["analysis"]
@@ -344,6 +358,7 @@ def load_config(path: str | Path | None = None, root: Path | None = None) -> Con
             work_suspensions=root / raw["disruptions"]["work_suspensions"],
         ),
         splits=splits,
+        day_split=day_split,
         periods=Periods(
             am_peak=tuple(raw["periods"]["am_peak"]),
             pm_peak=tuple(raw["periods"]["pm_peak"]),
@@ -351,10 +366,12 @@ def load_config(path: str | Path | None = None, root: Path | None = None) -> Con
         ),
         spark=SparkSettings(**raw["spark"]),
         station_types=StationTypeSettings(
+            k=int(st_raw["k"]),
+            alternative_k=tuple(int(k) for k in st_raw["alternative_k"]),
             k_candidates=tuple(st_raw["k_candidates"]),
             min_trip_ends_per_month=int(st_raw["min_trip_ends_per_month"]),
+            min_trip_ends_sweep=tuple(int(n) for n in st_raw["min_trip_ends_sweep"]),
             n_init=int(st_raw["n_init"]),
-            stability_tolerance=float(st_raw["stability_tolerance"]),
             min_test_ari=float(st_raw["min_test_ari"]),
             min_test_persistence=float(st_raw["min_test_persistence"]),
             name_keywords={k: tuple(v) for k, v in st_raw["name_keywords"].items()},
@@ -384,6 +401,14 @@ def load_config(path: str | Path | None = None, root: Path | None = None) -> Con
             figure_dpi=int(raw["visualization"]["figure_dpi"]),
         ),
     )
+
+
+def _validate_day_split(day_split: DaySplitSettings) -> None:
+    fractions = day_split.fractions
+    if len(fractions) != len(SPLIT_NAMES) or min(fractions) <= 0:
+        raise ValueError(f"day_split.fractions needs {len(SPLIT_NAMES)} positive values")
+    if abs(sum(fractions) - 1) > 1e-9:
+        raise ValueError("day_split.fractions must sum to 1")
 
 
 def _validate_splits(splits: tuple[Split, ...]) -> None:

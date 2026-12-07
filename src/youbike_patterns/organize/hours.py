@@ -13,7 +13,7 @@ from itertools import pairwise
 import numpy as np
 import pandas as pd
 
-from youbike_patterns.config import Config
+from youbike_patterns.config import SPLIT_NAMES, Config
 
 DAY_TYPE_WORKDAY = "workday"
 DAY_TYPE_DAY_OFF = "day_off"
@@ -27,6 +27,36 @@ def assign_split(dates: pd.Series, config: Config) -> pd.Series:
     for split in config.splits:
         mask = timestamps.between(pd.Timestamp(split.start), pd.Timestamp(split.end))
         labels[mask] = split.name
+    return labels
+
+
+def assign_day_split(days: pd.DataFrame, fractions: tuple[float, ...], seed: int) -> pd.Series:
+    """Whole-day learn / validate / test split, stratified by month and day type.
+
+    Used only as a stability check next to the month-block split. Within every
+    (month, day type) group the dates are shuffled with ``seed`` and cut in the given
+    proportions, so every part covers every season and both day types.
+
+    Args:
+        days: One row per date, with ``date`` and ``day_type``.
+        fractions: Learn, validate and test proportions (summing to one).
+        seed: Seed of the shuffle.
+
+    Returns:
+        The split name of each row, on the index of ``days``.
+    """
+    if days["date"].duplicated().any():
+        raise ValueError("assign_day_split needs one row per date")
+    rng = np.random.default_rng(seed)
+    labels = pd.Series(SPLIT_UNASSIGNED, index=days.index, dtype="object")
+    month = pd.to_datetime(days["date"]).dt.to_period("M")
+    cuts = np.cumsum(fractions)
+    for _, group in days.sort_values("date").groupby([month, days["day_type"]], sort=True):
+        order = rng.permutation(group.index.to_numpy())
+        bounds = [0, *np.rint(cuts * len(order)).astype(int)]
+        bounds[-1] = len(order)
+        for name, start, end in zip(SPLIT_NAMES, bounds[:-1], bounds[1:], strict=True):
+            labels.loc[order[start:end]] = name
     return labels
 
 

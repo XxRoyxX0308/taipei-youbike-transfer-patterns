@@ -43,8 +43,19 @@ def _note(text: str) -> str:
     return f"_{text[:1].upper()}{text[1:]}._"
 
 
+VERDICT_TEXT = {
+    "supported": "**Supported**",
+    "not supported": "**Not supported**",
+    "withdrawn": "**Withdrawn (circular test); replacement pre-registered**",
+}
+
+
 def _verdict(metrics: dict) -> str:
-    return "**Supported**" if metrics["verdict"] == "supported" else "**Not supported**"
+    return VERDICT_TEXT[metrics["verdict"]]
+
+
+def _type_list(types: list[dict]) -> str:
+    return ", ".join(f"{t['type_label']} ({t['stations']:,})" for t in types)
 
 
 def _section_h1(m: dict) -> list[str]:
@@ -53,8 +64,9 @@ def _section_h1(m: dict) -> list[str]:
         "",
         f"Verdict on the test split: {_verdict(m)}.",
         "",
-        f"* k-means chose **{m['chosen_k']} types** for {m['stations_typed']:,} stations "
-        f"(selection: {m['selection_rule']}).",
+        f"* **k = {m['chosen_k']} types** for {m['stations_typed']:,} stations. "
+        f"The number of types is a {m['selection_rule']}. Silhouette is highest at "
+        f"k = {m['best_silhouette_k']} and validate ARI at k = {m['best_validate_ari_k']}.",
         f"* Validate split: ARI {m['validate']['ari']:.3f}, "
         f"{_pct(m['validate']['persistence'])} of stations keep their type.",
         f"* Test split: ARI {m['test']['ari']:.3f} (criterion >= {m['criteria']['min_test_ari']}), "
@@ -74,7 +86,59 @@ def _section_h1(m: dict) -> list[str]:
         "",
         "![Station type map](figures/h1_station_type_map.png)",
         "",
+        "### Other numbers of types",
+        "",
+        "| k | Types (stations) | Learn silhouette | Test ARI | Test NMI | Keep type in test |",
+        "|---:|---|---:|---:|---:|---:|",
     ]
+    for alt in [{**m, "k": m["chosen_k"]}, *m["alternatives"]]:
+        main = " (main)" if alt["k"] == m["chosen_k"] else ""
+        lines.append(
+            f"| {alt['k']}{main} | {_type_list(alt['types'])} | {alt['learn_silhouette']:.3f} | "
+            f"{alt['test']['ari']:.3f} | {alt['test']['nmi']:.3f} | "
+            f"{_pct(alt['test']['persistence'])} |"
+        )
+
+    sweep = m["min_activity_sweep"]
+    lines += [
+        "",
+        "### Minimum station activity",
+        "",
+        f"{_note(sweep['note'])} Results for k = {sweep['k']}, month-block split.",
+        "",
+        "| Trip ends per month | Stations (learn / validate / test) | Validate ARI | Test ARI "
+        "| Keep type in test | Meets criteria |",
+        "|---:|---|---:|---:|---:|---|",
+    ]
+    for row in sweep["rows"]:
+        main = " (main)" if row["is_main"] else ""
+        lines.append(
+            f"| {row['min_trip_ends_per_month']}{main} | {row['stations_learn']:,} / "
+            f"{row['stations_validate']:,} / {row['stations_test']:,} | "
+            f"{row['validate_ari']:.3f} | {row['test_ari']:.3f} | "
+            f"{_pct(row['test_persistence'])} | {'yes' if row['meets_criteria'] else 'no'} |"
+        )
+
+    check = m["day_split_check"]
+    days = check["days"]
+    lines += [
+        "",
+        "### Stability check: whole-day split",
+        "",
+        f"{_note(check['note'])} Whole days are shuffled within each month and day type and "
+        f"cut {' / '.join(f'{f:g}' for f in check['fractions'])} "
+        f"({days['learn']} / {days['validate']} / {days['test']} days), so every part "
+        "covers every season. Month blocks cannot separate other days from another season.",
+        "",
+        "| k | Validate ARI | Validate NMI | Test ARI | Test NMI | Keep type in test |",
+        "|---:|---:|---:|---:|---:|---:|",
+    ]
+    for row in check["rows"]:
+        lines.append(
+            f"| {row['k']} | {row['validate_ari']:.3f} | {row['validate_nmi']:.3f} | "
+            f"{row['test_ari']:.3f} | {row['test_nmi']:.3f} | {_pct(row['test_persistence'])} |"
+        )
+    lines.append("")
     return lines
 
 
@@ -84,6 +148,17 @@ def _section_h2(m: dict) -> list[str]:
         "",
         f"Verdict on the test split: {_verdict(m)}.",
         "",
+        *(
+            [
+                f"_This test is withdrawn: {m['withdrawn']['reason']}. The table below "
+                "describes the station types and is not evidence for H2. The replacement "
+                "test labels destinations from land-use zoning only and is pre-registered "
+                f"in `{m['withdrawn']['replacement']}`._",
+                "",
+            ]
+            if m["verdict"] == "withdrawn"
+            else []
+        ),
         "Workday peak trips; percentage-point differences with "
         f"{int(100 * m['definition']['confidence_level'])}% workday-bootstrap intervals.",
         "",

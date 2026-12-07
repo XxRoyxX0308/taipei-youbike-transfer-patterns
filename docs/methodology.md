@@ -29,6 +29,13 @@ guards against that: a pattern counts only if it reappears in months that played
 part in finding it. Hypothesis verdicts are decided on the test split with criteria
 that were fixed in the configuration beforehand.
 
+**Stability check: whole-day split.** Month blocks mix two things: other days and
+another season. Validate (Jul-Sep) holds the summer break and most typhoons. As a
+check, H1 is repeated on an **8/1/1 whole-day split**. Within every month and day type,
+whole days are shuffled with the project seed and cut 80 / 10 / 10%, so every part
+covers every season and the trips of one day stay together. This split never decides
+a verdict (`[day_split]` in the configuration).
+
 ## Data preparation
 
 **Return hour.** Rent times are published truncated to the hour, and the published
@@ -84,14 +91,23 @@ reference implementation as well as on Spark.
 1. **Profiles.** For each station and split: average trips per day by hour (06:00-24:00),
    for departures and arrivals, on workdays and days off (72 values). The profile is
    normalised to sum to one, so it captures *how* a station is used rather than how
-   busy it is. Stations need at least 100 trip ends per month of the split.
+   busy it is. Stations need at least 100 trip ends per month of the split. This
+   threshold was fixed before any sweep. The results at 0, 50, 200 and 500 are reported
+   next to it, and none of them is picked as "best".
 2. **Transform.** Square root of the shares (Hellinger), so Euclidean k-means compares
    distributions properly.
-3. **Choose k** (3-8) by stability. The types learned on Jan-Jun are applied to Jul-Sep
-   profiles and compared with an independent k-means fit on Jul-Sep using the adjusted
-   Rand index (ARI). Near-ties go to the higher learn-split silhouette.
+3. **k = 4 is a modelling choice, not a discovery.** It is the smallest k that separates
+   the AM-arrival and PM-arrival ends of the low-rental stations. Silhouette prefers
+   k = 2, and the gap statistic does not settle on any k, so k = 2 is reported next to
+   k = 4. For every k from 2 to 8, the table shows the learn silhouette and the
+   stability on Jul-Sep. Stability means the types learned on Jan-Jun are applied to
+   Jul-Sep profiles and compared with an independent k-means fit on Jul-Sep (adjusted
+   Rand index, ARI, and NMI). The first version chose k by the highest validate ARI,
+   with near-ties going to the higher silhouette. That rule was dropped because k = 4
+   won only through the tie tolerance.
 4. **Test.** On Oct-Dec, H1 holds if ARI >= 0.5 and at least 70% of stations keep their
-   learned type.
+   learned type. The same comparison on the whole-day split is reported as a stability
+   check.
 5. **Naming.** Types are named from their centroids: departure-dominated ->
    *transit hub*; day-off-heavy -> *leisure*; workday AM arrivals >= 1.25x PM arrivals
    -> *office* (or *campus* when school-named stations are over-represented 2x);
@@ -103,6 +119,15 @@ reference implementation as well as on Spark.
 
 ## H2 - Morning riders head to offices and campuses; evening riders to homes
 
+**Status: the first test is withdrawn as circular.** The station types are *named* from
+their AM and PM arrival shares (see H1, step 5). H2 then measures that same AM/PM
+contrast, so a positive result is built into the labels. Fixing the types on Jan-Jun and
+testing on Oct-Dec does not remove this. A replacement test labels destinations from
+land-use zoning only, using no trip counts and no clusters. It was pre-registered in
+`audit/05_h2_preregistration.md` before any zoning data was opened, and it is evaluated
+once on the test split. Until then, the verdict is "withdrawn". The first test is
+described below because its numbers are still computed as a description.
+
 On workdays, among AM-peak (07-10) and PM-peak (17-20) trips whose destination has a type
 from the learn split:
 
@@ -112,10 +137,9 @@ from the learn split:
 Intervals come from a bootstrap over whole workdays. H2 holds if both effects have a
 lower 95% bound above zero on the test split.
 
-*Circularity caveat.* Station types are partly defined by when trips arrive, so some
-asymmetry is built in. Two safeguards limit this: types are fixed on Jan-Jun and the
-verdict uses Oct-Dec trips, and a third contrast uses **school-named stations**, a label
-that ignores ridership entirely.
+A third contrast uses **school-named stations**, a label that ignores ridership
+entirely. On the test split it is about +1 pp, against about +30 pp for the type-based
+effects.
 
 ## H3 - Riding drops in rainy hours compared with similar dry hours
 
@@ -204,4 +228,7 @@ thresholds are reported. The rules provide a data-driven cross-check of H2 and H
   disruptions) are not modelled.
 * **Post-hoc checks.** The H3 typhoon sensitivity and the H4 gravity null were added
   after the first test-split evaluation. They are reported next to the pre-registered
-  verdicts and do not change them.
+  verdicts and do not change them. The same holds for the H1 changes: k = 2 next to
+  k = 4, the minimum-activity sweep and the whole-day split.
+* **H2.** The first H2 test is withdrawn as circular. The pre-registered replacement
+  uses zoning data current to January 2025, not 2023.
