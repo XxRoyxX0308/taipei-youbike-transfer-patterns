@@ -9,13 +9,13 @@
   "model_selection": [
     {
       "k": 2,
-      "learn_inertia": 146.16262147120358,
+      "learn_inertia": 146.1626214712036,
       "learn_silhouette": 0.34388677915092725,
       "validate_ari": 0.9865549415468602,
       "validate_nmi": 0.9662908426708986,
       "validate_persistence": 0.9727427597955707,
       "stations_compared": 1174,
-      "gap": 0.4315856363190669,
+      "gap": 0.431585636319066,
       "gap_s": 0.00028106399750135285
     },
     {
@@ -42,14 +42,14 @@
     },
     {
       "k": 5,
-      "learn_inertia": 95.26207085092848,
+      "learn_inertia": 95.2620708509285,
       "learn_silhouette": 0.21093644483329138,
       "validate_ari": 0.9085576281396056,
       "validate_nmi": 0.8891065297129566,
       "validate_persistence": 0.8671209540034072,
       "stations_compared": 1174,
       "gap": 0.7881056371401147,
-      "gap_s": 0.0011708461263815304
+      "gap_s": 0.0011708461263814634
     },
     {
       "k": 6,
@@ -70,8 +70,8 @@
       "validate_nmi": 0.8749030693461833,
       "validate_persistence": 0.838160136286201,
       "stations_compared": 1174,
-      "gap": 0.8706638852309219,
-      "gap_s": 0.0011351465302316098
+      "gap": 0.870663885230921,
+      "gap_s": 0.0011351465302314085
     },
     {
       "k": 8,
@@ -165,7 +165,7 @@
   ],
   "min_activity_sweep": {
     "note": "main threshold 100 trip ends per month, fixed before the sweep; the other values are shown, none is picked as best",
-    "null": "multinomial null, 20 replicates per threshold; at the main threshold it is the multinomial null of null_reference",
+    "null": "multinomial null, 20 replicates per threshold; at the main threshold it is the multinomial null of the 'Real vs null' table",
     "k": 4,
     "rows": [
       {
