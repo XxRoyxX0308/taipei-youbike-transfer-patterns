@@ -60,6 +60,9 @@ def _cleanse_all_trips(config: Config, layout: DataLayout, matcher: StationMatch
     origin_volume: Counter[str] = Counter()
     dest_volume: Counter[str] = Counter()
     file_reports = []
+    # Trips with an unmatched end are skipped by every station-level MapReduce job
+    # (analysis/mappers.py), so the report must say how many there are.
+    unmatched_trips: Counter[str] = Counter()
 
     for source_month in config.trips.months:
         raw_path = layout.raw_trips(source_month)
@@ -75,6 +78,14 @@ def _cleanse_all_trips(config: Config, layout: DataLayout, matcher: StationMatch
         trips["dest_id"] = trips["dest_name"].map(station_ids)
         origin_volume.update(trips["origin_name"].value_counts().to_dict())
         dest_volume.update(trips["dest_name"].value_counts().to_dict())
+        no_origin, no_dest = trips["origin_id"].isna(), trips["dest_id"].isna()
+        unmatched_trips.update(
+            {
+                "origin": int(no_origin.sum()),
+                "destination": int(no_dest.sum()),
+                "either_end": int((no_origin | no_dest).sum()),
+            }
+        )
 
         for month, part in trips.groupby(trips["rent_hour"].dt.strftime("%Y-%m"), sort=True):
             write_parquet(
@@ -91,13 +102,18 @@ def _cleanse_all_trips(config: Config, layout: DataLayout, matcher: StationMatch
 
     name_map = _name_map_table(matches, origin_volume, dest_volume)
     write_csv(name_map, layout.station_name_map)
-    summary = _summarise(file_reports, name_map)
+    summary = _summarise(file_reports, name_map, unmatched_trips)
     write_json(summary, layout.cleansing_report)
+    matching = summary["station_matching"]
     logger.info(
-        "Trips kept: %d of %d; trip ends matched to a station: %.2f%%",
+        "Trips kept: %d of %d; trip ends matched to a station: %.2f%%; "
+        "both ends matched: %.2f%% (%d trips with an unmatched end are left out of "
+        "station-level analyses)",
         summary["totals"]["rows_kept"],
         summary["totals"]["rows_read"],
-        100 * summary["station_matching"]["trip_end_match_rate"],
+        100 * matching["trip_end_match_rate"],
+        100 * matching["both_ends_match_rate"],
+        matching["unmatched_trips"]["either_end"],
     )
 
 
@@ -111,16 +127,19 @@ def _name_map_table(
     return table.sort_values("trip_ends", ascending=False).reset_index(drop=True)
 
 
-def _summarise(file_reports: list[dict], name_map: pd.DataFrame) -> dict:
+def _summarise(
+    file_reports: list[dict], name_map: pd.DataFrame, unmatched_trips: Counter[str]
+) -> dict:
     dropped: Counter[str] = Counter()
     for report in file_reports:
         dropped.update(report["dropped"])
     total_ends = int(name_map["trip_ends"].sum())
     by_method = name_map.groupby("method")["trip_ends"].sum()
+    rows_kept = sum(r["rows_kept"] for r in file_reports)
     return {
         "totals": {
             "rows_read": sum(r["rows_read"] for r in file_reports),
-            "rows_kept": sum(r["rows_kept"] for r in file_reports),
+            "rows_kept": rows_kept,
             "dropped": dict(dropped),
         },
         "station_matching": {
@@ -131,6 +150,12 @@ def _summarise(file_reports: list[dict], name_map: pd.DataFrame) -> dict:
                 1 - int(by_method.get(MATCH_NONE, 0)) / total_ends if total_ends else 0.0, 6
             ),
             "ambiguous_names": int(name_map["ambiguous"].sum()),
+            "both_ends_match_rate": round(
+                1 - unmatched_trips["either_end"] / rows_kept if rows_kept else 0.0, 6
+            ),
+            "unmatched_trips": {
+                key: unmatched_trips[key] for key in ("origin", "destination", "either_end")
+            },
         },
         "files": file_reports,
     }

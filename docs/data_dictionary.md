@@ -39,7 +39,9 @@ Timestamps are naive local time (Asia/Taipei, UTC+8) and stored as `TIMESTAMP_NT
 `configs/station_aliases.csv`.
 
 **`cleansing_report.json`**: row accounting per file and in total, and station-matching
-coverage.
+coverage: the trip-end match rate, the both-ends match rate and `unmatched_trips` (trips
+whose origin, destination or either end has no station ID; station-level analyses skip
+them).
 
 ## Processed (`data/processed/`)
 
