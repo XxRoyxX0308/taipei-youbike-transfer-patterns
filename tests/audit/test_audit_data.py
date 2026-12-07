@@ -122,7 +122,7 @@ def test_return_hour_midnight_and_year_end(d):
     y = d["year"]
     assert y["cross_midnight_ret30"] == 7007
     # 0 only because the 159 rentals of 2023-12-31 23:00 all last < 30 min; nothing in
-    # the code keeps a 2024 return hour (station_types.py:107 inner-joins it away).
+    # the code keeps a 2024 return hour (station_types.py:113 inner-joins it away).
     assert y["into_2024_ret30"] == 0
     assert d["arrivals_outside_hours_table"] == 0
 
