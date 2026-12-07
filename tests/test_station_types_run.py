@@ -120,6 +120,36 @@ def test_h1_reports_main_k_alternatives_sweep_and_day_split(config: Config) -> N
     assert "### Real vs null" in text
     assert "Null test ARI p95" in text and "Test ARI > null max" in text
     assert "not by themselves evidence of types" in text
+    assert "null_reference" not in text
+    assert "Verdict on the test split: **Supported**: test ARI" in text
+    assert "multinomial null max" in text
     assert "Code labels" in text and "describe the usage profile only" in text
     assert "Hour-shuffle null" in text and "Multinomial null" in text
     assert "whole-day split" in text
+
+
+def test_criteria_caveat_states_n_and_survives_missing_nulls() -> None:
+    from youbike_patterns.reporting import _criteria_caveat, _null_margin
+
+    rows = [
+        {"min_trip_ends_per_month": 0, "is_main": False, "null_test_ari_max": 0.9},
+        {"min_trip_ends_per_month": 100, "is_main": True, "null_test_ari_max": 0.4},
+    ]
+    hour_shuffle = {"persistence": {"p95": 0.889}}
+    m = {
+        "criteria": {"min_test_ari": 0.5, "min_test_persistence": 0.7},
+        "min_activity_sweep": {"rows": rows, "null": "multinomial null"},
+        "null_reference": {"nulls": {"hour_shuffle": hour_shuffle}},
+        "test": {"ari": 0.93},
+    }
+    text = _criteria_caveat(m)[0]
+    assert "0.900 at N = 0" in text and "88.9% of stations in their type at N = 100" in text
+    # Hour-shuffle null off: no KeyError, no persistence clause.
+    m["null_reference"]["nulls"] = {}
+    assert "hour-shuffle" not in _criteria_caveat(m)[0]
+    assert _null_margin(m) == ""
+    # No null at all: no caveat.
+    m["min_activity_sweep"]["rows"] = [
+        {k: v for k, v in r.items() if k != "null_test_ari_max"} for r in rows
+    ]
+    assert _criteria_caveat(m) == []

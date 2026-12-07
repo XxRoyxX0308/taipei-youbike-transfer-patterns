@@ -135,48 +135,80 @@ TYPE_NAME_NOTE = (
 
 
 def _criteria_caveat(m: dict) -> list[str]:
-    """Why passing the pre-registered bars is not, by itself, evidence of types."""
+    """Why passing the pre-registered bars is not, by itself, evidence of types.
+
+    Every number cited names its threshold N. A null that was not run is left out; with
+    no null at all there is no caveat.
+    """
     criteria = m["criteria"]
-    rows = m["min_activity_sweep"]["rows"]
-    top = max(rows, key=lambda r: r["null_test_ari_max"])
-    null_persistence = m["null_reference"]["nulls"]["hour_shuffle"]["persistence"]["p95"]
-    if top["null_test_ari_max"] >= criteria["min_test_ari"]:
-        ari_text = (
-            f"a no-structure null reaches test ARI {top['null_test_ari_max']:.3f} "
-            f"(N = {top['min_trip_ends_per_month']}), above the {criteria['min_test_ari']} bar"
+    sweep = m["min_activity_sweep"]
+    rows = [r for r in sweep["rows"] if "null_test_ari_max" in r]
+    main_n = next(
+        (r["min_trip_ends_per_month"] for r in sweep["rows"] if r["is_main"]),
+        None,
+    )
+    nulls = m.get("null_reference", {}).get("nulls", {})
+    facts = []
+    if rows:
+        top = max(rows, key=lambda r: r["null_test_ari_max"])
+        value, n = top["null_test_ari_max"], top["min_trip_ends_per_month"]
+        if value >= criteria["min_test_ari"]:
+            facts.append(
+                f"a no-structure null reaches test ARI {value:.3f} at N = {n}, "
+                f"above the {criteria['min_test_ari']} bar"
+            )
+        else:
+            facts.append(
+                f"the highest null test ARI, {value:.3f} at N = {n}, is only "
+                f"{criteria['min_test_ari'] - value:.3f} below the {criteria['min_test_ari']} bar"
+            )
+    if "hour_shuffle" in nulls and main_n is not None:
+        facts.append(
+            f"the hour-shuffle null keeps {_pct(nulls['hour_shuffle']['persistence']['p95'])} "
+            f"of stations in their type at N = {main_n} (95th percentile)"
         )
-    else:
-        ari_text = (
-            f"the highest null test ARI, {top['null_test_ari_max']:.3f} "
-            f"(N = {top['min_trip_ends_per_month']}), is only "
-            f"{criteria['min_test_ari'] - top['null_test_ari_max']:.3f} below the "
-            f"{criteria['min_test_ari']} bar"
-        )
+    if not facts:
+        return []
+    note = sweep.get("null", "")
+    lead = f"_{note[:1].upper()}{note[1:]}._ " if note else ""
     return [
-        f"_{m['min_activity_sweep']['null'][:1].upper()}{m['min_activity_sweep']['null'][1:]}._ "
-        f"The pre-registered bars (test ARI >= {criteria['min_test_ari']}, "
+        f"{lead}The pre-registered bars (test ARI >= {criteria['min_test_ari']}, "
         f"{_pct(criteria['min_test_persistence'], 0)} keep their type) are not by themselves "
-        f"evidence of types: {ari_text}, and the hour-shuffle null keeps "
-        f"{_pct(null_persistence)} of stations in their type (95th percentile). "
+        f"evidence of types: {', and '.join(facts)}. "
         "The evidence is the margin of the real test ARI over the null column.",
     ]
+
+
+def _null_bullet(m: dict) -> str:
+    null = m.get("null_reference", {}).get("nulls", {}).get("multinomial")
+    if null is None:
+        return ""
+    return (
+        f" Multinomial null test ARI: 95th percentile {null['ari']['p95']:.3f}, "
+        f"max {null['ari']['max']:.3f}."
+    )
+
+
+def _null_margin(m: dict) -> str:
+    """Real test ARI against the multinomial null max, for the verdict line ('' if no null)."""
+    null = m.get("null_reference", {}).get("nulls", {}).get("multinomial")
+    if null is None:
+        return ""
+    return f": test ARI {m['test']['ari']:.3f} vs multinomial null max {null['ari']['max']:.3f}"
 
 
 def _section_h1(m: dict) -> list[str]:
     lines = [
         "## H1 - Stations form a few stable usage types",
         "",
-        f"Verdict on the test split: {_verdict(m)}.",
+        f"Verdict on the test split: {_verdict(m)}{_null_margin(m)}.",
         "",
         f"* **k = {m['chosen_k']} types** for {m['stations_typed']:,} stations. The number of "
         f"types is a {m['selection_rule']}. Silhouette is highest at k = "
         f"{m['best_silhouette_k']} and validate ARI at k = {m['best_validate_ari_k']}.",
         f"* Test split: ARI {m['test']['ari']:.3f} (criterion >= {m['criteria']['min_test_ari']}), "
         f"{_pct(m['test']['persistence'])} keep their type "
-        f"(criterion >= {_pct(m['criteria']['min_test_persistence'], 0)}). "
-        f"Multinomial null test ARI: 95th percentile "
-        f"{m['null_reference']['nulls']['multinomial']['ari']['p95']:.3f}, "
-        f"max {m['null_reference']['nulls']['multinomial']['ari']['max']:.3f}.",
+        f"(criterion >= {_pct(m['criteria']['min_test_persistence'], 0)}).{_null_bullet(m)}",
         "",
         "![Station type profiles](figures/h1_type_profiles.png)",
         "",

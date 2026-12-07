@@ -799,7 +799,7 @@ def run_station_types(config: Config) -> dict:
             ),
             "null": (
                 f"multinomial null, {settings.null_replicates} replicates per threshold; at the "
-                "main threshold it is the multinomial null of null_reference"
+                "main threshold it is the multinomial null of the 'Real vs null' table"
             ),
             "k": k,
             "rows": sweep,

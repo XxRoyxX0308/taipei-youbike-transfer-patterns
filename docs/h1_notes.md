@@ -79,7 +79,7 @@ On the real data:
 | 0 | 0.702 | 0.943 | 0.945 | no |
 | 50 | 0.889 | 0.595 | 0.629 | yes |
 | 100 | 0.929 | 0.435 | 0.471 | yes |
-| 200 | 0.816 | 0.257 | 0.321 | yes |
+| 200 | 0.816 | 0.257 | 0.320 | yes |
 | 500 | 0.896 | 0.071 | 0.072 | yes |
 
 At N = 0 the null beats the real data. Without a threshold, stations with a handful of
