@@ -94,6 +94,12 @@ def test_h1_reports_main_k_alternatives_sweep_and_day_split(config: Config) -> N
     assert selection["gap"].notna().all()
     assert len(metrics["model_selection"]) == 7
     assert metrics["gap_tibshirani_k"] in (None, *range(2, 9))
+
+    ref = metrics["null_reference"]
+    assert set(ref["nulls"]) == {"hour_shuffle", "multinomial"}
+    for stats in ref["nulls"].values():
+        assert stats["ari"]["n"] == 20
+        assert ref["real"]["ari"] > stats["ari"]["max"]
     assert layout.table("h1_min_activity_sweep").exists()
     assert layout.table("h1_day_split_check").exists()
 
@@ -103,4 +109,6 @@ def test_h1_reports_main_k_alternatives_sweep_and_day_split(config: Config) -> N
     assert "| 100 (main) |" in text
     assert "### Model selection, k = 2..8" in text
     assert "Gap s.e." in text
+    assert "### Real vs null" in text
+    assert "Hour-shuffle null" in text and "Multinomial null" in text
     assert "whole-day split" in text

@@ -156,6 +156,8 @@ n_init = 25
 # null-model fits) use `null_n_init` k-means restarts.
 gap_references = 10
 null_n_init = 10
+# Null reference for H1 (learn -> test at the main k): replicates per null model.
+null_replicates = 20
 # Pre-registered success criteria on the test split.
 min_test_ari = 0.5
 min_test_persistence = 0.7

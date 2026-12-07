@@ -47,6 +47,51 @@ def _table(header: list[str], rows: list[list[str]], align: str) -> list[str]:
     ]
 
 
+NULL_NAMES = {"hour_shuffle": "Hour-shuffle null", "multinomial": "Multinomial null"}
+NULL_ROWS = (
+    ("ari", "Test ARI", "{:.3f}"),
+    ("nmi", "Test NMI", "{:.3f}"),
+    ("persistence", "Keep type in test", "{:.1%}"),
+    ("learn_silhouette", "Learn silhouette", "{:.3f}"),
+)
+
+
+def _null_table(m: dict) -> list[str]:
+    ref = m["null_reference"]
+    nulls = ref["nulls"]
+    names = [n for n in NULL_NAMES if n in nulls]
+    lines = [
+        "### Real vs null",
+        "",
+        f"{ref['note'][:1].upper()}{ref['note'][1:]}. k = {ref['k']}, "
+        f"{ref['replicates']} replicates per null. "
+        "The hour-shuffle null permutes each station's 72 values (same permutation in "
+        "learn and test), so it keeps each station's own values and identity. The "
+        "multinomial null gives every station the citywide average profile at its own "
+        "volume. Null columns show mean / 95th percentile / max.",
+        "",
+        "| | Real | " + " | ".join(NULL_NAMES[n] for n in names) + " |",
+        "|---|---:|" + "---:|" * len(names),
+    ]
+    for stat, label, fmt in NULL_ROWS:
+        cells = [
+            " / ".join(fmt.format(nulls[n][stat][q]) for q in ("mean", "p95", "max")) for n in names
+        ]
+        lines.append(f"| {label} | {fmt.format(ref['real'][stat])} | " + " | ".join(cells) + " |")
+    if "hour_shuffle" in nulls:
+        real_p = ref["real"]["persistence"]
+        null_p = nulls["hour_shuffle"]["persistence"]["p95"]
+        if real_p <= null_p + 0.05:
+            lines += [
+                "",
+                f"Keeping the type ({_pct(real_p)}) is not clearly above the hour-shuffle null "
+                f"(95th percentile {_pct(null_p)}), which keeps each station's identity, so "
+                "it measures how much a station resembles itself, not whether types exist. "
+                "The ARI margin over both nulls is the evidence for structure.",
+            ]
+    return [*lines, ""]
+
+
 def _model_selection_table(m: dict) -> list[str]:
     rows = m["model_selection"]
     ks = [row["k"] for row in rows]
@@ -98,6 +143,7 @@ def _section_h1(m: dict) -> list[str]:
         "",
         "![Station type map](figures/h1_station_type_map.png)",
         "",
+        *_null_table(m),
         *_model_selection_table(m),
         "### Other numbers of types",
         "",

@@ -59,6 +59,8 @@ class Profiles:
 
     shares: pd.DataFrame  # rows sum to 1
     volume: pd.Series  # trip ends per station in the split
+    counts: pd.DataFrame  # raw trip counts per feature, before the per-day division
+    days: pd.Series  # number of dates per day type in the split
 
     @property
     def features(self) -> np.ndarray:
@@ -120,17 +122,37 @@ def build_profiles(
     totals = long.groupby(["station_id", "day_type", "role", "hour_of_day"], observed=True)[
         "trips"
     ].sum()
-    # Convert to trips per day so the workday/day-off mix of a split does not matter.
-    per_day = totals / totals.index.get_level_values("day_type").map(days).to_numpy()
-    wide = per_day.unstack(["day_type", "role", "hour_of_day"], fill_value=0.0)
-    wide.columns = wide.columns.set_names(["day_type", "role", "hour"])
-    wide = wide.reindex(columns=feature_columns(range(*service_hours)), fill_value=0.0)
+    counts = totals.unstack(["day_type", "role", "hour_of_day"], fill_value=0)
+    counts.columns = counts.columns.set_names(["day_type", "role", "hour"])
+    counts = counts.reindex(columns=feature_columns(range(*service_hours)), fill_value=0)
 
-    volume = merged.groupby("station_id")[list(ROLES)].sum().sum(axis=1).reindex(wide.index)
+    volume = merged.groupby("station_id")[list(ROLES)].sum().sum(axis=1).reindex(counts.index)
     eligible = volume[volume >= min_trip_ends].index
-    wide = wide.loc[eligible]
-    shares = wide.div(wide.sum(axis=1), axis=0)
-    return Profiles(shares=shares, volume=volume.loc[eligible])
+    return profiles_from_counts(counts.loc[eligible], days, volume.loc[eligible])
+
+
+def profiles_from_counts(
+    counts: pd.DataFrame, days: pd.Series, volume: pd.Series | None = None
+) -> Profiles:
+    """Turn raw counts per feature into normalised profiles.
+
+    Counts are divided by the number of days of their day type, so the workday/day-off
+    mix of a split does not matter, and each row is then normalised to sum to one.
+    ``build_profiles`` and the multinomial null both use this, so real and null data
+    go through exactly the same transform.
+    """
+    divisor = days.reindex(counts.columns.get_level_values("day_type")).to_numpy(dtype=float)
+    # A day type with no dates in the split has no trips either: its columns stay 0.
+    per_day = np.nan_to_num(counts.to_numpy(dtype=float) / divisor, nan=0.0)
+    # Row-major array so each row is summed in feature order (pandas may sum a
+    # column-major block in another order and change the last bit of the shares).
+    per_day = np.ascontiguousarray(per_day)
+    shares = pd.DataFrame(
+        per_day / per_day.sum(axis=1, keepdims=True), index=counts.index, columns=counts.columns
+    )
+    if volume is None:
+        volume = counts.sum(axis=1)
+    return Profiles(shares=shares, volume=volume, counts=counts, days=days)
 
 
 def fit_kmeans(features: np.ndarray, k: int, n_init: int, seed: int) -> KMeans:
@@ -219,6 +241,104 @@ def stability(
         "persistence": persistence,
         "stations_compared": len(common),
     }
+
+
+NULL_MODELS = ("hour_shuffle", "multinomial")
+NULL_STATS = ("ari", "nmi", "persistence", "learn_silhouette")
+
+
+def hour_shuffle_null(
+    learn: Profiles, other: Profiles, rng: np.random.Generator
+) -> tuple[Profiles, Profiles]:
+    """Shuffle each station's features, with the same permutation in both splits.
+
+    Each station gets its own random permutation of its 72 values. A station seen in
+    both splits gets the same permutation in each. The null keeps every station's own
+    values and its identity across splits, and removes the timing pattern stations share.
+    """
+    stations = learn.shares.index.union(other.shares.index)
+    n_features = learn.shares.shape[1]
+    perms = pd.DataFrame(
+        np.argsort(rng.random((len(stations), n_features)), axis=1), index=stations
+    )
+
+    def apply(profiles: Profiles) -> Profiles:
+        order = perms.loc[profiles.shares.index].to_numpy()
+        shares = np.take_along_axis(profiles.shares.to_numpy(), order, axis=1)
+        counts = np.take_along_axis(profiles.counts.to_numpy(), order, axis=1)
+        return Profiles(
+            shares=pd.DataFrame(
+                shares, index=profiles.shares.index, columns=profiles.shares.columns
+            ),
+            volume=profiles.volume,
+            counts=pd.DataFrame(
+                counts, index=profiles.counts.index, columns=profiles.counts.columns
+            ),
+            days=profiles.days,
+        )
+
+    return apply(learn), apply(other)
+
+
+def multinomial_null(profiles: Profiles, rng: np.random.Generator) -> Profiles:
+    """Every station draws its trips from the citywide pooled counts, keeping its volume.
+
+    The draw goes through the same per-day and normalisation step as real data
+    (:func:`profiles_from_counts`). The null keeps station volume and the citywide average
+    profile, and removes every difference between stations.
+    """
+    counts = profiles.counts
+    pooled = counts.sum(axis=0).to_numpy(dtype=float)
+    volume = counts.sum(axis=1).to_numpy(dtype=np.int64)
+    draws = rng.multinomial(volume, pooled / pooled.sum())
+    simulated = pd.DataFrame(draws, index=counts.index, columns=counts.columns)
+    return profiles_from_counts(simulated, profiles.days, profiles.volume)
+
+
+def _summary(values: list[float]) -> dict[str, float]:
+    a = np.asarray(values, dtype=float)
+    return {
+        "mean": float(a.mean()),
+        "p95": float(np.percentile(a, 95)),
+        "max": float(a.max()),
+        "n": len(a),
+    }
+
+
+def null_reference(
+    learn: Profiles,
+    other: Profiles,
+    k: int,
+    config: Config,
+    rng: np.random.Generator,
+    models: tuple[str, ...] = NULL_MODELS,
+) -> dict[str, dict[str, dict[str, float]]]:
+    """The learn -> other stability protocol on null data, ``null_replicates`` times.
+
+    For each replicate, k-means is fitted on the null learn profiles and compared with an
+    independent fit on the null other-split profiles (:func:`stability`). Returns mean,
+    95th percentile and max of ARI, NMI, persistence and learn silhouette per null.
+    """
+    settings = config.station_types
+    out = {}
+    for name in models:
+        values: dict[str, list[float]] = {stat: [] for stat in NULL_STATS}
+        for _ in range(settings.null_replicates):
+            if name == "hour_shuffle":
+                null_learn, null_other = hour_shuffle_null(learn, other, rng)
+            elif name == "multinomial":
+                null_learn, null_other = multinomial_null(learn, rng), multinomial_null(other, rng)
+            else:
+                raise ValueError(f"unknown null model {name!r}")
+            model = fit_kmeans(null_learn.features, k, settings.null_n_init, config.random_seed)
+            result = stability(
+                model, null_other, null_learn, k, settings.null_n_init, config.random_seed
+            )
+            result["learn_silhouette"] = float(silhouette_score(null_learn.features, model.labels_))
+            for stat in NULL_STATS:
+                values[stat].append(result[stat])
+        out[name] = {stat: _summary(v) for stat, v in values.items()}
+    return out
 
 
 def split_months(hours: pd.DataFrame, config: Config, by_day: bool) -> dict[str, float]:
@@ -542,6 +662,17 @@ def run_station_types(config: Config) -> dict:
     test_stab = main.test
     test_types = pd.Series(mapping[model.predict(test.features)], index=test.shares.index)
 
+    nulls = null_reference(learn, test, k, config, rng)
+    for name, stats in nulls.items():
+        logger.info(
+            "H1 %s null (k=%d, learn->test): ARI mean %.3f max %.3f, silhouette p95 %.3f",
+            name,
+            k,
+            stats["ari"]["mean"],
+            stats["ari"]["max"],
+            stats["learn_silhouette"]["p95"],
+        )
+
     summary = label_types(summarise_types(learn.shares, learn_types, stations, config))
     names = summary.set_index("type_id")[["type_label"]]
 
@@ -604,6 +735,23 @@ def run_station_types(config: Config) -> dict:
             "rows": sweep,
         },
         "day_split_check": day_split,
+        "null_reference": {
+            "note": (
+                "the same learn -> test protocol on data with no shared structure; "
+                "reported next to the pre-registered criteria, which it does not change"
+            ),
+            "k": k,
+            "split": "test",
+            "replicates": settings.null_replicates,
+            "n_init": settings.null_n_init,
+            "real": {
+                "ari": test_stab["ari"],
+                "nmi": test_stab["nmi"],
+                "persistence": test_stab["persistence"],
+                "learn_silhouette": main.learn_silhouette,
+            },
+            "nulls": nulls,
+        },
     }
     write_json(metrics, layout.metrics("h1_station_types"))
     logger.info(
