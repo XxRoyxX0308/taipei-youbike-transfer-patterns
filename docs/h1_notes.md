@@ -58,3 +58,39 @@ values across splits, so a station "keeps its type" even with no shared timing.
 Persistence therefore measures self-similarity. ARI compares two independent
 partitions, so it needs structure shared across stations, which is exactly what the
 nulls remove.
+
+## Null column in the minimum-activity table
+
+The minimum-activity table showed test ARI at five thresholds (N = 0, 50, 100, 200, 500
+trip ends per month) with nothing to compare it against, and the pre-registered bars
+(ARI ≥ 0.5, 70% keep their type) were read as a pass. Now `min_activity_sweep` in
+`analysis/station_types.py` runs the multinomial null at each threshold
+(`null_reference` with `models=("multinomial",)`). At the main threshold (N = 100) it
+reuses the multinomial null from the "Real vs null" table as is, so the report never
+shows two null values for the same N and k. The table in `FINDINGS.md` gains "Null
+test ARI p95" and "Test ARI > null max". `_criteria_caveat` in `reporting.py` writes,
+from these numbers, why passing the bars is not evidence on its own. The test-split
+bullet now shows the null 95th percentile and max.
+
+On the real data:
+
+| N | Test ARI | Null ARI p95 | Null ARI max | Real > null max |
+|---:|---:|---:|---:|---|
+| 0 | 0.702 | 0.943 | 0.945 | no |
+| 50 | 0.889 | 0.595 | 0.629 | yes |
+| 100 | 0.929 | 0.435 | 0.471 | yes |
+| 200 | 0.816 | 0.257 | 0.321 | yes |
+| 500 | 0.896 | 0.071 | 0.072 | yes |
+
+At N = 0 the null beats the real data. Without a threshold, stations with a handful of
+trips are mostly zeros. k-means then groups stations by how sparse their profile is,
+and that follows volume, which stays the same from learn to test. In one null draw at
+N = 0, three of the four clusters had median volumes of 22, 6 and 3 trips, with 74–95%
+of features at zero. At N = 100 the null clusters do not follow volume (ARI with
+volume quartiles 0.04). The null ARI drops as N rises, from 0.945 to 0.072.
+
+*Question: "If every threshold passes, what is the 0.5 bar actually testing?"* On its
+own, not much. At N = 0 a no-structure null reaches 0.945, and the hour-shuffle null
+keeps 89% of stations in their type. We keep the pre-registered bars for honesty and
+judge structure by the margin over the null at the same threshold. That margin is
+0.26 to 0.82 for N ≥ 50 and negative at N = 0, which is why the threshold is needed.

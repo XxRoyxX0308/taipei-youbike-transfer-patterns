@@ -522,19 +522,39 @@ def min_activity_sweep(
     hours: pd.DataFrame,
     months: dict[str, float],
     config: Config,
+    rng: np.random.Generator,
+    main_null: dict[str, dict[str, float]],
 ) -> list[dict]:
-    """The main k at every minimum-activity threshold of the sweep (month blocks)."""
+    """The main k at every minimum-activity threshold of the sweep (month blocks).
+
+    Each row carries the multinomial-null test ARI at the same threshold. At the main
+    threshold ``main_null`` (the multinomial null of :func:`null_reference` for the main
+    result) is reused as is, so the report shows one null value per threshold and k; the
+    other thresholds get their own null, drawn from ``rng``.
+    """
     settings = config.station_types
     rows = []
     for per_month in settings.min_trip_ends_sweep:
+        is_main = per_month == settings.min_trip_ends_per_month
         profiles = split_profiles(
             station_hour, hours, months, config.periods.service_hours, per_month
         )
         result = evaluate_k(profiles, settings.k, config)
+        if is_main:
+            null = main_null
+        else:
+            null = null_reference(
+                profiles["learn"],
+                profiles["test"],
+                settings.k,
+                config,
+                rng,
+                models=("multinomial",),
+            )["multinomial"]
         rows.append(
             {
                 "min_trip_ends_per_month": per_month,
-                "is_main": per_month == settings.min_trip_ends_per_month,
+                "is_main": is_main,
                 **{f"stations_{name}": len(p.shares) for name, p in profiles.items()},
                 "learn_silhouette": result.learn_silhouette,
                 "validate_ari": result.validate["ari"],
@@ -542,13 +562,19 @@ def min_activity_sweep(
                 "test_nmi": result.test["nmi"],
                 "test_persistence": result.test["persistence"],
                 "meets_criteria": is_supported(result, config),
+                "null_test_ari_p95": null["ari"]["p95"],
+                "null_test_ari_max": null["ari"]["max"],
+                "test_ari_above_null_max": result.test["ari"] > null["ari"]["max"],
+                "null_reused_from_main": is_main,
             }
         )
         logger.info(
-            "N=%d: test ARI %.3f, persistence %.3f",
+            "N=%d: test ARI %.3f, persistence %.3f, multinomial null ARI p95 %.3f max %.3f",
             per_month,
             result.test["ari"],
             result.test["persistence"],
+            null["ari"]["p95"],
+            null["ari"]["max"],
         )
     return rows
 
@@ -680,7 +706,7 @@ def run_station_types(config: Config) -> dict:
         _alternative_summary(results[alt], learn, stations, config)
         for alt in settings.alternative_k
     ]
-    sweep = min_activity_sweep(station_hour, hours, month_blocks, config)
+    sweep = min_activity_sweep(station_hour, hours, month_blocks, config, rng, nulls["multinomial"])
     day_split = day_split_check(station_hour, hours, config)
 
     assignment = stations[
@@ -730,6 +756,10 @@ def run_station_types(config: Config) -> dict:
             "note": (
                 f"main threshold {settings.min_trip_ends_per_month} trip ends per month, "
                 "fixed before the sweep; the other values are shown, none is picked as best"
+            ),
+            "null": (
+                f"multinomial null, {settings.null_replicates} replicates per threshold; at the "
+                "main threshold it is the multinomial null of null_reference"
             ),
             "k": k,
             "rows": sweep,

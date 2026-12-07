@@ -81,6 +81,13 @@ def test_h1_reports_main_k_alternatives_sweep_and_day_split(config: Config) -> N
     sweep = metrics["min_activity_sweep"]["rows"]
     assert [row["min_trip_ends_per_month"] for row in sweep] == [0, 50, 100, 200, 500]
     assert [row["is_main"] for row in sweep] == [False, False, True, False, False]
+    main_null = metrics["null_reference"]["nulls"]["multinomial"]["ari"]
+    for row in sweep:
+        assert row["null_test_ari_p95"] <= row["null_test_ari_max"] < row["test_ari"]
+        assert row["test_ari_above_null_max"]
+        if row["is_main"]:  # one null value per threshold: N = 100 reuses null_reference
+            assert row["null_test_ari_p95"] == main_null["p95"]
+            assert row["null_test_ari_max"] == main_null["max"]
 
     check = metrics["day_split_check"]
     assert [row["k"] for row in check["rows"]] == [4, 2]
@@ -110,5 +117,7 @@ def test_h1_reports_main_k_alternatives_sweep_and_day_split(config: Config) -> N
     assert "### Model selection, k = 2..8" in text
     assert "Gap s.e." in text
     assert "### Real vs null" in text
+    assert "Null test ARI p95" in text and "Test ARI > null max" in text
+    assert "not by themselves evidence of types" in text
     assert "Hour-shuffle null" in text and "Multinomial null" in text
     assert "whole-day split" in text

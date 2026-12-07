@@ -126,6 +126,34 @@ def _model_selection_table(m: dict) -> list[str]:
     )
 
 
+def _criteria_caveat(m: dict) -> list[str]:
+    """Why passing the pre-registered bars is not, by itself, evidence of types."""
+    criteria = m["criteria"]
+    rows = m["min_activity_sweep"]["rows"]
+    top = max(rows, key=lambda r: r["null_test_ari_max"])
+    null_persistence = m["null_reference"]["nulls"]["hour_shuffle"]["persistence"]["p95"]
+    if top["null_test_ari_max"] >= criteria["min_test_ari"]:
+        ari_text = (
+            f"a no-structure null reaches test ARI {top['null_test_ari_max']:.3f} "
+            f"(N = {top['min_trip_ends_per_month']}), above the {criteria['min_test_ari']} bar"
+        )
+    else:
+        ari_text = (
+            f"the highest null test ARI, {top['null_test_ari_max']:.3f} "
+            f"(N = {top['min_trip_ends_per_month']}), is only "
+            f"{criteria['min_test_ari'] - top['null_test_ari_max']:.3f} below the "
+            f"{criteria['min_test_ari']} bar"
+        )
+    return [
+        f"_{m['min_activity_sweep']['null'][:1].upper()}{m['min_activity_sweep']['null'][1:]}._ "
+        f"The pre-registered bars (test ARI >= {criteria['min_test_ari']}, "
+        f"{_pct(criteria['min_test_persistence'], 0)} keep their type) are not by themselves "
+        f"evidence of types: {ari_text}, and the hour-shuffle null keeps "
+        f"{_pct(null_persistence)} of stations in their type (95th percentile). "
+        "The evidence is the margin of the real test ARI over the null column.",
+    ]
+
+
 def _section_h1(m: dict) -> list[str]:
     lines = [
         "## H1 - Stations form a few stable usage types",
@@ -137,7 +165,10 @@ def _section_h1(m: dict) -> list[str]:
         f"{m['best_silhouette_k']} and validate ARI at k = {m['best_validate_ari_k']}.",
         f"* Test split: ARI {m['test']['ari']:.3f} (criterion >= {m['criteria']['min_test_ari']}), "
         f"{_pct(m['test']['persistence'])} keep their type "
-        f"(criterion >= {_pct(m['criteria']['min_test_persistence'], 0)}).",
+        f"(criterion >= {_pct(m['criteria']['min_test_persistence'], 0)}). "
+        f"Multinomial null test ARI: 95th percentile "
+        f"{m['null_reference']['nulls']['multinomial']['ari']['p95']:.3f}, "
+        f"max {m['null_reference']['nulls']['multinomial']['ari']['max']:.3f}.",
         "",
         "![Station type profiles](figures/h1_type_profiles.png)",
         "",
@@ -177,14 +208,24 @@ def _section_h1(m: dict) -> list[str]:
             f"{r['stations_learn']:,} / {r['stations_validate']:,} / {r['stations_test']:,}",
             f"{r['test_ari']:.3f}",
             _pct(r["test_persistence"]),
+            f"{r['null_test_ari_p95']:.3f}",
+            "yes" if r["test_ari_above_null_max"] else "no",
         ]
         for r in sweep["rows"]
     ]
     lines += _table(
-        ["Trip ends per month", "Stations (learn / validate / test)", "Test ARI", "Keep type"],
+        [
+            "Trip ends per month",
+            "Stations (learn / validate / test)",
+            "Test ARI",
+            "Keep type",
+            "Null test ARI p95",
+            "Test ARI > null max",
+        ],
         rows,
-        "rlrr",
+        "rlrrrl",
     )
+    lines += [*_criteria_caveat(m), ""]
 
     check = m["day_split_check"]
     days = check["days"]
