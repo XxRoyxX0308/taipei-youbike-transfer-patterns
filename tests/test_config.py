@@ -38,7 +38,7 @@ def test_team_decisions_are_in_the_config() -> None:
     assert settings.min_trip_ends_per_month == 100
     assert settings.min_trip_ends_sweep == (0, 50, 100, 200, 500)
     assert config.commute.withdrawn
-    assert config.commute.replacement == "audit/05_h2_preregistration.md"
+    assert "zoning" in config.commute.replacement
 
 
 @pytest.mark.parametrize("fractions", [(0.8, 0.1), (0.8, 0.2, 0.1), (1.0, 0.0, 0.0)])

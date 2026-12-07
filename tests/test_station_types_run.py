@@ -113,9 +113,9 @@ def test_withdrawn_h2_is_not_reported_as_supported() -> None:
         "definition": {"confidence_level": 0.95},
         "splits": {name: split for name in ("learn", "validate", "test")},
         "verdict": VERDICT_WITHDRAWN,
-        "withdrawn": {"reason": WITHDRAWN_REASON, "replacement": "audit/05.md"},
+        "withdrawn": {"reason": WITHDRAWN_REASON, "replacement": "a zoning test"},
     }
     text = "\n".join(_section_h2(metrics))
     assert "Withdrawn" in text
     assert "Supported" not in text
-    assert "`audit/05.md`" in text
+    assert "a zoning test" in text

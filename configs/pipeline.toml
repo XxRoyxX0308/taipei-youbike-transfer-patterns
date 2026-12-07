@@ -186,7 +186,7 @@ market = ["市場", "商圈", "夜市"]
 # numbers are still computed and shown as a description, never as a verdict. The
 # replacement test labels destinations from land-use zoning only and is pre-registered.
 withdrawn = true
-replacement = "audit/05_h2_preregistration.md"
+replacement = "a test that labels destinations from land-use zoning only, pre-registered before any zoning data was opened and run once on the test split for the Jan 8 report"
 bootstrap_resamples = 2000
 confidence_level = 0.95
 

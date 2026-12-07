@@ -82,5 +82,9 @@
       "typed_trip_coverage": 0.9690505897480838
     }
   },
-  "verdict": "supported"
+  "verdict": "withdrawn",
+  "withdrawn": {
+    "reason": "the station types are named from their AM and PM arrival shares, so the AM-PM contrast in trips ending at those types is built into the labels",
+    "replacement": "a test that labels destinations from land-use zoning only, pre-registered before any zoning data was opened and run once on the test split for the Jan 8 report"
+  }
 }

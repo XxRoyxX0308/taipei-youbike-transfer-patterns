@@ -1,7 +1,9 @@
 {
   "hypothesis": "H1: Stations form a few stable usage types.",
   "chosen_k": 4,
-  "selection_rule": "max validate ARI; ties within tolerance -> max learn silhouette",
+  "selection_rule": "modelling choice fixed in the config: the smallest k that separates the AM-arrival and PM-arrival ends of the low-rental stations; other k are reported next to it",
+  "best_silhouette_k": 2,
+  "best_validate_ari_k": 2,
   "stations_typed": 1222,
   "types": [
     {
@@ -29,12 +31,16 @@
       "stations": 290
     }
   ],
+  "learn_silhouette": 0.2327188011087674,
   "validate": {
     "ari": 0.8971002657241774,
-    "persistence": 0.8986371379897785
+    "nmi": 0.8645089698360153,
+    "persistence": 0.8986371379897785,
+    "stations_compared": 1174
   },
   "test": {
     "ari": 0.9293140129144353,
+    "nmi": 0.9039675564276258,
     "persistence": 0.9004291845493563,
     "stations_compared": 1165
   },
@@ -42,5 +48,148 @@
     "min_test_ari": 0.5,
     "min_test_persistence": 0.7
   },
-  "verdict": "supported"
+  "verdict": "supported",
+  "alternatives": [
+    {
+      "k": 2,
+      "types": [
+        {
+          "type_id": 0,
+          "type_label": "mixed",
+          "role_group": "other",
+          "stations": 808
+        },
+        {
+          "type_id": 1,
+          "type_label": "transit hub",
+          "role_group": "other",
+          "stations": 414
+        }
+      ],
+      "learn_silhouette": 0.34388677915092725,
+      "validate": {
+        "ari": 0.9865549415468602,
+        "nmi": 0.9662908426708986,
+        "persistence": 0.9727427597955707,
+        "stations_compared": 1174
+      },
+      "test": {
+        "ari": 0.9899912539069778,
+        "nmi": 0.9759465344747992,
+        "persistence": 0.9759656652360515,
+        "stations_compared": 1165
+      },
+      "meets_criteria": true
+    }
+  ],
+  "min_activity_sweep": {
+    "note": "main threshold 100 trip ends per month, fixed before the sweep; the other values are shown, none is picked as best",
+    "k": 4,
+    "rows": [
+      {
+        "min_trip_ends_per_month": 0,
+        "is_main": false,
+        "stations_learn": 2114,
+        "stations_validate": 1982,
+        "stations_test": 1996,
+        "learn_silhouette": 0.15200170417998773,
+        "validate_ari": 0.7276807206191381,
+        "test_ari": 0.7020860371369424,
+        "test_nmi": 0.7543824831511619,
+        "test_persistence": 0.8318254390633315,
+        "meets_criteria": true
+      },
+      {
+        "min_trip_ends_per_month": 50,
+        "is_main": false,
+        "stations_learn": 1282,
+        "stations_validate": 1289,
+        "stations_test": 1298,
+        "learn_silhouette": 0.22695808842850346,
+        "validate_ari": 0.8237229552165718,
+        "test_ari": 0.888683868174443,
+        "test_nmi": 0.8675750566391843,
+        "test_persistence": 0.896964856230032,
+        "meets_criteria": true
+      },
+      {
+        "min_trip_ends_per_month": 100,
+        "is_main": true,
+        "stations_learn": 1222,
+        "stations_validate": 1197,
+        "stations_test": 1207,
+        "learn_silhouette": 0.2327188011087674,
+        "validate_ari": 0.8971002657241774,
+        "test_ari": 0.9293140129144353,
+        "test_nmi": 0.9039675564276258,
+        "test_persistence": 0.9004291845493563,
+        "meets_criteria": true
+      },
+      {
+        "min_trip_ends_per_month": 200,
+        "is_main": false,
+        "stations_learn": 1086,
+        "stations_validate": 1023,
+        "stations_test": 1038,
+        "learn_silhouette": 0.24764665695290244,
+        "validate_ari": 0.8668237865640597,
+        "test_ari": 0.8155026436556315,
+        "test_nmi": 0.798014463629789,
+        "test_persistence": 0.8983050847457628,
+        "meets_criteria": true
+      },
+      {
+        "min_trip_ends_per_month": 500,
+        "is_main": false,
+        "stations_learn": 768,
+        "stations_validate": 620,
+        "stations_test": 621,
+        "learn_silhouette": 0.28217931868362034,
+        "validate_ari": 0.868251643156222,
+        "test_ari": 0.8958583657154355,
+        "test_nmi": 0.8714041603833926,
+        "test_persistence": 0.9207920792079208,
+        "meets_criteria": true
+      }
+    ]
+  },
+  "day_split_check": {
+    "note": "stability check only; the verdict uses the month-block split",
+    "fractions": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "days": {
+      "learn": 291,
+      "validate": 38,
+      "test": 36
+    },
+    "rows": [
+      {
+        "k": 4,
+        "stations_learn": 1229,
+        "stations_validate": 1221,
+        "stations_test": 1232,
+        "validate_ari": 0.8908540663845567,
+        "validate_nmi": 0.8844519686934907,
+        "validate_persistence": 0.9549180327868853,
+        "test_ari": 0.8977431535391545,
+        "test_nmi": 0.8852496094362988,
+        "test_persistence": 0.9493877551020408
+      },
+      {
+        "k": 2,
+        "stations_learn": 1229,
+        "stations_validate": 1221,
+        "stations_test": 1232,
+        "validate_ari": 0.9703518472781179,
+        "validate_nmi": 0.9362695920100199,
+        "validate_persistence": 0.9852459016393442,
+        "test_ari": 0.9868794918394598,
+        "test_nmi": 0.969466652073287,
+        "test_persistence": 0.990204081632653
+      }
+    ]
+  }
 }

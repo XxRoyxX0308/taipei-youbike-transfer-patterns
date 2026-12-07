@@ -17,8 +17,8 @@ Full numbers, intervals and figures: [`reports/FINDINGS.md`](reports/FINDINGS.md
 
 | | Verdict | Evidence on the test split |
 |---|---|---|
-| **H1** | Supported | 4 station types (office, residential, two-way residential, transit hub); ARI 0.93 between learned and test-period types, and 90% of stations keep their type. k = 4 is a modelling choice; k = 2 (preferred by silhouette), other activity thresholds and a whole-day split are reported next to it |
-| **H2** | Withdrawn | The first test was circular: station types are named from their AM/PM arrival shares, and H2 measured that same contrast. A replacement test labels destinations from land-use zoning only and is pre-registered in [`audit/05_h2_preregistration.md`](audit/05_h2_preregistration.md). It will be run for the Jan 8 report |
+| **H1** | Supported | 4 station types (office, residential, two-way residential, transit hub); ARI 0.93 between learned and test-period types, and 90% of stations keep their type. k = 4 is a modelling choice. k = 2 (transit hubs vs. all other stations; highest silhouette and stability) is reported next to it, as are other activity thresholds (test ARI 0.70-0.93) and a whole-day 8/1/1 split (test ARI 0.90) |
+| **H2** | Withdrawn | The first test was circular: station types are named from their AM/PM arrival shares, and H2 measured that same contrast. A replacement test labels destinations from land-use zoning only. It was pre-registered before any zoning data was opened and will be run once on the test split for the Jan 8 report |
 | **H3** | Supported | Rentals are 63% lower in rainy hours than in matched dry hours (95% CI -70% to -53%); a dry-vs-dry placebo shows -0.7%; without typhoon days the drop is 64% (CI -72% to -51%) |
 | **H4** | Supported | The busiest 10% of station pairs carry 78% of trips, against 47% under an independent-ends null model. A gravity null that keeps station sizes and trip lengths explains most of this (74%), but the busiest 1% of pairs still carry 45% of trips against 35% |
 

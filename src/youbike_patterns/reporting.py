@@ -150,10 +150,9 @@ def _section_h2(m: dict) -> list[str]:
         "",
         *(
             [
-                f"_This test is withdrawn: {m['withdrawn']['reason']}. The table below "
+                f"_This test is withdrawn as circular: {m['withdrawn']['reason']}. The table below "
                 "describes the station types and is not evidence for H2. The replacement "
-                "test labels destinations from land-use zoning only and is pre-registered "
-                f"in `{m['withdrawn']['replacement']}`._",
+                f"is {m['withdrawn']['replacement']}._",
                 "",
             ]
             if m["verdict"] == "withdrawn"

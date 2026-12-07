@@ -46,8 +46,8 @@ AM, PM = "am_peak", "pm_peak"
 
 VERDICT_WITHDRAWN = "withdrawn"
 WITHDRAWN_REASON = (
-    "circular: the station types are named from their AM and PM arrival shares, so the "
-    "AM-PM contrast in trips ending at those types is built into the labels"
+    "the station types are named from their AM and PM arrival shares, so the AM-PM "
+    "contrast in trips ending at those types is built into the labels"
 )
 
 

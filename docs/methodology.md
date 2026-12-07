@@ -97,9 +97,10 @@ reference implementation as well as on Spark.
 2. **Transform.** Square root of the shares (Hellinger), so Euclidean k-means compares
    distributions properly.
 3. **k = 4 is a modelling choice, not a discovery.** It is the smallest k that separates
-   the AM-arrival and PM-arrival ends of the low-rental stations. Silhouette prefers
-   k = 2, and the gap statistic does not settle on any k, so k = 2 is reported next to
-   k = 4. For every k from 2 to 8, the table shows the learn silhouette and the
+   the AM-arrival and PM-arrival ends of the low-rental stations. Both silhouette and
+   validate stability are highest at k = 2, and the gap statistic does not settle on any
+   k, so k = 2 is reported next to k = 4. k = 2 only splits transit hubs from all other
+   stations, which does not describe the usage types H1 is about. For every k from 2 to 8, the table shows the learn silhouette and the
    stability on Jul-Sep. Stability means the types learned on Jan-Jun are applied to
    Jul-Sep profiles and compared with an independent k-means fit on Jul-Sep (adjusted
    Rand index, ARI, and NMI). The first version chose k by the highest validate ARI,
@@ -123,9 +124,8 @@ reference implementation as well as on Spark.
 their AM and PM arrival shares (see H1, step 5). H2 then measures that same AM/PM
 contrast, so a positive result is built into the labels. Fixing the types on Jan-Jun and
 testing on Oct-Dec does not remove this. A replacement test labels destinations from
-land-use zoning only, using no trip counts and no clusters. It was pre-registered in
-`audit/05_h2_preregistration.md` before any zoning data was opened, and it is evaluated
-once on the test split. Until then, the verdict is "withdrawn". The first test is
+land-use zoning only, using no trip counts and no clusters. It was pre-registered
+before any zoning data was opened, and it is evaluated once on the test split. Until then, the verdict is "withdrawn". The first test is
 described below because its numbers are still computed as a description.
 
 On workdays, among AM-peak (07-10) and PM-peak (17-20) trips whose destination has a type
