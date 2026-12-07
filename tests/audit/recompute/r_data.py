@@ -511,7 +511,7 @@ def recompute() -> dict:
         ),
     }
 
-    # arrivals at hours outside the hour table (inner-joined away in station_types.py:107)
+    # arrivals at hours outside the hour table (inner-joined away in station_types.py:113)
     hour_set = set(hours["hour_start"].dt.strftime("%Y-%m-%dT%H"))
     res["arrivals_outside_hours_table"] = sum(
         v for (rm, h), v in ret_dist.items() if h not in hour_set

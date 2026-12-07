@@ -42,7 +42,11 @@ def test_k4_silhouette_and_stability_reproduce(r):
     assert abs(t["persistence"] - 0.9004) < 0.03
 
 
-def test_pipeline_selection_rule_reproduces_k4(r):
+def test_dropped_selection_rule_gave_k4_on_old_candidates(r):
+    """Historical record only. The pipeline's old rule (max validate ARI, ties within 0.02 to
+    the higher silhouette, k_candidates 3..8) gave k=4. b1a965e removed that rule and fixed
+    k=4 in configs/pipeline.toml as a modelling choice, so this no longer checks the pipeline.
+    On main's k_candidates 2..8 the old rule would pick k=2 (validate ARI 0.954 vs 0.898)."""
     assert r["selected_k_pipeline_rule"] == 4
 
 
@@ -132,8 +136,9 @@ def test_test_ari_robust_to_threshold(r):
 
 @pytest.mark.xfail(
     strict=True,
-    reason="FINDING: silhouette is maximal at k=2 (0.342); k_candidates in "
-    "configs/pipeline.toml start at 3, and k=4 is not best by silhouette",
+    reason="FINDING (accepted in b1a965e): silhouette is maximal at k=2 (0.342), so k=4 "
+    "is not best by silhouette; main now fixes k=4 as a modelling choice, reports k=2 next "
+    "to it and k_candidates 2..8 (configs/pipeline.toml)",
 )
 def test_selected_k_best_by_silhouette(r):
     assert r["selected_k_silhouette"] == 4
@@ -195,7 +200,8 @@ def test_h2_random_permuted_labels_give_no_effect(r):
 
 @pytest.mark.xfail(
     strict=True,
-    reason="FINDING (circularity, station_types.py:229-233 + commute.py): the "
+    reason="FINDING (circularity, station_types.py:313-317 + commute.py; H2 withdrawn in "
+    "b1a965e): the "
     "per-station AM>PM arrival rule with NO clustering gives a larger effect (+37pp/+37pp) than "
     "the clusters (+32/+30pp); H2's effect is the labelling rule re-measured, not evidence of types",
 )

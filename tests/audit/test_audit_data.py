@@ -130,7 +130,7 @@ def test_return_hour_midnight_and_year_end(d):
 @pytest.mark.xfail(
     strict=True,
     reason="FINDING SPLIT-1 (MINOR): arrivals are assigned to the split of "
-    "their return hour (station_types.py:105-107), so 58 arrivals of rentals on "
+    "their return hour (station_types.py:111-113), so 58 arrivals of rentals on "
     "06-30/09-30 cross into the next split",
 )
 def test_arrivals_stay_in_rent_split(d):
