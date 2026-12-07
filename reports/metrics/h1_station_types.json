@@ -4,25 +4,110 @@
   "selection_rule": "modelling choice fixed in the config: the smallest k that separates the AM-arrival and PM-arrival ends of the low-rental stations; other k are reported next to it",
   "best_silhouette_k": 2,
   "best_validate_ari_k": 2,
+  "gap_tibshirani_k": null,
+  "gap_reference": "10 column-permutation references of the learn profiles",
+  "model_selection": [
+    {
+      "k": 2,
+      "learn_inertia": 146.16262147120358,
+      "learn_silhouette": 0.34388677915092725,
+      "validate_ari": 0.9865549415468602,
+      "validate_nmi": 0.9662908426708986,
+      "validate_persistence": 0.9727427597955707,
+      "stations_compared": 1174,
+      "gap": 0.4315856363190669,
+      "gap_s": 0.00028106399750135285
+    },
+    {
+      "k": 3,
+      "learn_inertia": 116.52557216635894,
+      "learn_silhouette": 0.28990115850569337,
+      "validate_ari": 0.8450973068069957,
+      "validate_nmi": 0.8074719307461103,
+      "validate_persistence": 0.9327086882453152,
+      "stations_compared": 1174,
+      "gap": 0.6267496942436894,
+      "gap_s": 0.0009306774835126369
+    },
+    {
+      "k": 4,
+      "learn_inertia": 102.9908390453412,
+      "learn_silhouette": 0.2327188011087674,
+      "validate_ari": 0.8971002657241774,
+      "validate_nmi": 0.8645089698360153,
+      "validate_persistence": 0.8986371379897785,
+      "stations_compared": 1174,
+      "gap": 0.7243210558349107,
+      "gap_s": 0.0010920244349343438
+    },
+    {
+      "k": 5,
+      "learn_inertia": 95.26207085092848,
+      "learn_silhouette": 0.21093644483329138,
+      "validate_ari": 0.9085576281396056,
+      "validate_nmi": 0.8891065297129566,
+      "validate_persistence": 0.8671209540034072,
+      "stations_compared": 1174,
+      "gap": 0.7881056371401147,
+      "gap_s": 0.0011708461263815304
+    },
+    {
+      "k": 6,
+      "learn_inertia": 90.10618253558407,
+      "learn_silhouette": 0.1768644562984485,
+      "validate_ari": 0.8052500061161952,
+      "validate_nmi": 0.8125633725278716,
+      "validate_persistence": 0.8850085178875639,
+      "stations_compared": 1174,
+      "gap": 0.8324782863544131,
+      "gap_s": 0.000954650231796728
+    },
+    {
+      "k": 7,
+      "learn_inertia": 85.89237465120452,
+      "learn_silhouette": 0.16897866180470866,
+      "validate_ari": 0.895214776518738,
+      "validate_nmi": 0.8749030693461833,
+      "validate_persistence": 0.838160136286201,
+      "stations_compared": 1174,
+      "gap": 0.8706638852309219,
+      "gap_s": 0.0011351465302316098
+    },
+    {
+      "k": 8,
+      "learn_inertia": 82.38633420646791,
+      "learn_silhouette": 0.16798128918488192,
+      "validate_ari": 0.8815243079876123,
+      "validate_nmi": 0.8709302429037898,
+      "validate_persistence": 0.8270868824531517,
+      "stations_compared": 1174,
+      "gap": 0.9031918165628054,
+      "gap_s": 0.0011613033630058572
+    }
+  ],
   "stations_typed": 1222,
   "types": [
     {
       "type_id": 0,
+      "type_name": "AM-arrival",
       "type_label": "office",
       "stations": 257
     },
     {
       "type_id": 1,
+      "type_name": "balanced",
       "type_label": "residential (two-way)",
       "stations": 320
     },
     {
       "type_id": 2,
+      "type_name": "PM-arrival",
       "type_label": "residential",
       "stations": 355
     },
     {
       "type_id": 3,
+      "type_name": "rental-heavy",
       "type_label": "transit hub",
       "stations": 290
     }
@@ -51,11 +136,13 @@
       "types": [
         {
           "type_id": 0,
+          "type_name": "mixed",
           "type_label": "mixed",
           "stations": 808
         },
         {
           "type_id": 1,
+          "type_name": "rental-heavy",
           "type_label": "transit hub",
           "stations": 414
         }
@@ -78,6 +165,7 @@
   ],
   "min_activity_sweep": {
     "note": "main threshold 100 trip ends per month, fixed before the sweep; the other values are shown, none is picked as best",
+    "null": "multinomial null, 20 replicates per threshold; at the main threshold it is the multinomial null of null_reference",
     "k": 4,
     "rows": [
       {
@@ -91,7 +179,11 @@
         "test_ari": 0.7020860371369424,
         "test_nmi": 0.7543824831511619,
         "test_persistence": 0.8318254390633315,
-        "meets_criteria": true
+        "meets_criteria": true,
+        "null_test_ari_p95": 0.943358142504339,
+        "null_test_ari_max": 0.9453473084008731,
+        "test_ari_above_null_max": false,
+        "null_reused_from_main": false
       },
       {
         "min_trip_ends_per_month": 50,
@@ -104,7 +196,11 @@
         "test_ari": 0.888683868174443,
         "test_nmi": 0.8675750566391843,
         "test_persistence": 0.896964856230032,
-        "meets_criteria": true
+        "meets_criteria": true,
+        "null_test_ari_p95": 0.5949831559902655,
+        "null_test_ari_max": 0.6285877558591615,
+        "test_ari_above_null_max": true,
+        "null_reused_from_main": false
       },
       {
         "min_trip_ends_per_month": 100,
@@ -117,7 +213,11 @@
         "test_ari": 0.9293140129144353,
         "test_nmi": 0.9039675564276258,
         "test_persistence": 0.9004291845493563,
-        "meets_criteria": true
+        "meets_criteria": true,
+        "null_test_ari_p95": 0.43537510137399643,
+        "null_test_ari_max": 0.47139587185059034,
+        "test_ari_above_null_max": true,
+        "null_reused_from_main": true
       },
       {
         "min_trip_ends_per_month": 200,
@@ -130,7 +230,11 @@
         "test_ari": 0.8155026436556315,
         "test_nmi": 0.798014463629789,
         "test_persistence": 0.8983050847457628,
-        "meets_criteria": true
+        "meets_criteria": true,
+        "null_test_ari_p95": 0.2573045197796843,
+        "null_test_ari_max": 0.3204838373394392,
+        "test_ari_above_null_max": true,
+        "null_reused_from_main": false
       },
       {
         "min_trip_ends_per_month": 500,
@@ -143,7 +247,11 @@
         "test_ari": 0.8958583657154355,
         "test_nmi": 0.8714041603833926,
         "test_persistence": 0.9207920792079208,
-        "meets_criteria": true
+        "meets_criteria": true,
+        "null_test_ari_p95": 0.07062524035904763,
+        "null_test_ari_max": 0.0716485034158343,
+        "test_ari_above_null_max": true,
+        "null_reused_from_main": false
       }
     ]
   },
@@ -185,5 +293,72 @@
         "test_persistence": 0.990204081632653
       }
     ]
+  },
+  "null_reference": {
+    "note": "the same learn -> test protocol on data with no shared structure; reported next to the pre-registered criteria, which it does not change",
+    "k": 4,
+    "split": "test",
+    "replicates": 20,
+    "n_init": 10,
+    "real": {
+      "ari": 0.9293140129144353,
+      "nmi": 0.9039675564276258,
+      "persistence": 0.9004291845493563,
+      "learn_silhouette": 0.2327188011087674
+    },
+    "nulls": {
+      "hour_shuffle": {
+        "ari": {
+          "mean": 0.2605929472865992,
+          "p95": 0.37679477860536775,
+          "max": 0.43854060760917646,
+          "n": 20
+        },
+        "nmi": {
+          "mean": 0.1690993163692835,
+          "p95": 0.2428308023162685,
+          "max": 0.25367424540663197,
+          "n": 20
+        },
+        "persistence": {
+          "mean": 0.8739055793991415,
+          "p95": 0.8894420600858369,
+          "max": 0.8927038626609443,
+          "n": 20
+        },
+        "learn_silhouette": {
+          "mean": 0.016689287932947612,
+          "p95": 0.048290745064607225,
+          "max": 0.050456018222669055,
+          "n": 20
+        }
+      },
+      "multinomial": {
+        "ari": {
+          "mean": 0.30889477279412464,
+          "p95": 0.43537510137399643,
+          "max": 0.47139587185059034,
+          "n": 20
+        },
+        "nmi": {
+          "mean": 0.18572774811790765,
+          "p95": 0.23759188703488934,
+          "max": 0.25776098414924026,
+          "n": 20
+        },
+        "persistence": {
+          "mean": 0.5100858369098712,
+          "p95": 0.6121888412017167,
+          "max": 0.615450643776824,
+          "n": 20
+        },
+        "learn_silhouette": {
+          "mean": 0.07480963281095146,
+          "p95": 0.14202692120204866,
+          "max": 0.14481887389808898,
+          "n": 20
+        }
+      }
+    }
   }
 }
