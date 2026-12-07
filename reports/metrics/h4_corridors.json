@@ -100,7 +100,7 @@
       },
       "gravity_fit": {
         "sweeps": 163,
-        "misallocated_share": 9.61991057099168e-07
+        "misallocated_share": 9.619910571469853e-07
       },
       "round_trip_share": 0.03618319039796691
     },
@@ -194,7 +194,7 @@
       },
       "gravity_fit": {
         "sweeps": 145,
-        "misallocated_share": 9.89324246080347e-07
+        "misallocated_share": 9.893242460816657e-07
       },
       "round_trip_share": 0.03497994079867117
     },
@@ -288,7 +288,7 @@
       },
       "gravity_fit": {
         "sweeps": 145,
-        "misallocated_share": 9.436588459712278e-07
+        "misallocated_share": 9.436588459765304e-07
       },
       "round_trip_share": 0.033659837078535926
     }
