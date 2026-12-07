@@ -30,7 +30,7 @@ SPLIT_LABELS = {
 
 def type_profiles(layout: DataLayout, profiles: pd.DataFrame) -> None:
     """Small multiples: one row per type, workday / day-off columns, departures vs arrivals."""
-    types = profiles[["type_id", "type_label"]].drop_duplicates().sort_values("type_id")
+    types = profiles[["type_id", "type_name"]].drop_duplicates().sort_values("type_id")
     fig, axes = plt.subplots(
         len(types),
         2,
@@ -84,7 +84,7 @@ def type_map_small_multiples(
     layout: DataLayout, types: pd.DataFrame, all_stations: pd.DataFrame
 ) -> None:
     """One panel per station type: that type's stations highlighted over all others."""
-    labels = types[["type_id", "type_label"]].drop_duplicates().sort_values("type_id")
+    labels = types[["type_id", "type_name"]].drop_duplicates().sort_values("type_id")
     n = len(labels)
     cols = 2 if n in (2, 4) else min(3, n)
     rows = int(np.ceil(n / cols))

@@ -126,6 +126,14 @@ def _model_selection_table(m: dict) -> list[str]:
     )
 
 
+TYPE_NAME_NOTE = (
+    "Type names describe the usage profile only (rental-heavy: departures >= 65% of trip "
+    "ends; balanced: >= 25%; AM- or PM-arrival: that peak's arrivals >= 1.25x the other's). "
+    "Whether AM-arrival stations are workplaces is not tested here (see the pre-registered "
+    "zoning test). Code labels are the names the code uses (FP-growth rules)."
+)
+
+
 def _criteria_caveat(m: dict) -> list[str]:
     """Why passing the pre-registered bars is not, by itself, evidence of types."""
     criteria = m["criteria"]
@@ -182,18 +190,27 @@ def _section_h1(m: dict) -> list[str]:
     rows = [
         [
             f"{alt['k']}{' (main)' if alt['k'] == m['chosen_k'] else ''}",
-            ", ".join(f"{t['type_label']} ({t['stations']:,})" for t in alt["types"]),
+            ", ".join(f"{t['type_name']} ({t['stations']:,})" for t in alt["types"]),
             f"{alt['learn_silhouette']:.3f}",
             f"{alt['test']['ari']:.3f}",
             _pct(alt["test"]["persistence"]),
+            ", ".join(t["type_label"] for t in alt["types"]),
         ]
         for alt in [{**m, "k": m["chosen_k"]}, *m["alternatives"]]
     ]
     lines += _table(
-        ["k", "Types (stations)", "Learn silhouette", "Test ARI", "Keep type in test"],
+        [
+            "k",
+            "Types (stations)",
+            "Learn silhouette",
+            "Test ARI",
+            "Keep type in test",
+            "Code labels",
+        ],
         rows,
-        "rlrrr",
+        "rlrrrl",
     )
+    lines += [TYPE_NAME_NOTE, ""]
 
     sweep = m["min_activity_sweep"]
     lines += [

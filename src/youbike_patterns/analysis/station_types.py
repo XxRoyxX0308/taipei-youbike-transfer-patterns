@@ -489,6 +489,46 @@ def label_types(summary: pd.DataFrame) -> pd.DataFrame:
     return labelled
 
 
+def describe_types(summary: pd.DataFrame) -> pd.Series:
+    """Descriptive names for reports, from the centroid shares only (applied in order).
+
+    * ``rental-heavy`` - departures are at least 65% of trip ends;
+    * ``balanced``     - departures are at least 25% of trip ends;
+    * ``AM-arrival``   - workday AM-peak arrivals >= 1.25 x PM-peak arrivals;
+    * ``PM-arrival``   - workday PM-peak arrivals >= 1.25 x AM-peak arrivals;
+    * ``mixed``        - none of the above.
+
+    The names say when a station is used, not what is there: unlike :func:`label_types`
+    they make no claim about offices, homes or campuses. ``type_label`` stays for the
+    code that reads it (FP-growth rules). Duplicates get a numeric suffix.
+    """
+    names = []
+    for row in summary.itertuples(index=False):
+        if row.departure_share >= TRANSIT_HUB_DEPARTURE_SHARE:
+            names.append("rental-heavy")
+        elif row.departure_share >= TWO_WAY_DEPARTURE_SHARE:
+            names.append("balanced")
+        elif row.am_arrival_share >= PEAK_DOMINANCE_RATIO * row.pm_arrival_share:
+            names.append("AM-arrival")
+        elif row.pm_arrival_share >= PEAK_DOMINANCE_RATIO * row.am_arrival_share:
+            names.append("PM-arrival")
+        else:
+            names.append("mixed")
+    counts: dict[str, int] = {}
+    unique = []
+    for name in names:
+        counts[name] = counts.get(name, 0) + 1
+        unique.append(name if names.count(name) == 1 else f"{name} {counts[name]}")
+    return pd.Series(unique, index=summary.index, name="type_name")
+
+
+def name_types(summary: pd.DataFrame) -> pd.DataFrame:
+    """:func:`label_types` plus the descriptive ``type_name`` used in reports."""
+    labelled = label_types(summary)
+    labelled.insert(1, "type_name", describe_types(labelled))
+    return labelled
+
+
 def type_profiles_long(shares: pd.DataFrame, type_ids: pd.Series) -> pd.DataFrame:
     """Mean profile per type in long form, for plotting."""
     means = shares.groupby(type_ids.rename("type_id")).mean()
@@ -506,10 +546,10 @@ def _alternative_summary(
     result: KResult, learn: Profiles, stations: pd.DataFrame, config: Config
 ) -> dict:
     """The H1 numbers for a k that is reported next to the main one."""
-    summary = label_types(summarise_types(learn.shares, result.learn_types, stations, config))
+    summary = name_types(summarise_types(learn.shares, result.learn_types, stations, config))
     return {
         "k": result.k,
-        "types": summary[["type_id", "type_label", "stations"]].to_dict("records"),
+        "types": summary[["type_id", "type_name", "type_label", "stations"]].to_dict("records"),
         "learn_silhouette": result.learn_silhouette,
         "validate": result.validate,
         "test": result.test,
@@ -699,8 +739,8 @@ def run_station_types(config: Config) -> dict:
             stats["learn_silhouette"]["p95"],
         )
 
-    summary = label_types(summarise_types(learn.shares, learn_types, stations, config))
-    names = summary.set_index("type_id")[["type_label"]]
+    summary = name_types(summarise_types(learn.shares, learn_types, stations, config))
+    names = summary.set_index("type_id")[["type_name", "type_label"]]
 
     alternatives = [
         _alternative_summary(results[alt], learn, stations, config)
@@ -742,7 +782,7 @@ def run_station_types(config: Config) -> dict:
         ),
         "model_selection": selection.to_dict("records"),
         "stations_typed": len(assignment),
-        "types": summary[["type_id", "type_label", "stations"]].to_dict("records"),
+        "types": summary[["type_id", "type_name", "type_label", "stations"]].to_dict("records"),
         "learn_silhouette": main.learn_silhouette,
         "validate": main.validate,
         "test": test_stab,

@@ -94,3 +94,27 @@ own, not much. At N = 0 a no-structure null reaches 0.945, and the hour-shuffle 
 keeps 89% of stations in their type. We keep the pre-registered bars for honesty and
 judge structure by the margin over the null at the same threshold. That margin is
 0.26 to 0.82 for N ≥ 50 and negative at N = 0, which is why the threshold is needed.
+
+## Descriptive type names
+
+The report called the types office, residential and transit hub. Those names claim
+what is around a station, but the clustering only sees when trips start and end, and
+the test that could back them (land-use zoning) has not been run. Now `describe_types`
+in `analysis/station_types.py` names each type from its centroid shares only, in this
+order: departures ≥ 65% of trip ends → rental-heavy; departures ≥ 25% → balanced;
+workday AM-peak arrivals ≥ 1.25 × PM-peak → AM-arrival; the reverse → PM-arrival;
+otherwise mixed. It reuses the thresholds `label_types` already had. `name_types` adds
+the result as `type_name` to the type summary, the profile table, the station-type
+parquet and the metrics, for k = 4 and k = 2. The report, both H1 figures, the README
+and the methodology use `type_name`. The report shows the old names in a "Code labels"
+column, with one sentence on what the names do and do not claim. `type_label` keeps
+its old values, because the FP-growth rules (`analysis/rules.py`) read it.
+
+On the real data, k = 4 gives AM-arrival (257), balanced (320), PM-arrival (355) and
+rental-heavy (290), and k = 2 gives rental-heavy (414) and mixed (808). The rule was
+not tuned to get these.
+
+*Question: "If you can't call them offices and homes, what evidence would let you?"*
+Labels the clustering never saw. That is the land-use zoning test, pre-registered
+before any zoning data was opened. Station-name tags are too sparse for this: the
+campus-name effect does not beat random sets of stations of the same size.

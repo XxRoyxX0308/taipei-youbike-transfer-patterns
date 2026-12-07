@@ -75,6 +75,7 @@ def test_h1_reports_main_k_alternatives_sweep_and_day_split(config: Config) -> N
 
     assert metrics["chosen_k"] == 4
     assert len(metrics["types"]) == 4
+    assert all({"type_name", "type_label"} <= set(t) for t in metrics["types"])
     assert [alt["k"] for alt in metrics["alternatives"]] == [2]
     assert metrics["test"]["ari"] > 0.9  # four clean synthetic patterns
 
@@ -119,5 +120,6 @@ def test_h1_reports_main_k_alternatives_sweep_and_day_split(config: Config) -> N
     assert "### Real vs null" in text
     assert "Null test ARI p95" in text and "Test ARI > null max" in text
     assert "not by themselves evidence of types" in text
+    assert "Code labels" in text and "describe the usage profile only" in text
     assert "Hour-shuffle null" in text and "Multinomial null" in text
     assert "whole-day split" in text
