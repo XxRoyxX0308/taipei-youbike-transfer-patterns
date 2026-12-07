@@ -1,0 +1,3 @@
+2026-12-07 17:28:32 | INFO    | youbike_patterns.visualization.figures | Figures written to C:\Users\user\Documents\00_ubike\taipei-youbike-transfer-patterns\reports\figures
+2026-12-07 17:28:34 | INFO    | youbike_patterns.visualization.maps | Maps written to C:\Users\user\Documents\00_ubike\taipei-youbike-transfer-patterns\reports\maps
+2026-12-07 17:28:34 | INFO    | youbike_patterns | `visualize` finished in 9.8 s
