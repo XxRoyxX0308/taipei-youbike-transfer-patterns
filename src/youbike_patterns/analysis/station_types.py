@@ -20,7 +20,7 @@ Method
    8/1/1 split, which separates "other days" from "other season".
 
 Types are named from their centroid shape (see :func:`label_types`) and checked
-against name-based tags (campus, MRT, park...) that the clustering never sees.
+against a name-based campus tag that the clustering never sees.
 """
 
 from __future__ import annotations
@@ -43,9 +43,6 @@ logger = logging.getLogger(__name__)
 DAY_TYPES = ("workday", "day_off")
 ROLES = ("departures", "arrivals")
 
-ROLE_GROUP_WORK = "work_or_study"
-ROLE_GROUP_HOME = "home"
-ROLE_GROUP_OTHER = "other"
 UNCLASSIFIED = "unclassified"
 
 # Naming rules for :func:`label_types` (shares are of a type's mean profile).
@@ -327,17 +324,7 @@ def label_types(summary: pd.DataFrame) -> pd.DataFrame:
         unique.append(label if labels.count(label) == 1 else f"{label} {counts[label]}")
     labelled = summary.copy()
     labelled.insert(1, "type_label", unique)
-    labelled.insert(2, "role_group", [role_group(label) for label in labels])
     return labelled
-
-
-def role_group(label: str) -> str:
-    base = label.split(" ")[0] if not label.startswith("transit") else label
-    if base in {"office", "campus"}:
-        return ROLE_GROUP_WORK
-    if base == "residential":
-        return ROLE_GROUP_HOME
-    return ROLE_GROUP_OTHER
 
 
 def type_profiles_long(shares: pd.DataFrame, type_ids: pd.Series) -> pd.DataFrame:
@@ -360,7 +347,7 @@ def _alternative_summary(
     summary = label_types(summarise_types(learn.shares, result.learn_types, stations, config))
     return {
         "k": result.k,
-        "types": summary[["type_id", "type_label", "role_group", "stations"]].to_dict("records"),
+        "types": summary[["type_id", "type_label", "stations"]].to_dict("records"),
         "learn_silhouette": result.learn_silhouette,
         "validate": result.validate,
         "test": result.test,
@@ -502,7 +489,7 @@ def run_station_types(config: Config) -> dict:
     test_types = pd.Series(mapping[model.predict(test.features)], index=test.shares.index)
 
     summary = label_types(summarise_types(learn.shares, learn_types, stations, config))
-    names = summary.set_index("type_id")[["type_label", "role_group"]]
+    names = summary.set_index("type_id")[["type_label"]]
 
     alternatives = [
         _alternative_summary(results[alt], learn, stations, config)
@@ -539,7 +526,7 @@ def run_station_types(config: Config) -> dict:
         "best_silhouette_k": best_silhouette_k,
         "best_validate_ari_k": int(selection.loc[selection["validate_ari"].idxmax(), "k"]),
         "stations_typed": len(assignment),
-        "types": summary[["type_id", "type_label", "role_group", "stations"]].to_dict("records"),
+        "types": summary[["type_id", "type_label", "stations"]].to_dict("records"),
         "learn_silhouette": main.learn_silhouette,
         "validate": main.validate,
         "test": test_stab,

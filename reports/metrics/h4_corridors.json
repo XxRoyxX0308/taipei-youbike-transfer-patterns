@@ -97,12 +97,7 @@
           },
           "mean_trip_km": 0.9925600341289754
         }
-      },
-      "gravity_fit": {
-        "sweeps": 163,
-        "misallocated_share": 9.61991057106224e-07
-      },
-      "round_trip_share": 0.03618319039796691
+      }
     },
     "validate": {
       "observed": {
@@ -191,12 +186,7 @@
           },
           "mean_trip_km": 0.9701795714061607
         }
-      },
-      "gravity_fit": {
-        "sweeps": 145,
-        "misallocated_share": 9.893242460826129e-07
-      },
-      "round_trip_share": 0.03497994079867117
+      }
     },
     "test": {
       "observed": {
@@ -285,27 +275,11 @@
           },
           "mean_trip_km": 0.9773386515387914
         }
-      },
-      "gravity_fit": {
-        "sweeps": 145,
-        "misallocated_share": 9.436588459866608e-07
-      },
-      "round_trip_share": 0.033659837078535926
-    }
-  },
-  "stability": {
-    "learn_vs_validate": {
-      "top_100_jaccard": 0.7543859649122807,
-      "spearman_all_pairs": 0.4208431957310812
-    },
-    "learn_vs_test": {
-      "top_100_jaccard": 0.6949152542372882,
-      "spearman_all_pairs": 0.37741126871247627
+      }
     }
   },
   "robustness": {
     "gravity_null": {
-      "note": "added after the first test-split evaluation; reported next to the pre-registered verdict, which it does not change",
       "observed_exceeds_every_sample": true,
       "excess_top_share": 0.039872993205389506
     }

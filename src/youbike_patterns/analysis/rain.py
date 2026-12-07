@@ -16,12 +16,6 @@ A placebo run treats each dry hour as if it were rainy and matches it to *other*
 hours; it should show no effect and checks that the matching itself is unbiased.
 
 H3 holds if the upper confidence bound of the change is below zero on the test split.
-
-Sensitivity analysis (added after the first test-split evaluation; it does not change
-the verdict): typhoons bring rain *and* wind, warnings and closures, and the office
-calendar still lists a work-suspension day as a workday. The estimate is therefore
-repeated without work-suspension days, and without every typhoon day; excluded days
-serve neither as rainy hours nor as dry controls.
 """
 
 from __future__ import annotations
@@ -33,16 +27,10 @@ import pandas as pd
 
 from youbike_patterns.analysis.stats import bootstrap_ci
 from youbike_patterns.config import Config
-from youbike_patterns.io import read_parquet, write_csv, write_json
+from youbike_patterns.io import read_parquet, write_json
 from youbike_patterns.layout import DataLayout
 
 logger = logging.getLogger(__name__)
-
-# Sensitivity scenario -> hour-table flag of the days it leaves out.
-SENSITIVITY_EXCLUSIONS = {
-    "without_work_suspension_days": "is_work_suspension_day",
-    "without_typhoon_days": "is_typhoon_day",
-}
 
 
 def match_controls(
@@ -124,9 +112,6 @@ def run_rain(config: Config) -> dict:
         "min_controls": settings.min_matched_dry_hours,
     }
     matched = match_controls(frame, rainy, dry, **matching)
-    matched = matched.merge(
-        frame[["hour_start", "precipitation_mm", "rain_intensity", "period"]], on="hour_start"
-    )
     placebo = match_controls(frame, dry, dry, **matching)
     kwargs = {
         "resamples": settings.bootstrap_resamples,
@@ -135,55 +120,20 @@ def run_rain(config: Config) -> dict:
     }
 
     results: dict[str, dict] = {}
-    breakdown_rows = []
     for split in config.splits:
-        in_split = matched[matched["split"] == split.name]
         results[split.name] = {
-            "overall": summarise_effect(in_split, **kwargs),
+            "overall": summarise_effect(matched[matched["split"] == split.name], **kwargs),
             "placebo_dry_vs_dry": {
                 "hours": int((placebo["split"] == split.name).sum()),
                 "change": percent_change(placebo[placebo["split"] == split.name]),
             },
         }
-        for dimension in ("rain_intensity", "period", "day_type"):
-            for value, group in in_split.groupby(dimension):
-                effect = summarise_effect(group, **kwargs)
-                breakdown_rows.append(
-                    {"split": split.name, "dimension": dimension, "value": value, **effect}
-                )
         logger.info(
             "H3 %s: %d rainy hours, change %+.1f%%",
             split.name,
             results[split.name]["overall"]["rainy_hours"],
             100 * (results[split.name]["overall"]["change"] or float("nan")),
         )
-
-    sensitivity: dict[str, dict] = {}
-    for scenario, flag in SENSITIVITY_EXCLUSIONS.items():
-        kept = ~frame[flag]
-        subset = match_controls(frame, rainy & kept, dry & kept, **matching)
-        excluded = frame.loc[frame[flag]]
-        sensitivity[scenario] = {
-            "excluded_days": {
-                split.name: int(excluded.loc[excluded["split"] == split.name, "date"].nunique())
-                for split in config.splits
-            },
-            "splits": {
-                split.name: summarise_effect(subset[subset["split"] == split.name], **kwargs)
-                for split in config.splits
-            },
-        }
-        effect = sensitivity[scenario]["splits"]["test"]
-        logger.info(
-            "H3 sensitivity %s: test change %+.1f%% [%+.1f%%, %+.1f%%]",
-            scenario,
-            100 * (effect["change"] or float("nan")),
-            100 * (effect["ci_low"] or float("nan")),
-            100 * (effect["ci_high"] or float("nan")),
-        )
-
-    write_csv(pd.DataFrame(breakdown_rows), layout.table("h3_rain_breakdown"))
-    write_csv(matched.assign(log_ratio=log_ratio(matched)), layout.table("h3_matched_hours"))
 
     supported = _upper_bound_below_zero(results["test"]["overall"])
     metrics = {
@@ -204,17 +154,6 @@ def run_rain(config: Config) -> dict:
             "bootstrap": f"{settings.bootstrap_resamples} rainy-day cluster resamples",
         },
         "splits": results,
-        "sensitivity": {
-            "note": (
-                "added after the first test-split evaluation; reported next to the "
-                "pre-registered verdict, which it does not change"
-            ),
-            "scenarios": sensitivity,
-            "test_upper_bound_below_zero": {
-                scenario: _upper_bound_below_zero(values["splits"]["test"])
-                for scenario, values in sensitivity.items()
-            },
-        },
         "verdict": "supported" if supported else "not supported",
     }
     write_json(metrics, layout.metrics("h3_rain"))

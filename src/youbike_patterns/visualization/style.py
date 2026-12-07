@@ -38,7 +38,7 @@ MUTED = "#c2c2c2"  # de-emphasised context marks
 SEQUENTIAL_BLUE = ("#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#1757ac", "#0e3d7e")
 
 
-def apply_style(dpi: int) -> None:
+def apply_style(dpi: int = 160) -> None:
     plt.rcParams.update(
         {
             "figure.dpi": dpi,

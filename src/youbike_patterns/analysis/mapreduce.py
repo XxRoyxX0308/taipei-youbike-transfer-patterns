@@ -7,12 +7,11 @@ builds on:
 * ``hourly_rentals``: key ``rent_hour`` -> rentals
 * ``station_hour``: key ``(station_id, hour)`` -> ``(departures, arrivals)``
 * ``od_pairs``: key ``(split, day_type, period, origin_id, dest_id)`` -> trips
-* ``daily_destinations``: key ``(rent date, period, dest_id)`` -> trips
 
-The four jobs share one pass over the data (a multi-output MapReduce): a single map
+The three jobs share one pass over the data (a multi-output MapReduce): a single map
 phase emits every job's pairs with the job name prepended to the key, and one
 ``reduceByKey`` aggregates them all. This reads and deserialises each trip once
-instead of four times. The map and reduce functions live in
+instead of three times. The map and reduce functions live in
 :mod:`youbike_patterns.analysis.mappers`, which Spark's Python workers import.
 
 Results are small, so they are collected to the driver and written with pyarrow
@@ -74,14 +73,3 @@ def run_counts(config: Config, spark: Any) -> None:
     ).astype({"trips": "int32"})
     write_parquet(od_pairs, layout.counts("od_pairs"))
     logger.info("od_pairs: %d split/day-type/period/pair rows", len(od_pairs))
-
-    daily = (
-        pd.DataFrame(
-            [(*key, n) for key, n in results["daily_destinations"]],
-            columns=["date", "period", "dest_id", "trips"],
-        )
-        .astype({"date": "datetime64[us]", "trips": "int32"})
-        .sort_values(["date", "period", "dest_id"], ignore_index=True)
-    )
-    write_parquet(daily, layout.counts("daily_destinations"))
-    logger.info("daily_destinations: %d date/period/destination rows", len(daily))

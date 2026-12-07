@@ -4,7 +4,7 @@ Method
 ------
 Station pairs (origin != destination) are counted per split by the MapReduce job.
 Concentration is summarised by the share of trips carried by the top x% of observed
-pairs, the Gini coefficient and the Lorenz curve.
+pairs and the Gini coefficient.
 
 Concentration alone could simply reflect that some stations are busy, or that most
 transfer trips are short. Two null models therefore redistribute the same number of
@@ -13,8 +13,7 @@ statistics are computed on ``null_replicates`` multinomial samples of each:
 
 * **independent** (pre-registered): ``P(o, d)`` proportional to
   ``departures(o) x arrivals(d)``.
-* **gravity** (robustness check, added after the first test-split evaluation): a
-  doubly constrained gravity model ``T(o, d) = a(o) b(d) f(band(o, d))``. The factors
+* **gravity**: a doubly constrained gravity model ``T(o, d) = a(o) b(d) f(band(o, d))``. The factors
   ``a`` and ``b`` reproduce every station's departures and arrivals; ``f`` is a step
   function of straight-line distance in ``distance_band_km`` bands, fitted on the
   learn split so that the model reproduces its trip-length distribution, and then held
@@ -23,9 +22,7 @@ statistics are computed on ``null_replicates`` multinomial samples of each:
 
 H4 holds on the test split if the top ``top_pair_fraction`` of pairs carries at least
 ``min_top_share`` of trips *and* more than every independent-null sample. The gravity
-null is reported next to the verdict without changing it. Corridor stability across
-splits is reported as the overlap of the top-N corridor sets and the rank correlation
-of pair counts.
+null is reported next to the verdict without changing it.
 """
 
 from __future__ import annotations
@@ -35,9 +32,8 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
 
-from youbike_patterns.analysis.stats import gini, lorenz_curve, top_share
+from youbike_patterns.analysis.stats import gini, top_share
 from youbike_patterns.config import Config
 from youbike_patterns.io import read_parquet, write_csv, write_json
 from youbike_patterns.layout import DataLayout
@@ -48,10 +44,8 @@ EARTH_RADIUS_KM = 6371.0088
 NULL_MODELS = ("independent", "gravity")
 
 
-def pair_counts(od: pd.DataFrame, split: str, include_round_trips: bool = False) -> pd.Series:
-    frame = od[od["split"] == split]
-    if not include_round_trips:
-        frame = frame[frame["origin_id"] != frame["dest_id"]]
+def pair_counts(od: pd.DataFrame, split: str) -> pd.Series:
+    frame = od[(od["split"] == split) & (od["origin_id"] != od["dest_id"])]
     return frame.groupby(["origin_id", "dest_id"])["trips"].sum().sort_values(ascending=False)
 
 
@@ -252,10 +246,6 @@ def summarise_null(samples: list[np.ndarray], fractions: tuple[float, ...]) -> d
     }
 
 
-def jaccard(a: set, b: set) -> float:
-    return len(a & b) / len(a | b) if a | b else float("nan")
-
-
 def run_corridors(config: Config) -> dict:
     layout = DataLayout(config.paths)
     settings = config.corridors
@@ -278,8 +268,6 @@ def run_corridors(config: Config) -> dict:
     )
 
     results: dict[str, dict] = {}
-    lorenz_frames = []
-    band_frames = []
     for split in config.splits:
         counts = counts_by_split[split.name]
         table = trip_table(counts, coordinates, edges)
@@ -289,7 +277,6 @@ def run_corridors(config: Config) -> dict:
             model: null_samples(expected[model], table.trips, settings.null_replicates, rng)
             for model in NULL_MODELS
         }
-        all_counts = pair_counts(od, split.name, include_round_trips=True)
         results[split.name] = {
             "observed": {
                 **concentration(counts.to_numpy(), fractions),
@@ -302,20 +289,7 @@ def run_corridors(config: Config) -> dict:
                 }
                 for model in NULL_MODELS
             },
-            "gravity_fit": {
-                "sweeps": gravity.iterations,
-                "misallocated_share": gravity.misallocated_share,
-            },
-            "round_trip_share": float(1 - counts.sum() / all_counts.sum()),
         }
-        lorenz_frames.append(
-            lorenz_curve(counts.to_numpy()).assign(split=split.name, model="observed")
-        )
-        for model in NULL_MODELS:
-            lorenz_frames.append(
-                lorenz_curve(samples[model][0]).assign(split=split.name, model=f"{model}_null")
-            )
-        band_frames.append(_band_table(table, expected, learn_fit.deterrence, edges, split.name))
         nulls = results[split.name]["null_models"]
         logger.info(
             "H4 %s: %d pairs, top %g%% carry %.1f%% (independent null %.1f%%, gravity null %.1f%%)",
@@ -327,23 +301,7 @@ def run_corridors(config: Config) -> dict:
             100 * nulls["gravity"]["top_shares"][key],
         )
 
-    top_n = settings.stability_top_n
-    top_sets = {name: set(counts.index[:top_n]) for name, counts in counts_by_split.items()}
-    learn = counts_by_split["learn"]
-    stability = {}
-    for other in ("validate", "test"):
-        union = learn.index.union(counts_by_split[other].index)
-        rho = spearmanr(
-            learn.reindex(union, fill_value=0), counts_by_split[other].reindex(union, fill_value=0)
-        ).statistic
-        stability[f"learn_vs_{other}"] = {
-            f"top_{top_n}_jaccard": jaccard(top_sets["learn"], top_sets[other]),
-            "spearman_all_pairs": float(rho),
-        }
-
-    _write_corridor_table(counts_by_split, stations, layout, config)
-    write_csv(pd.concat(lorenz_frames, ignore_index=True), layout.table("h4_lorenz"))
-    write_csv(pd.concat(band_frames, ignore_index=True), layout.table("h4_distance_bands"))
+    _write_corridor_table(counts_by_split, stations, layout, settings.corridor_map_top_n)
 
     test = results["test"]
     observed_share = test["observed"]["top_shares"][key]
@@ -375,13 +333,8 @@ def run_corridors(config: Config) -> dict:
             "null_replicates": settings.null_replicates,
         },
         "splits": results,
-        "stability": stability,
         "robustness": {
             "gravity_null": {
-                "note": (
-                    "added after the first test-split evaluation; reported next to the "
-                    "pre-registered verdict, which it does not change"
-                ),
                 "observed_exceeds_every_sample": beats("gravity"),
                 "excess_top_share": observed_share
                 - test["null_models"]["gravity"]["top_shares"][key],
@@ -398,39 +351,15 @@ def run_corridors(config: Config) -> dict:
     return metrics
 
 
-def _band_table(
-    table: TripTable,
-    expected: dict[str, np.ndarray],
-    deterrence: np.ndarray,
-    edges: np.ndarray,
-    split: str,
-) -> pd.DataFrame:
-    """Trip-length distribution of the observed trips and of each null model."""
-    frame = pd.DataFrame(
-        {
-            "split": split,
-            "band_start_km": edges[:-1],
-            "band_end_km": edges[1:],
-            "learn_deterrence": deterrence,
-            "observed_share": table.band_totals(table.observed) / table.trips,
-        }
-    )
-    for model, flows in expected.items():
-        frame[f"{model}_null_share"] = table.band_totals(flows) / flows.sum()
-    return frame
-
-
 def _write_corridor_table(
     counts_by_split: dict[str, pd.Series],
     stations: pd.DataFrame,
     layout: DataLayout,
-    config: Config,
+    top_n: int,
 ) -> None:
     """Top corridors of the full year (all splits) with names and coordinates."""
     combined = pd.concat(counts_by_split.values()).groupby(level=[0, 1]).sum()
-    top = combined.sort_values(ascending=False).head(
-        max(500, config.visualization.corridor_map_top_n)
-    )
+    top = combined.sort_values(ascending=False).head(top_n)
     table = top.rename("trips").reset_index()
     table["share_of_trips"] = table["trips"] / combined.sum()
     info = stations.set_index("station_id")

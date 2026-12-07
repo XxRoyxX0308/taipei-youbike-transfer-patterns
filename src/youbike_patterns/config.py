@@ -8,7 +8,7 @@ the rest of the code base never deals with raw dictionaries.
 from __future__ import annotations
 
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from datetime import date
 from itertools import pairwise
 from pathlib import Path
@@ -36,10 +36,6 @@ class Paths:
     @property
     def tables(self) -> Path:
         return self.reports / "tables"
-
-    @property
-    def maps(self) -> Path:
-        return self.reports / "maps"
 
     @property
     def metrics(self) -> Path:
@@ -121,21 +117,10 @@ class WeatherSettings:
 
 
 @dataclass(frozen=True)
-class DisruptionSettings:
-    """Curated lists of typhoon warnings and work-suspension days (``configs/``)."""
-
-    typhoon_warnings: Path
-    work_suspensions: Path
-
-
-@dataclass(frozen=True)
 class Split:
     name: str
     start: date
     end: date  # inclusive
-
-    def contains(self, day: date) -> bool:
-        return self.start <= day <= self.end
 
 
 @dataclass(frozen=True)
@@ -174,18 +159,9 @@ class StationTypeSettings:
 
 
 @dataclass(frozen=True)
-class CommuteSettings:
-    bootstrap_resamples: int
-    confidence_level: float
-    withdrawn: bool = False
-    replacement: str = ""
-
-
-@dataclass(frozen=True)
 class RainSettings:
     matching_window_days: int
     min_matched_dry_hours: int
-    intensity_bins_mm: tuple[float, ...]
     bootstrap_resamples: int
     confidence_level: float
 
@@ -195,10 +171,10 @@ class CorridorSettings:
     top_pair_fraction: float
     min_top_share: float
     reported_top_fractions: tuple[float, ...]
-    stability_top_n: int
     null_replicates: int
     distance_band_km: float
     max_band_km: float
+    corridor_map_top_n: int
 
 
 @dataclass(frozen=True)
@@ -207,14 +183,6 @@ class FPGrowthSettings:
     min_confidence: float
     min_lift: float
     max_rules_reported: int
-
-
-@dataclass(frozen=True)
-class VisualizationSettings:
-    map_center: tuple[float, float]
-    map_zoom: int
-    corridor_map_top_n: int
-    figure_dpi: int
 
 
 @dataclass(frozen=True)
@@ -230,21 +198,14 @@ class Config:
     http: HttpSettings
     cleansing: CleansingSettings
     weather: WeatherSettings
-    disruptions: DisruptionSettings
     splits: tuple[Split, ...]
     day_split: DaySplitSettings
     periods: Periods
     spark: SparkSettings
     station_types: StationTypeSettings
-    commute: CommuteSettings
     rain: RainSettings
     corridors: CorridorSettings
     fpgrowth: FPGrowthSettings
-    visualization: VisualizationSettings
-
-    @property
-    def sources(self) -> tuple[SourceInfo, ...]:
-        return (self.trips, self.stations, self.weather_source, self.calendar)
 
     def split(self, name: str) -> Split:
         for split in self.splits:
@@ -253,8 +214,15 @@ class Config:
         raise KeyError(f"Unknown split {name!r}; expected one of {SPLIT_NAMES}")
 
 
-def _source_info(key: str, raw: dict[str, Any]) -> dict[str, Any]:
-    return {
+def _settings(cls: type, raw: dict[str, Any], **overrides: Any) -> Any:
+    """Build a settings dataclass from its TOML table; lists become tuples."""
+    values = {f.name: raw[f.name] for f in fields(cls) if f.name not in overrides}
+    values = {k: tuple(v) if isinstance(v, list) else v for k, v in values.items()}
+    return cls(**values, **overrides)
+
+
+def _source(cls: type, key: str, raw: dict[str, Any], **extra: Any) -> Any:
+    info = {
         "key": key,
         "title": raw["title"],
         "license": raw["license"],
@@ -262,6 +230,8 @@ def _source_info(key: str, raw: dict[str, Any]) -> dict[str, Any]:
         "catalogue_url": raw.get("catalogue_url", raw.get("taipei_catalogue_url", "")),
         "publisher": raw.get("publisher", ""),
     }
+    own = {f.name for f in fields(cls)} - set(info) - set(extra)
+    return cls(**info, **{name: raw[name] for name in own if name in raw}, **extra)
 
 
 def load_config(path: str | Path | None = None, root: Path | None = None) -> Config:
@@ -277,55 +247,14 @@ def load_config(path: str | Path | None = None, root: Path | None = None) -> Con
     with config_path.open("rb") as handle:
         raw = tomllib.load(handle)
 
-    raw_paths = raw["paths"]
-    paths = Paths(
-        root=root,
-        raw=root / raw_paths["raw"],
-        interim=root / raw_paths["interim"],
-        processed=root / raw_paths["processed"],
-        reports=root / raw_paths["reports"],
-        manifest=root / raw_paths["manifest"],
-    )
-
+    paths = Paths(root=root, **{key: root / value for key, value in raw["paths"].items()})
     src = raw["sources"]
-    trips_raw = src["trips"]
-    trips = TripSource(
-        **_source_info("trips", trips_raw),
-        download_url_template=trips_raw["download_url_template"],
-        dataset_id=trips_raw["dataset_id"],
-        resources=tuple(sorted(trips_raw["resources"].items())),
-    )
-    stations_raw = src["stations"]
-    stations = StationSource(
-        **_source_info("stations", stations_raw),
-        taipei_url=stations_raw["taipei_url"],
-        new_taipei_url=stations_raw["new_taipei_url"],
-        new_taipei_page_size=int(stations_raw["new_taipei_page_size"]),
-    )
-    weather_raw = src["weather"]
-    weather_source = WeatherSource(
-        **_source_info("weather", weather_raw),
-        endpoint=weather_raw["endpoint"],
-        station_id=str(weather_raw["station_id"]),
-        station_type=weather_raw["station_type"],
-        request_pause_seconds=float(weather_raw["request_pause_seconds"]),
-    )
-    calendar_raw = src["calendar"]
-    calendar = CalendarSource(**_source_info("calendar", calendar_raw), url=calendar_raw["url"])
-
     splits = tuple(
-        Split(
-            name,
-            date.fromisoformat(raw["splits"][name][0]),
-            date.fromisoformat(raw["splits"][name][1]),
-        )
-        for name in SPLIT_NAMES
+        Split(name, *(date.fromisoformat(d) for d in raw["splits"][name])) for name in SPLIT_NAMES
     )
     _validate_splits(splits)
-    day_split = DaySplitSettings(fractions=tuple(float(f) for f in raw["day_split"]["fractions"]))
+    day_split = _settings(DaySplitSettings, raw["day_split"])
     _validate_day_split(day_split)
-
-    cleansing_raw = raw["cleansing"]
     analysis = raw["analysis"]
     st_raw = analysis["station_types"]
 
@@ -334,72 +263,36 @@ def load_config(path: str | Path | None = None, root: Path | None = None) -> Con
         timezone=raw["project"]["timezone"],
         random_seed=int(raw["project"]["random_seed"]),
         paths=paths,
-        trips=trips,
-        stations=stations,
-        weather_source=weather_source,
-        calendar=calendar,
-        http=HttpSettings(**raw["http"]),
-        cleansing=CleansingSettings(
-            min_same_station_duration_seconds=int(
-                cleansing_raw["min_same_station_duration_seconds"]
-            ),
-            min_duration_seconds=int(cleansing_raw["min_duration_seconds"]),
-            max_duration_hours=float(cleansing_raw["max_duration_hours"]),
-            assumed_rent_minute=float(cleansing_raw["assumed_rent_minute"]),
-            fuzzy_match_cutoff=float(cleansing_raw["fuzzy_match_cutoff"]),
-            station_aliases=root / cleansing_raw["station_aliases"],
+        trips=_source(
+            TripSource,
+            "trips",
+            src["trips"],
+            resources=tuple(sorted(src["trips"]["resources"].items())),
         ),
-        weather=WeatherSettings(
-            rain_threshold_mm=float(raw["weather"]["rain_threshold_mm"]),
-            dry_buffer_hours=int(raw["weather"]["dry_buffer_hours"]),
+        stations=_source(StationSource, "stations", src["stations"]),
+        weather_source=_source(
+            WeatherSource, "weather", src["weather"], station_id=str(src["weather"]["station_id"])
         ),
-        disruptions=DisruptionSettings(
-            typhoon_warnings=root / raw["disruptions"]["typhoon_warnings"],
-            work_suspensions=root / raw["disruptions"]["work_suspensions"],
+        calendar=_source(CalendarSource, "calendar", src["calendar"]),
+        http=_settings(HttpSettings, raw["http"]),
+        cleansing=_settings(
+            CleansingSettings,
+            raw["cleansing"],
+            station_aliases=root / raw["cleansing"]["station_aliases"],
         ),
+        weather=_settings(WeatherSettings, raw["weather"]),
         splits=splits,
         day_split=day_split,
-        periods=Periods(
-            am_peak=tuple(raw["periods"]["am_peak"]),
-            pm_peak=tuple(raw["periods"]["pm_peak"]),
-            service_hours=tuple(raw["periods"]["service_hours"]),
-        ),
-        spark=SparkSettings(**raw["spark"]),
-        station_types=StationTypeSettings(
-            k=int(st_raw["k"]),
-            alternative_k=tuple(int(k) for k in st_raw["alternative_k"]),
-            k_candidates=tuple(st_raw["k_candidates"]),
-            min_trip_ends_per_month=int(st_raw["min_trip_ends_per_month"]),
-            min_trip_ends_sweep=tuple(int(n) for n in st_raw["min_trip_ends_sweep"]),
-            n_init=int(st_raw["n_init"]),
-            min_test_ari=float(st_raw["min_test_ari"]),
-            min_test_persistence=float(st_raw["min_test_persistence"]),
+        periods=_settings(Periods, raw["periods"]),
+        spark=_settings(SparkSettings, raw["spark"]),
+        station_types=_settings(
+            StationTypeSettings,
+            st_raw,
             name_keywords={k: tuple(v) for k, v in st_raw["name_keywords"].items()},
         ),
-        commute=CommuteSettings(**analysis["commute"]),
-        rain=RainSettings(
-            matching_window_days=int(analysis["rain"]["matching_window_days"]),
-            min_matched_dry_hours=int(analysis["rain"]["min_matched_dry_hours"]),
-            intensity_bins_mm=tuple(analysis["rain"]["intensity_bins_mm"]),
-            bootstrap_resamples=int(analysis["rain"]["bootstrap_resamples"]),
-            confidence_level=float(analysis["rain"]["confidence_level"]),
-        ),
-        corridors=CorridorSettings(
-            top_pair_fraction=float(analysis["corridors"]["top_pair_fraction"]),
-            min_top_share=float(analysis["corridors"]["min_top_share"]),
-            reported_top_fractions=tuple(analysis["corridors"]["reported_top_fractions"]),
-            stability_top_n=int(analysis["corridors"]["stability_top_n"]),
-            null_replicates=int(analysis["corridors"]["null_replicates"]),
-            distance_band_km=float(analysis["corridors"]["distance_band_km"]),
-            max_band_km=float(analysis["corridors"]["max_band_km"]),
-        ),
-        fpgrowth=FPGrowthSettings(**analysis["fpgrowth"]),
-        visualization=VisualizationSettings(
-            map_center=tuple(raw["visualization"]["map_center"]),
-            map_zoom=int(raw["visualization"]["map_zoom"]),
-            corridor_map_top_n=int(raw["visualization"]["corridor_map_top_n"]),
-            figure_dpi=int(raw["visualization"]["figure_dpi"]),
-        ),
+        rain=_settings(RainSettings, analysis["rain"]),
+        corridors=_settings(CorridorSettings, analysis["corridors"]),
+        fpgrowth=_settings(FPGrowthSettings, analysis["fpgrowth"]),
     )
 
 

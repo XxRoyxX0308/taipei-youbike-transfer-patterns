@@ -2,8 +2,7 @@
 
 Outputs (``data/processed``):
 
-* ``hours.parquet``     one row per hour: weather, rain flags, day type, split, period,
-                        typhoon and work-suspension flags
+* ``hours.parquet``     one row per hour: weather, rain flags, day type, split, period
 * ``stations.parquet``  station attributes, name tags, 2023 trip-end volumes
 * ``trips/``            one row per trip with rent-hour context, partitioned by month
 """
@@ -20,11 +19,6 @@ import pyarrow.dataset as ds
 from youbike_patterns.config import Config
 from youbike_patterns.io import read_parquet, write_parquet
 from youbike_patterns.layout import DataLayout
-from youbike_patterns.organize.disruptions import (
-    load_typhoon_warnings,
-    load_work_suspension_days,
-    typhoon_days,
-)
 from youbike_patterns.organize.hours import build_hours
 from youbike_patterns.organize.stations import build_station_dimension
 
@@ -56,8 +50,6 @@ TRIP_COLUMNS = [
     "precipitation_mm",
     "is_rainy",
     "is_dry",
-    "origin_district",
-    "dest_district",
 ]
 
 
@@ -65,25 +57,18 @@ def organize(config: Config) -> None:
     layout = DataLayout(config.paths)
 
     hours = build_hours(
-        read_parquet(layout.interim_weather),
-        read_parquet(layout.interim_calendar),
-        config,
-        typhoon_days=typhoon_days(load_typhoon_warnings(config.disruptions.typhoon_warnings)),
-        work_suspension_days=load_work_suspension_days(config.disruptions.work_suspensions),
+        read_parquet(layout.interim_weather), read_parquet(layout.interim_calendar), config
     )
     write_parquet(hours, layout.hours)
     logger.info(
-        "Hours: %d (rainy %d, dry %d) by split %s; typhoon days %d, work-suspension days %d",
+        "Hours: %d (rainy %d, dry %d) by split %s",
         len(hours),
         int(hours["is_rainy"].sum()),
         int(hours["is_dry"].sum()),
         hours["split"].value_counts().to_dict(),
-        hours.loc[hours["is_typhoon_day"], "date"].nunique(),
-        hours.loc[hours["is_work_suspension_day"], "date"].nunique(),
     )
 
     stations = read_parquet(layout.interim_stations)
-    district = dict(zip(stations["station_id"], stations["district"], strict=True))
     context = hours[HOUR_CONTEXT_COLUMNS].rename(columns={"hour_start": "rent_hour"})
 
     if layout.trips.exists():
@@ -99,8 +84,6 @@ def organize(config: Config) -> None:
         trips = trips.merge(context, on="rent_hour", how="left", validate="many_to_one")
         if trips["split"].isna().any():
             raise ValueError(f"{month}: some rent hours are missing from the hour table")
-        trips["origin_district"] = trips["origin_id"].map(district)
-        trips["dest_district"] = trips["dest_id"].map(district)
         trips = trips[TRIP_COLUMNS].astype(
             {"split": "category", "day_type": "category", "period": "category"}
         )

@@ -9,25 +9,21 @@
     {
       "type_id": 0,
       "type_label": "office",
-      "role_group": "work_or_study",
       "stations": 257
     },
     {
       "type_id": 1,
       "type_label": "residential (two-way)",
-      "role_group": "home",
       "stations": 320
     },
     {
       "type_id": 2,
       "type_label": "residential",
-      "role_group": "home",
       "stations": 355
     },
     {
       "type_id": 3,
       "type_label": "transit hub",
-      "role_group": "other",
       "stations": 290
     }
   ],
@@ -56,13 +52,11 @@
         {
           "type_id": 0,
           "type_label": "mixed",
-          "role_group": "other",
           "stations": 808
         },
         {
           "type_id": 1,
           "type_label": "transit hub",
-          "role_group": "other",
           "stations": 414
         }
       ],

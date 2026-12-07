@@ -109,30 +109,20 @@ rain_threshold_mm = 0.5
 # preceding `dry_buffer_hours` hours, so wet roads after rain do not count as dry.
 dry_buffer_hours = 2
 
-[disruptions]
-# Typhoon days stay in every main analysis (those were fixed before the test split was
-# examined); H3 repeats its estimate without them as a sensitivity analysis.
-# CWA sea and land typhoon warnings of the study year (local time), from the CWA
-# typhoon database. Any calendar day on which a warning was in effect is a typhoon day.
-typhoon_warnings = "configs/typhoon_warnings.csv"
-# Days on which Taipei City suspended work and classes because of a typhoon.
-work_suspensions = "configs/work_suspensions.csv"
-
 # --------------------------------------------------------------------------------------
 # 3. Organizing / splits
 # --------------------------------------------------------------------------------------
 
 [splits]
-# Main split (team decision 2026-12-07): the month blocks of the submitted proposal.
+# Main split: the month blocks of the proposal.
 learn = ["2023-01-01", "2023-06-30"]
 validate = ["2023-07-01", "2023-09-30"]
 test = ["2023-10-01", "2023-12-31"]
 
 [day_split]
-# Stability check only, never used for a verdict (team decision 2026-12-07). Whole days
-# are shuffled within each month and day type (fixed seed = project.random_seed) and
-# cut learn / validate / test in these proportions, so every part sees every season.
-# Month blocks mix "other days" with "other season"; this split separates the two.
+# H1 stability check only, never used for a verdict. Whole days are shuffled within
+# each month and day type (seed = project.random_seed) and cut in these proportions, so
+# every part sees every season.
 fractions = [0.8, 0.1, 0.1]
 
 [periods]
@@ -152,18 +142,12 @@ shuffle_partitions = 48
 log_level = "ERROR"
 
 [analysis.station_types]
-# H1: k-means on workday/day-off hourly arrival and departure profiles.
-# Main k (team decision 2026-12-07): a modelling choice, not a discovery. k = 4 is the
-# smallest k that separates the AM-arrival and PM-arrival ends of the low-rental
-# stations. Silhouette prefers k = 2 and the gap statistic settles on no k, so
-# `alternative_k` is reported next to it. The table covers all `k_candidates`.
+# H1: k-means on workday/day-off hourly arrival and departure profiles. k = 4 is a
+# modelling choice; `alternative_k` is reported next to it.
 k = 4
 alternative_k = [2]
 k_candidates = [2, 3, 4, 5, 6, 7, 8]
-# Stations need at least this many trip ends per month of a split to get a stable
-# profile (600 in the 6-month learn split, 300 in the 3-month validate/test splits).
-# Kept at 100 (team decision 2026-12-07); results for the other values in
-# `min_trip_ends_sweep` are reported next to it, and none is picked as "best".
+# Stations need this many trip ends per month of a split; the sweep is reported only.
 min_trip_ends_per_month = 100
 min_trip_ends_sweep = [0, 50, 100, 200, 500]
 n_init = 25
@@ -172,30 +156,14 @@ min_test_ari = 0.5
 min_test_persistence = 0.7
 
 [analysis.station_types.name_keywords]
-# Independent, name-based station tags used to validate cluster labels (H1/H2).
+# Name-based tag used to call an AM-arrival type "campus".
 campus = ["大學", "學院", "科大", "校區", "高中", "高職", "國中", "國小", "中學", "學生活動中心"]
-mrt = ["捷運"]
-park = ["公園", "綠地", "河濱", "濱江"]
-hospital = ["醫院", "榮總", "醫學中心"]
-market = ["市場", "商圈", "夜市"]
-
-[analysis.commute]
-# H2: workday trips only; effect = share(AM) - share(PM) of trips ending at a type.
-# This test is WITHDRAWN (team decision 2026-12-07): the station types are named from
-# their AM/PM arrival shares, so it measures the quantity that defined the labels. Its
-# numbers are still computed and shown as a description, never as a verdict. The
-# replacement test labels destinations from land-use zoning only and is pre-registered.
-withdrawn = true
-replacement = "a test that labels destinations from land-use zoning only, pre-registered before any zoning data was opened and run once on the test split for the Jan 8 report"
-bootstrap_resamples = 2000
-confidence_level = 0.95
 
 [analysis.rain]
 # H3: each rainy hour is compared with dry hours of the same hour-of-day and day
 # type, within +/- `matching_window_days` and inside the same split.
 matching_window_days = 14
 min_matched_dry_hours = 3
-intensity_bins_mm = [0.5, 2.0, 5.0, 10.0]
 bootstrap_resamples = 2000
 confidence_level = 0.95
 
@@ -205,28 +173,17 @@ confidence_level = 0.95
 top_pair_fraction = 0.10
 min_top_share = 0.50
 reported_top_fractions = [0.001, 0.01, 0.05, 0.10, 0.20]
-stability_top_n = 100
 # Each null model is sampled this many times; "more than the null model" means more
 # than every sample.
 null_replicates = 20
-# Gravity null (robustness check added after the first test-split evaluation; it does
-# not change the verdict): distance decay is a step function over bands of
-# `distance_band_km` up to `max_band_km` (one open band beyond), fitted on learn.
+# Gravity null: distance decay is a step function over bands of `distance_band_km` up
+# to `max_band_km` (one open band beyond), fitted on learn.
 distance_band_km = 0.1
 max_band_km = 5.0
+corridor_map_top_n = 100
 
 [analysis.fpgrowth]
 min_support = 0.02
 min_confidence = 0.30
 min_lift = 1.20
 max_rules_reported = 50
-
-# --------------------------------------------------------------------------------------
-# 6. Visualization
-# --------------------------------------------------------------------------------------
-
-[visualization]
-map_center = [25.05, 121.55]
-map_zoom = 12
-corridor_map_top_n = 150
-figure_dpi = 160

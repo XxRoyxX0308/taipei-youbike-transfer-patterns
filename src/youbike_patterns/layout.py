@@ -10,7 +10,7 @@ Layout::
       interim/                      cleansed, typed tables (Parquet)
       processed/                    analysis-ready joined tables and Spark counts
     reports/
-      figures/ maps/ tables/ metrics/
+      figures/ tables/ metrics/
 """
 
 from __future__ import annotations
@@ -111,9 +111,6 @@ class DataLayout:
 
     def figure(self, name: str) -> Path:
         return self.paths.figures / f"{name}.png"
-
-    def map(self, name: str) -> Path:
-        return self.paths.maps / f"{name}.html"
 
     @property
     def findings(self) -> Path:

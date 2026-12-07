@@ -2,7 +2,7 @@
 
 This runs the real map and reduce functions from ``youbike_patterns.analysis.mappers``
 (``map_all_jobs`` and ``count_by_key``, the same ones ``ybp analyze`` uses) on one
-month of trips. It then computes the same four aggregates with DataFrame ``groupBy``
+month of trips. It then computes the same three aggregates with DataFrame ``groupBy``
 and compares every key and count. Expected output: 0 mismatched keys per job.
 
 Usage (after ``ybp organize``)::
@@ -56,15 +56,11 @@ def rdd_results(trips) -> dict[str, pd.DataFrame]:
             [(*k, n) for k, n in pairs["od_pairs"]],
             columns=["split", "day_type", "period", "origin_id", "dest_id", "n"],
         ),
-        "daily_destinations": pd.DataFrame(
-            [(*k, n) for k, n in pairs["daily_destinations"]],
-            columns=["date", "period", "dest_id", "n"],
-        ),
     }
 
 
 def dataframe_results(trips) -> dict[str, pd.DataFrame]:
-    """The same four aggregates with DataFrame groupBy (no Python per row)."""
+    """The same three aggregates with DataFrame groupBy (no Python per row)."""
     from pyspark.sql import functions as F
 
     # The full join below does not match NULL keys, while reduceByKey would merge them.
@@ -92,10 +88,6 @@ def dataframe_results(trips) -> dict[str, pd.DataFrame]:
         "od_pairs": both.groupBy("split", "day_type", "period", "origin_id", "dest_id")
         .agg(F.count("*").alias("n"))
         .toPandas(),
-        "daily_destinations": trips.where(F.col("dest_id").isNotNull())
-        .groupBy(F.to_date("rent_hour").alias("date"), "period", "dest_id")
-        .agg(F.count("*").alias("n"))
-        .toPandas(),
     }
 
 
@@ -108,8 +100,6 @@ def compare(name: str, left: pd.DataFrame, right: pd.DataFrame) -> int:
         for column in keys:
             if column in ("rent_hour", "hour"):
                 frame[column] = pd.to_datetime(frame[column])
-            elif column == "date":
-                frame[column] = pd.to_datetime(frame[column]).dt.date
             else:
                 frame[column] = frame[column].astype(str)
         frame[values] = frame[values].astype("int64")
@@ -151,7 +141,7 @@ def main() -> None:
         rdd = rdd_results(trips)
         t_rdd = timer.lap("RDD flatMap + reduceByKey (pipeline mappers)")
         df = dataframe_results(trips)
-        t_df = timer.lap("DataFrame groupBy (same 4 aggregates)")
+        t_df = timer.lap("DataFrame groupBy (same 3 aggregates)")
     print("Row-by-row comparison:")
     bad = sum(compare(name, rdd[name], df[name]) for name in rdd)
     print(

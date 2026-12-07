@@ -6,13 +6,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from youbike_patterns.analysis.commute import share_difference
 from youbike_patterns.analysis.corridors import (
     distance_band_edges,
     fit_gravity,
     haversine_km,
     independent_null,
-    jaccard,
     null_samples,
     pair_counts,
     summarise_null,
@@ -21,12 +19,8 @@ from youbike_patterns.analysis.corridors import (
 from youbike_patterns.analysis.rain import match_controls, percent_change
 from youbike_patterns.analysis.rules import score_rules
 from youbike_patterns.analysis.station_types import (
-    ROLE_GROUP_HOME,
-    ROLE_GROUP_OTHER,
-    ROLE_GROUP_WORK,
     build_profiles,
     label_types,
-    role_group,
     split_months,
     split_profiles,
 )
@@ -148,13 +142,6 @@ def test_label_rules() -> None:
         "residential",
         "residential (two-way)",
     ]
-    assert labelled["role_group"].tolist() == [
-        ROLE_GROUP_WORK,
-        ROLE_GROUP_WORK,
-        ROLE_GROUP_OTHER,
-        ROLE_GROUP_HOME,
-        ROLE_GROUP_HOME,
-    ]
 
 
 def test_duplicate_labels_get_numbered() -> None:
@@ -169,26 +156,6 @@ def test_duplicate_labels_get_numbered() -> None:
         }
     )
     assert label_types(summary)["type_label"].tolist() == ["residential 1", "residential 2"]
-
-
-def test_role_group_handles_qualified_labels() -> None:
-    assert role_group("office 2") == ROLE_GROUP_WORK
-    assert role_group("residential (two-way)") == ROLE_GROUP_HOME
-    assert role_group("residential 1") == ROLE_GROUP_HOME
-    assert role_group("transit hub") == ROLE_GROUP_OTHER
-
-
-# ---- H2 -------------------------------------------------------------------------------
-
-
-def test_share_difference() -> None:
-    columns = pd.MultiIndex.from_tuples(
-        [("am_peak", "work"), ("am_peak", "home"), ("pm_peak", "work"), ("pm_peak", "home")],
-        names=["period", "group"],
-    )
-    table = pd.DataFrame([[80, 20, 30, 70]], columns=columns)
-    assert share_difference(table, "work", "am_peak", "pm_peak") == pytest.approx(0.8 - 0.3)
-    assert share_difference(table, "home", "pm_peak", "am_peak") == pytest.approx(0.7 - 0.2)
 
 
 # ---- H3 -------------------------------------------------------------------------------
@@ -333,11 +300,6 @@ def test_summarise_null_reports_mean_and_range() -> None:
     assert summary["replicates"] == 2
     assert summary["top_shares"]["0.3"] == pytest.approx(0.7)
     assert summary["top_share_range"]["0.3"] == pytest.approx([0.6, 0.8])
-
-
-def test_jaccard() -> None:
-    assert jaccard({1, 2, 3}, {2, 3, 4}) == pytest.approx(0.5)
-    assert np.isnan(jaccard(set(), set()))
 
 
 # ---- FP-growth --------------------------------------------------------------------------

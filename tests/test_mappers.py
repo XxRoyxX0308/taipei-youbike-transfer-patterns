@@ -13,7 +13,6 @@ from youbike_patterns.analysis.mappers import (
     count_by_key,
     count_locally,
     map_all_jobs,
-    map_daily_destination,
     map_hourly_rental,
     map_od_pair,
     map_station_hour,
@@ -54,11 +53,6 @@ def test_od_pairs_skip_unmatched_stations() -> None:
         ("learn", "workday", "am_peak", "A", "B"): 2,
         ("learn", "workday", "am_peak", "A", "C"): 1,
     }
-
-
-def test_daily_destinations() -> None:
-    counts = count_locally(TRIPS, map_daily_destination)
-    assert counts[(H8.date(), "am_peak", "B")] == 2
 
 
 def test_multi_output_pass_equals_separate_jobs() -> None:

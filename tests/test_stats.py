@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from youbike_patterns.analysis.stats import bootstrap_ci, gini, lorenz_curve, top_share
+from youbike_patterns.analysis.stats import bootstrap_ci, gini, top_share
 
 
 def test_gini_extremes() -> None:
@@ -17,13 +17,6 @@ def test_top_share() -> None:
     assert top_share(values, 0.2) == pytest.approx(0.5)
     assert top_share(values, 0.4) == pytest.approx(0.8)
     assert top_share(values, 0.01) == pytest.approx(0.5)  # at least one item
-
-
-def test_lorenz_curve_is_monotone_and_ends_at_one() -> None:
-    curve = lorenz_curve(np.array([5, 1, 3, 1]), points=5)
-    assert curve["trip_share"].iloc[0] == 0
-    assert curve["trip_share"].iloc[-1] == pytest.approx(1.0)
-    assert curve["trip_share"].is_monotonic_increasing
 
 
 def test_bootstrap_ci_is_reproducible_and_brackets_the_mean() -> None:

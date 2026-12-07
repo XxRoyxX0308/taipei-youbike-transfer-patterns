@@ -21,7 +21,6 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 dependencies = [
-    "folium>=0.17",
     "matplotlib>=3.8",
     "numpy>=1.26,<2.5",  # pandas 2.x datetime arithmetic warns under NumPy 2.5
     "pandas>=2.2,<3",  # PySpark 4.x does not yet support pandas 3

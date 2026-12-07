@@ -1,7 +1,6 @@
 """Entry point for stage 5: run the analyses in dependency order.
 
-    counts -> station-types -> commute
-                            -> rules
+    counts -> station-types -> rules
            -> rain
            -> corridors
 
@@ -18,7 +17,7 @@ from youbike_patterns.config import Config
 
 logger = logging.getLogger(__name__)
 
-TASK_ORDER = ("counts", "station-types", "commute", "rain", "corridors", "rules")
+TASK_ORDER = ("counts", "station-types", "rain", "corridors", "rules")
 SPARK_TASKS = frozenset({"counts", "rules"})
 
 
@@ -44,10 +43,6 @@ def _run(task: str, config: Config, spark: object) -> None:
         from youbike_patterns.analysis.station_types import run_station_types
 
         run_station_types(config)
-    elif task == "commute":
-        from youbike_patterns.analysis.commute import run_commute
-
-        run_commute(config)
     elif task == "rain":
         from youbike_patterns.analysis.rain import run_rain
 

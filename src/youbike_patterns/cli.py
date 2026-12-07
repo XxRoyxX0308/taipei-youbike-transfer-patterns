@@ -6,8 +6,8 @@ Stages follow the data lifecycle in the project proposal::
     ybp verify         re-hash raw files against the manifest
     ybp cleanse     2. normalise station names, parse times, derive return hours
     ybp organize    3-4. join trips, stations, weather and calendar; write Parquet
-    ybp analyze     5. Spark MapReduce counts, k-means (H1), H2, H3, H4, FP-growth
-    ybp visualize   6. figures and interactive maps
+    ybp analyze     5. Spark MapReduce counts, k-means (H1), H3, H4, FP-growth
+    ybp visualize   6. figures
     ybp report         assemble reports/FINDINGS.md from the metrics
     ybp run            all of the above, in order
 
@@ -28,7 +28,7 @@ from youbike_patterns.logging_utils import configure_logging
 
 logger = logging.getLogger("youbike_patterns")
 
-ANALYSIS_TASKS = ("counts", "station-types", "commute", "rain", "corridors", "rules")
+ANALYSIS_TASKS = ("counts", "station-types", "rain", "corridors", "rules")
 
 
 def _cmd_collect(config: Config, args: argparse.Namespace) -> int:
@@ -140,7 +140,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_analyze.set_defaults(handler=_cmd_analyze)
 
-    sub.add_parser("visualize", help="Render figures and maps").set_defaults(handler=_cmd_visualize)
+    sub.add_parser("visualize", help="Render figures").set_defaults(handler=_cmd_visualize)
     sub.add_parser("report", help="Write reports/FINDINGS.md").set_defaults(handler=_cmd_report)
 
     p_run = sub.add_parser("run", help="Run every stage end to end")

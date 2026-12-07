@@ -6,10 +6,6 @@ during that hour, including the rainy / dry flags used by the H3 analysis.
 
 from __future__ import annotations
 
-from collections.abc import Collection
-from datetime import date
-from itertools import pairwise
-
 import numpy as np
 import pandas as pd
 
@@ -60,23 +56,12 @@ def assign_day_split(days: pd.DataFrame, fractions: tuple[float, ...], seed: int
     return labels
 
 
-def rain_intensity_label(precipitation: pd.Series, bins_mm: tuple[float, ...]) -> pd.Series:
-    """Bucket precipitation into ``[b0, b1)``, ..., ``>= bn`` labels; below b0 is empty."""
-    edges = [*bins_mm, np.inf]
-    labels = [f"{lo:g}-{hi:g} mm" for lo, hi in pairwise(edges[:-1])]
-    labels.append(f">={edges[-2]:g} mm")
-    binned = pd.cut(precipitation, bins=edges, right=False, labels=labels)
-    return binned.astype("object").where(binned.notna(), "")
-
-
 def build_hours(
     weather: pd.DataFrame,
     calendar: pd.DataFrame,
     config: Config,
-    typhoon_days: Collection[date] = (),
-    work_suspension_days: Collection[date] = (),
 ) -> pd.DataFrame:
-    """One row per weather hour with calendar, split, rain and disruption context."""
+    """One row per weather hour with calendar, split and rain context."""
     hours = weather.copy()
     hours["date"] = hours["hour_start"].dt.date
     hours["hour_of_day"] = hours["hour_start"].dt.hour.astype("int8")
@@ -92,8 +77,6 @@ def build_hours(
     hours["is_day_off"] = hours["date"].map(day_off).astype(bool)
     hours["day_type"] = np.where(hours["is_day_off"], DAY_TYPE_DAY_OFF, DAY_TYPE_WORKDAY)
     hours["split"] = assign_split(hours["date"], config)
-    hours["is_typhoon_day"] = hours["date"].isin(set(typhoon_days))
-    hours["is_work_suspension_day"] = hours["date"].isin(set(work_suspension_days))
 
     settings = config.weather
     precipitation = hours["precipitation_mm"]
@@ -102,7 +85,6 @@ def build_hours(
     recently_wet = wet.rolling(settings.dry_buffer_hours + 1, min_periods=1).max().astype(bool)
     hours["is_rainy"] = precipitation >= settings.rain_threshold_mm
     hours["is_dry"] = ~recently_wet
-    hours["rain_intensity"] = rain_intensity_label(precipitation, config.rain.intensity_bins_mm)
 
     period_bounds = config.periods
     hour = hours["hour_of_day"]

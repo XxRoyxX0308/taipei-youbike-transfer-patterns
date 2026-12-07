@@ -7,13 +7,12 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 
-from youbike_patterns.analysis.commute import VERDICT_WITHDRAWN, WITHDRAWN_REASON
 from youbike_patterns.analysis.station_types import run_station_types
 from youbike_patterns.config import Config
 from youbike_patterns.io import write_parquet
 from youbike_patterns.layout import DataLayout
 from youbike_patterns.organize.hours import assign_split
-from youbike_patterns.reporting import _section_h1, _section_h2
+from youbike_patterns.reporting import _section_h1
 
 # Four usage patterns: hour of the departure peak and of the arrival peak.
 PATTERNS = ((8, 18), (18, 8), (8, 8), (13, 21))
@@ -99,23 +98,3 @@ def test_h1_reports_main_k_alternatives_sweep_and_day_split(config: Config) -> N
     assert "| 4 (main) |" in text
     assert "| 100 (main) |" in text
     assert "whole-day split" in text
-
-
-def test_withdrawn_h2_is_not_reported_as_supported() -> None:
-    effect = {"estimate": 0.3, "ci_low": 0.29, "ci_high": 0.31}
-    split = {
-        "work_effect": effect,
-        "home_effect": effect,
-        "campus_name_effect": effect,
-        "typed_trip_coverage": 0.9,
-    }
-    metrics = {
-        "definition": {"confidence_level": 0.95},
-        "splits": {name: split for name in ("learn", "validate", "test")},
-        "verdict": VERDICT_WITHDRAWN,
-        "withdrawn": {"reason": WITHDRAWN_REASON, "replacement": "a zoning test"},
-    }
-    text = "\n".join(_section_h2(metrics))
-    assert "Withdrawn" in text
-    assert "Supported" not in text
-    assert "a zoning test" in text

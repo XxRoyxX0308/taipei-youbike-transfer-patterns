@@ -11,19 +11,12 @@ import logging
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.ticker import FuncFormatter, PercentFormatter
+from matplotlib.ticker import PercentFormatter
 
 from youbike_patterns.config import Config
-from youbike_patterns.io import read_json, read_parquet, write_csv
+from youbike_patterns.io import read_json, read_parquet
 from youbike_patterns.layout import DataLayout
-from youbike_patterns.visualization.style import (
-    INK,
-    INK_SECONDARY,
-    MUTED,
-    SERIES,
-    save,
-    titled,
-)
+from youbike_patterns.visualization.style import INK, INK_SECONDARY, MUTED, SERIES, save, titled
 
 logger = logging.getLogger(__name__)
 
@@ -33,78 +26,6 @@ SPLIT_LABELS = {
     "validate": "Validate (Jul-Sep)",
     "test": "Test (Oct-Dec)",
 }
-
-
-def _percentage_points(value: float, _pos: int) -> str:
-    return f"{100 * value:+.0f} pp" if value else "0"
-
-
-def _thousands(value: float, _pos: int) -> str:
-    return f"{value / 1000:.0f}K" if abs(value) >= 10_000 else f"{value:,.0f}"
-
-
-def hourly_overview(layout: DataLayout, table: pd.DataFrame) -> None:
-    """Average rentals per hour of day, workdays vs days off."""
-    fig, ax = plt.subplots(figsize=(7.2, 3.6))
-    for color, (day_type, label) in zip(
-        SERIES, (("workday", "Workdays"), ("day_off", "Days off")), strict=False
-    ):
-        series = table[table["day_type"] == day_type]
-        ax.plot(series["hour_of_day"], series["rentals_per_day"], color=color, label=label)
-    ax.set_xticks(range(0, 24, 3))
-    ax.set_xlim(-0.3, 23.3)
-    ax.set_xlabel("Rent hour of day")
-    ax.set_ylabel("Rentals per day")
-    ax.yaxis.set_major_formatter(FuncFormatter(_thousands))
-    ax.legend(loc="upper left")
-    titled(
-        ax,
-        "When transfer riders rent",
-        "Average YouBike rentals right after an MRT or bus ride, 2023",
-    )
-    save(fig, layout.figure("overview_hourly_rentals"))
-
-
-def model_selection(layout: DataLayout, selection: pd.DataFrame, chosen_k: int) -> None:
-    fig, ax = plt.subplots(figsize=(6.4, 3.4))
-    for color, (column, label) in zip(
-        SERIES,
-        (
-            ("learn_silhouette", "Silhouette (learn)"),
-            ("validate_ari", "Stability ARI (learn vs validate)"),
-        ),
-        strict=False,
-    ):
-        ax.plot(
-            selection["k"],
-            selection[column],
-            color=color,
-            marker="o",
-            label=label,
-            markeredgecolor="white",
-            markeredgewidth=2,
-        )
-    ax.axvline(chosen_k, color=MUTED, linewidth=1)
-    ax.annotate(
-        f"main k = {chosen_k}",
-        (chosen_k, 0.55),
-        xycoords=("data", "axes fraction"),
-        xytext=(5, 0),
-        textcoords="offset points",
-        va="center",
-        color=INK_SECONDARY,
-        fontsize=8.5,
-    )
-    ax.set_xticks(selection["k"])
-    ax.set_xlabel("Number of station types (k)")
-    ax.set_ylabel("Score")
-    ax.legend(loc="center right")
-    titled(
-        ax,
-        "Choosing the number of station types",
-        "k is a modelling choice; silhouette and stability are shown for every k",
-    )
-    save(fig, layout.figure("h1_model_selection"))
 
 
 def type_profiles(layout: DataLayout, profiles: pd.DataFrame) -> None:
@@ -203,174 +124,68 @@ def type_map_small_multiples(
     save(fig, layout.figure("h1_station_type_map"))
 
 
-def commute_effects(layout: DataLayout, metrics: dict) -> None:
-    rows = []
-    for split in SPLIT_ORDER:
-        for key, label in (
-            ("work_effect", "AM - PM share to office/campus"),
-            ("home_effect", "PM - AM share to residential"),
-            ("campus_name_effect", "AM - PM share to school-named stations"),
-        ):
-            effect = metrics["splits"][split][key]
-            rows.append({"split": split, "measure": label, **effect})
-    frame = pd.DataFrame(rows)
-    measures = frame["measure"].unique()
-    fig, ax = plt.subplots(figsize=(7.4, 3.6))
-    offsets = np.linspace(-0.22, 0.22, len(SPLIT_ORDER))
-    for color, offset, split in zip(SERIES, offsets, SPLIT_ORDER, strict=False):
-        part = frame[frame["split"] == split].set_index("measure").loc[measures]
-        y = np.arange(len(measures)) + offset
-        ax.errorbar(
-            part["estimate"],
-            y,
-            xerr=[part["estimate"] - part["ci_low"], part["ci_high"] - part["estimate"]],
-            fmt="o",
-            color=color,
-            ecolor=color,
-            elinewidth=2,
-            capsize=0,
-            markeredgecolor="white",
-            markeredgewidth=2,
-            label=SPLIT_LABELS[split],
-        )
-    ax.axvline(0, color=INK_SECONDARY, linewidth=1)
-    ax.set_yticks(range(len(measures)), measures)
-    ax.invert_yaxis()
-    ax.grid(axis="x")
-    ax.grid(axis="y", visible=False)
-    ax.xaxis.set_major_formatter(FuncFormatter(_percentage_points))
-    ax.set_xlabel("Difference in share of workday peak-hour trips")
-    ax.legend(loc="lower right")
-    withdrawn = metrics["verdict"] == "withdrawn"
-    subtitle = (
-        f"Point estimates with {int(100 * metrics['definition']['confidence_level'])}% "
-        "workday-bootstrap intervals"
-        + ("; circular test, withdrawn: not evidence for H2" if withdrawn else "; > 0 supports H2")
+def rain_effect(layout: DataLayout, metrics: dict) -> None:
+    """H3 change per split with its interval, next to the dry-vs-dry placebo."""
+    fig, ax = plt.subplots(figsize=(6.4, 3.4))
+    x = np.arange(len(SPLIT_ORDER))
+    effects = [metrics["splits"][split]["overall"] for split in SPLIT_ORDER]
+    change = np.array([e["change"] for e in effects])
+    ax.errorbar(
+        x - 0.1,
+        change,
+        yerr=[change - [e["ci_low"] for e in effects], [e["ci_high"] for e in effects] - change],
+        fmt="o",
+        color=SERIES[0],
+        elinewidth=2,
+        markeredgecolor="white",
+        markeredgewidth=2,
+        label="Rainy vs matched dry hours (95% CI)",
     )
-    if (frame["ci_high"] - frame["ci_low"]).max() < 0.01:
-        subtitle += " (intervals are narrower than the dots)"
-    title = (
-        "H2 (withdrawn): destination-type shares by peak"
-        if withdrawn
-        else "H2: morning trips end at work, evening trips at home"
-    )
-    titled(ax, title, subtitle)
-    save(fig, layout.figure("h2_commute_effects"))
-
-
-def rain_effects(layout: DataLayout, breakdown: pd.DataFrame, metrics: dict) -> None:
-    rows = []
-    for split in SPLIT_ORDER:
-        overall = metrics["splits"][split]["overall"]
-        rows.append({"split": split, "dimension": "overall", "value": "All rainy hours", **overall})
-    frame = pd.concat([pd.DataFrame(rows), breakdown[breakdown["dimension"] == "rain_intensity"]])
-    categories = [
-        "All rainy hours",
-        *sorted(
-            breakdown.loc[breakdown["dimension"] == "rain_intensity", "value"].unique(),
-            key=lambda v: float(v.replace(">=", "").split("-")[0].split(" ")[0]),
-        ),
-    ]
-    fig, ax = plt.subplots(figsize=(7.2, 3.6))
-    offsets = np.linspace(-0.22, 0.22, len(SPLIT_ORDER))
-    for color, offset, split in zip(SERIES, offsets, SPLIT_ORDER, strict=False):
-        part = frame[frame["split"] == split].set_index("value").reindex(categories)
-        x = np.arange(len(categories)) + offset
-        ax.errorbar(
-            x,
-            part["change"],
-            yerr=[part["change"] - part["ci_low"], part["ci_high"] - part["change"]],
-            fmt="o",
-            color=color,
-            ecolor=color,
-            elinewidth=2,
-            capsize=0,
-            markeredgecolor="white",
-            markeredgewidth=2,
-            label=SPLIT_LABELS[split],
-        )
+    placebo = [metrics["splits"][split]["placebo_dry_vs_dry"]["change"] for split in SPLIT_ORDER]
+    ax.plot(x + 0.1, placebo, "o", color=MUTED, label="Placebo: dry vs dry hours")
     ax.axhline(0, color=INK_SECONDARY, linewidth=1)
-    ax.set_xticks(range(len(categories)), categories)
+    ax.set_xticks(x, [SPLIT_LABELS[split] for split in SPLIT_ORDER])
     ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
-    ax.set_xlabel("Precipitation in the rent hour")
-    ax.set_ylabel("Change vs matched dry hours")
-    ax.legend(loc="upper right", ncol=3, bbox_to_anchor=(1.0, 0.93))
+    ax.set_ylabel("Change in rentals")
+    ax.legend(loc="lower right")
     titled(
         ax,
-        "H3: rentals fall as rain gets heavier",
+        "H3: rentals fall in rainy hours",
         "Rainy hours vs dry hours with the same hour of day and day type, within two weeks",
     )
     save(fig, layout.figure("h3_rain_effect"))
 
 
-# Colour follows the entity: observed trips first, then the null models in the order
-# they were introduced. Null models are dashed so the encoding never relies on hue alone.
-H4_MODELS = (
-    ("observed", "Observed station pairs", SERIES[0], "-"),
-    ("independent_null", "Null: independent ends", SERIES[1], "--"),
-    ("gravity_null", "Null: gravity (sizes + distance)", SERIES[2], "--"),
-)
-
-
-def _log_percent(value: float, _pos: int) -> str:
-    return f"{100 * value:g}%"
-
-
-def lorenz(
-    layout: DataLayout,
-    curves: pd.DataFrame,
-    bands: pd.DataFrame,
-    metrics: dict,
-    fraction: float,
-) -> None:
-    """Concentration over station pairs (left) and trip length (right), test split."""
-    test = curves[(curves["split"] == "test") & (curves["pair_share"] > 0)]
-    fig, (ax, ax_length) = plt.subplots(1, 2, figsize=(10.2, 4.2), gridspec_kw={"wspace": 0.3})
-    for model, label, color, style in H4_MODELS:
-        part = test[test["model"] == model]
-        ax.plot(part["pair_share"], part["trip_share"], color=color, linestyle=style, label=label)
-    key = f"{fraction:g}"
-    test_metrics = metrics["splits"]["test"]
-    observed = test_metrics["observed"]["top_shares"][key]
-    nulls = {
-        model: values["top_shares"][key] for model, values in test_metrics["null_models"].items()
-    }
-    ax.axvline(fraction, color=MUTED, linewidth=1, zorder=0)
-    ax.scatter(
-        [fraction], [observed], s=40, color=SERIES[0], edgecolors="white", linewidths=2, zorder=3
+def concentration(layout: DataLayout, metrics: dict) -> None:
+    """H4: share of trips carried by the busiest pairs, observed vs both null models."""
+    test = metrics["splits"]["test"]
+    fractions = sorted(test["observed"]["top_shares"], key=float)
+    series = (
+        ("Observed", test["observed"]),
+        ("Null: gravity (sizes + distance)", test["null_models"]["gravity"]),
+        ("Null: independent ends", test["null_models"]["independent"]),
     )
-    ax.set_xscale("log")
-    ax.set_xlim(1e-4, 1)
-    ax.set_ylim(0, 1)
-    ax.xaxis.set_major_formatter(FuncFormatter(_log_percent))
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    x = np.arange(len(fractions))
+    width = 0.27
+    for i, (color, (label, values)) in enumerate(zip(SERIES, series, strict=False)):
+        ax.bar(
+            x + (i - 1) * width,
+            [values["top_shares"][f] for f in fractions],
+            width,
+            color=color,
+            label=label,
+        )
+    ax.set_xticks(x, [f"Top {float(f):.1%}" for f in fractions])
     ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
-    ax.set_xlabel("Busiest share of station pairs (log scale)")
     ax.set_ylabel("Share of trips")
     ax.legend(loc="upper left")
     titled(
         ax,
         "H4: busy pairs carry more than size and distance predict",
-        f"Test split; top {fraction:.0%} of pairs carry {observed:.0%} of trips "
-        f"(gravity null {nulls['gravity']:.0%}, independent {nulls['independent']:.0%})",
+        "Test split (Oct-Dec 2023); null models carry the same number of trips",
     )
-
-    part = bands[(bands["split"] == "test") & np.isfinite(bands["band_end_km"])]
-    beyond = 1 - part["observed_share"].sum()
-    middle = (part["band_start_km"] + part["band_end_km"]) / 2
-    for model, label, color, style in H4_MODELS:
-        ax_length.plot(middle, part[f"{model}_share"], color=color, linestyle=style, label=label)
-    ax_length.set_xlim(0, part["band_end_km"].max())
-    ax_length.set_ylim(0, None)
-    ax_length.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
-    ax_length.set_xlabel("Straight-line distance between stations (km)")
-    ax_length.set_ylabel(f"Share of trips per {middle.diff().iloc[1]:g} km band")
-    titled(
-        ax_length,
-        "Only the gravity null rides as far as people do",
-        f"Distance decay fitted on learn, applied to test; {beyond:.1%} of trips are longer "
-        f"than {part['band_end_km'].max():g} km",
-    )
-    save(fig, layout.figure("h4_lorenz"))
+    save(fig, layout.figure("h4_concentration"))
 
 
 def corridor_map(
@@ -407,45 +222,14 @@ def corridor_map(
     save(fig, layout.figure("h4_corridor_map"))
 
 
-def hourly_overview_table(config: Config, layout: DataLayout) -> pd.DataFrame:
-    hourly = read_parquet(layout.counts("hourly_rentals"))
-    hours = read_parquet(layout.hours, columns=["hour_start", "date", "day_type", "hour_of_day"])
-    frame = hourly.drop(
-        columns=[c for c in hourly.columns if c not in {"hour_start", "rentals"}]
-    ).merge(hours, on="hour_start")
-    days = frame.groupby("day_type")["date"].nunique()
-    table = frame.groupby(["day_type", "hour_of_day"], as_index=False)["rentals"].sum()
-    table["rentals_per_day"] = table["rentals"] / table["day_type"].map(days)
-    write_csv(table, layout.table("overview_hourly_rentals"))
-    return table
-
-
 def render_figures(config: Config) -> None:
     layout = DataLayout(config.paths)
-    hourly_overview(layout, hourly_overview_table(config, layout))
-
-    h1 = read_json(layout.metrics("h1_station_types"))
-    model_selection(layout, pd.read_csv(layout.table("h1_model_selection")), h1["chosen_k"])
     type_profiles(layout, pd.read_csv(layout.table("h1_type_profiles")))
     stations = read_parquet(layout.stations)
     used = stations[stations["used_in_2023"]]
     type_map_small_multiples(layout, read_parquet(layout.station_types), used)
-
-    commute_effects(layout, read_json(layout.metrics("h2_commute")))
-    rain_effects(
-        layout, pd.read_csv(layout.table("h3_rain_breakdown")), read_json(layout.metrics("h3_rain"))
-    )
-    lorenz(
-        layout,
-        pd.read_csv(layout.table("h4_lorenz")),
-        pd.read_csv(layout.table("h4_distance_bands")),
-        read_json(layout.metrics("h4_corridors")),
-        config.corridors.top_pair_fraction,
-    )
-    corridor_map(
-        layout,
-        pd.read_csv(layout.table("h4_top_corridors")),
-        used,
-        min(100, config.visualization.corridor_map_top_n),
-    )
+    rain_effect(layout, read_json(layout.metrics("h3_rain")))
+    concentration(layout, read_json(layout.metrics("h4_corridors")))
+    corridors = pd.read_csv(layout.table("h4_top_corridors"))
+    corridor_map(layout, corridors, used, config.corridors.corridor_map_top_n)
     logger.info("Figures written to %s", layout.paths.figures)

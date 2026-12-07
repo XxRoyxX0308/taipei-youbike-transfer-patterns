@@ -11,7 +11,6 @@ The jobs (see :mod:`youbike_patterns.analysis.mapreduce`):
 * ``hourly_rentals``: key ``rent_hour`` -> rentals
 * ``station_hour``: key ``(station_id, hour)`` -> ``(departures, arrivals)``
 * ``od_pairs``: key ``(split, day_type, period, origin_id, dest_id)`` -> trips
-* ``daily_destinations``: key ``(rent date, period, dest_id)`` -> trips
 """
 
 from __future__ import annotations
@@ -46,16 +45,10 @@ def map_od_pair(trip: Any) -> Iterator[tuple[tuple[str, str, str, str, str], int
         yield (trip.split, trip.day_type, trip.period, trip.origin_id, trip.dest_id), 1
 
 
-def map_daily_destination(trip: Any) -> Iterator[tuple[tuple[Any, str, str], int]]:
-    if trip.dest_id is not None:
-        yield (trip.rent_hour.date(), trip.period, trip.dest_id), 1
-
-
 JOBS: dict[str, Mapper] = {
     "hourly_rentals": map_hourly_rental,
     "station_hour": map_station_hour,
     "od_pairs": map_od_pair,
-    "daily_destinations": map_daily_destination,
 }
 
 
