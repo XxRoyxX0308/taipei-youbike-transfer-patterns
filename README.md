@@ -166,6 +166,23 @@ pytest -m "not spark"     # skip Spark
 ruff check src tests && ruff format --check src tests
 ```
 
+### Independent audit
+
+`audit/` holds an independent audit of the pipeline: repo map, findings, plan and
+metrics against null models. `tests/audit/` recomputes every reported number from
+`data/raw/` without importing `youbike_patterns`:
+
+```bash
+pip install -r audit/env/requirements-lock.txt   # exact environment of the audit (adds statsmodels)
+pip install -e . --no-deps
+ybp collect                                       # the audit needs data/raw/
+pytest -m audit                                   # reads cached results in audit/recomputed/
+python tests/audit/recompute/r_data.py            # recompute one area from raw (also r_cluster, r_rain, r_corridors, r_spark)
+```
+
+Known defects are strict `xfail` tests named after their finding id in
+`audit/02_findings.md`. Plain `pytest` skips the audit tests.
+
 See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Team

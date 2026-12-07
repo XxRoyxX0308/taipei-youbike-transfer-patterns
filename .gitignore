@@ -42,3 +42,6 @@ derby.log
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Demo outputs (rebuilt by demo/*.py) ---
+demo/out/

@@ -1,0 +1,25 @@
+2026-12-06 04:53:38 | INFO    | youbike_patterns.collect.runner | Collecting stations
+2026-12-06 04:53:38 | INFO    | youbike_patterns.collect.context | Downloading https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json -> raw/stations/youbike2_taipei.json
+2026-12-06 04:53:40 | WARNING | youbike_patterns.collect.manifest | Content of raw/stations/youbike2_taipei.json changed since 2026-12-05T09:45:53Z
+2026-12-06 04:53:41 | INFO    | youbike_patterns.collect.stations | Fetched 1633 New Taipei stations
+2026-12-06 04:53:41 | WARNING | youbike_patterns.collect.manifest | Content of raw/stations/youbike2_new_taipei.json changed since 2026-12-05T09:46:22Z
+2026-12-06 04:53:41 | INFO    | youbike_patterns.collect.runner | Collecting weather
+2026-12-06 04:53:41 | INFO    | youbike_patterns.collect.context | Downloading https://codis.cwa.gov.tw/api/station -> raw/weather/cwa_466920_2023-01.json
+2026-12-06 04:53:43 | INFO    | youbike_patterns.collect.context | Downloading https://codis.cwa.gov.tw/api/station -> raw/weather/cwa_466920_2023-02.json
+2026-12-06 04:53:44 | INFO    | youbike_patterns.collect.context | Downloading https://codis.cwa.gov.tw/api/station -> raw/weather/cwa_466920_2023-03.json
+2026-12-06 04:53:45 | INFO    | youbike_patterns.collect.context | Downloading https://codis.cwa.gov.tw/api/station -> raw/weather/cwa_466920_2023-04.json
+2026-12-06 04:53:47 | INFO    | youbike_patterns.collect.context | Downloading https://codis.cwa.gov.tw/api/station -> raw/weather/cwa_466920_2023-05.json
+2026-12-06 04:53:48 | INFO    | youbike_patterns.collect.context | Downloading https://codis.cwa.gov.tw/api/station -> raw/weather/cwa_466920_2023-06.json
+2026-12-06 04:53:49 | INFO    | youbike_patterns.collect.context | Downloading https://codis.cwa.gov.tw/api/station -> raw/weather/cwa_466920_2023-07.json
+2026-12-06 04:53:51 | INFO    | youbike_patterns.collect.context | Downloading https://codis.cwa.gov.tw/api/station -> raw/weather/cwa_466920_2023-08.json
+2026-12-06 04:53:52 | INFO    | youbike_patterns.collect.context | Downloading https://codis.cwa.gov.tw/api/station -> raw/weather/cwa_466920_2023-09.json
+2026-12-06 04:53:54 | INFO    | youbike_patterns.collect.context | Downloading https://codis.cwa.gov.tw/api/station -> raw/weather/cwa_466920_2023-10.json
+2026-12-06 04:53:55 | INFO    | youbike_patterns.collect.context | Downloading https://codis.cwa.gov.tw/api/station -> raw/weather/cwa_466920_2023-11.json
+2026-12-06 04:53:56 | INFO    | youbike_patterns.collect.context | Downloading https://codis.cwa.gov.tw/api/station -> raw/weather/cwa_466920_2023-12.json
+2026-12-06 04:53:58 | INFO    | youbike_patterns.collect.runner | Collecting calendar
+2026-12-06 04:53:58 | INFO    | youbike_patterns.collect.context | Downloading https://www.dgpa.gov.tw/FileConversion?filename=dgpa/files/202407/dd89fe8c-25f5-4035-a31e-7c14b44a74d7.csv&nfix=&name=112%e5%b9%b4%e4%b8%ad%e8%8f%af%e6%b0%91%e5%9c%8b%e6%94%bf%e5%ba%9c%e8%a1%8c%e6%94%bf%e6%a9%9f%e9%97%9c%e8%be%a6%e5%85%ac%e6%97%a5%e6%9b%86%e8%a1%a8.csv -> raw/calendar/dgpa_office_calendar_2023.csv
+2026-12-06 04:53:58 | INFO    | youbike_patterns | `collect` finished in 20.4 s
+
+real	0m20.933s
+user	0m0.030s
+sys	0m0.000s

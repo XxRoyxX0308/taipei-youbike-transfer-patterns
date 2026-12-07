@@ -1,0 +1,685 @@
+{
+ "note": "audit agent C; independent recomputation from data/raw; association only",
+ "variants": {
+  "spec_names_dedup_noDurationFilter": {
+   "learn": {
+    "pairs": 204642,
+    "trips": 4082660,
+    "gini": 0.8741943055301019,
+    "top_shares": {
+     "0.001": 0.21102589978102512,
+     "0.01": 0.5359797289022353,
+     "0.05": 0.7598151695218314,
+     "0.1": 0.8420113357467925,
+     "0.2": 0.9089647435740424
+    }
+   },
+   "validate": {
+    "pairs": 128310,
+    "trips": 1505829,
+    "gini": 0.8276280930328281,
+    "top_shares": {
+     "0.001": 0.15346098394970478,
+     "0.01": 0.4538470171579907,
+     "0.05": 0.6942202600693704,
+     "0.1": 0.7886625905066246,
+     "0.2": 0.8704500975874419
+    }
+   },
+   "test": {
+    "pairs": 135044,
+    "trips": 1524898,
+    "gini": 0.8231135933076027,
+    "top_shares": {
+     "0.001": 0.15235051787070347,
+     "0.01": 0.4492392278040892,
+     "0.05": 0.6885129366029727,
+     "0.1": 0.7833914137207866,
+     "0.2": 0.8664133601067088
+    }
+   },
+   "full_year": {
+    "pairs": 268271,
+    "trips": 7113387,
+    "gini": 0.8915256330408118,
+    "top_shares": {
+     "0.001": 0.23295569325835921,
+     "0.01": 0.5642684701394708,
+     "0.05": 0.7838382756343778,
+     "0.1": 0.8620371701975444,
+     "0.2": 0.9237277544438395
+    }
+   }
+  },
+  "names_dedup_pipelineDurationFilters": {
+   "learn": {
+    "pairs": 204576,
+    "trips": 4081893,
+    "gini": 0.8741957126284341,
+    "top_shares": {
+     "0.001": 0.21104546346511288,
+     "0.01": 0.5359476595785337,
+     "0.05": 0.7598021310210729,
+     "0.1": 0.8420056576691256,
+     "0.2": 0.9089640517279606
+    }
+   },
+   "validate": {
+    "pairs": 128273,
+    "trips": 1505536,
+    "gini": 0.8276292195177622,
+    "top_shares": {
+     "0.001": 0.15347690124978744,
+     "0.01": 0.4537639750892705,
+     "0.05": 0.6942118952984186,
+     "0.1": 0.7886633066230233,
+     "0.2": 0.8704521180496514
+    }
+   },
+   "test": {
+    "pairs": 135003,
+    "trips": 1524616,
+    "gini": 0.8231119374860971,
+    "top_shares": {
+     "0.001": 0.1523636115585826,
+     "0.01": 0.44927444025249635,
+     "0.05": 0.6885032034295849,
+     "0.1": 0.7833834880389554,
+     "0.2": 0.866410952003652
+    }
+   },
+   "full_year": {
+    "pairs": 268184,
+    "trips": 7112045,
+    "gini": 0.8915264317369906,
+    "top_shares": {
+     "0.001": 0.23297813779299764,
+     "0.01": 0.5642496637746246,
+     "0.05": 0.7838340449195695,
+     "0.1": 0.8620316659976139,
+     "0.2": 0.9237258763126499
+    }
+   }
+  },
+  "names_noDedup_pipelineDurationFilters": {
+   "learn": {
+    "pairs": 204576,
+    "trips": 4093091,
+    "gini": 0.8744142356045805,
+    "top_shares": {
+     "0.001": 0.21212599475555272,
+     "0.01": 0.5367703772039273,
+     "0.05": 0.7602139800947499,
+     "0.1": 0.8422583323947599,
+     "0.2": 0.9091136747265086
+    }
+   },
+   "validate": {
+    "pairs": 128273,
+    "trips": 1508270,
+    "gini": 0.8278032510809381,
+    "top_shares": {
+     "0.001": 0.15399762641967288,
+     "0.01": 0.45424691865514794,
+     "0.05": 0.6944863983239076,
+     "0.1": 0.7888408574061674,
+     "0.2": 0.870573571044972
+    }
+   },
+   "test": {
+    "pairs": 135003,
+    "trips": 1527183,
+    "gini": 0.823270188427012,
+    "top_shares": {
+     "0.001": 0.15286380217694934,
+     "0.01": 0.4497430890731497,
+     "0.05": 0.6887642148976252,
+     "0.1": 0.7835563910808332,
+     "0.2": 0.8665163245007311
+    }
+   },
+   "full_year": {
+    "pairs": 268184,
+    "trips": 7128544,
+    "gini": 0.8916734930032407,
+    "top_shares": {
+     "0.001": 0.23383807408637725,
+     "0.01": 0.5648581253058128,
+     "0.05": 0.7841204318862309,
+     "0.1": 0.862208187253947,
+     "0.2": 0.9238221718207813
+    }
+   }
+  },
+  "exactkey_both_ends_matched_noDedup_pipelineFilters": {
+   "learn": {
+    "pairs": 195399,
+    "trips": 3967473,
+    "gini": 0.8752158395367411,
+    "top_shares": {
+     "0.001": 0.21065600194380654,
+     "0.01": 0.5361846192778124,
+     "0.05": 0.7609599359592365,
+     "0.1": 0.8431402053649767,
+     "0.2": 0.9099744346086287
+    }
+   },
+   "validate": {
+    "pairs": 122960,
+    "trips": 1463147,
+    "gini": 0.8288648979562768,
+    "top_shares": {
+     "0.001": 0.15244196242756197,
+     "0.01": 0.4539455023999639,
+     "0.05": 0.6953648539757112,
+     "0.1": 0.7899855585255617,
+     "0.2": 0.8716444759139034
+    }
+   },
+   "test": {
+    "pairs": 129356,
+    "trips": 1481568,
+    "gini": 0.8243441223706335,
+    "top_shares": {
+     "0.001": 0.15174193827080498,
+     "0.01": 0.44933543381066543,
+     "0.05": 0.689580903475237,
+     "0.1": 0.784611303699864,
+     "0.2": 0.8675713838311843
+    }
+   }
+  }
+ },
+ "exact_key_station_match": {
+  "distinct_names": 2300,
+  "names_matched_exact_key": 2254,
+  "trip_ends_matched_share": 0.9847008880936,
+  "trips_both_ends_matched_share": 0.9702733268407007
+ },
+ "null_independent": {
+  "learn": {
+   "stations": 2155,
+   "trips": 4082660,
+   "possible_cells": 4641870,
+   "null_pairs_mean": 729696.7,
+   "null_gini_mean": 0.655669281754527,
+   "null_top10pct_of_null_nonempty_mean": 0.5651525843445204,
+   "null_top10pct_range": [
+    0.5648229340674952,
+    0.5655658320800655
+   ],
+   "observed_top10pct": 0.8420113357467925,
+   "K_equal_10pct_of_observed_pairs": 20465,
+   "null_topK_share_mean": 0.3189980674364262,
+   "null_topK_share_max": 0.31940205650237835,
+   "note": "independent null is the easy null (ignores distance); the like-for-like figure is null_topK_share_* (same NUMBER of top cells as the observed top 10%)"
+  },
+  "validate": {
+   "stations": 2015,
+   "trips": 1505829,
+   "possible_cells": 4058210,
+   "null_pairs_mean": 470875.7,
+   "null_gini_mean": 0.547573310616665,
+   "null_top10pct_of_null_nonempty_mean": 0.4741687801204518,
+   "null_top10pct_range": [
+    0.4735013072533468,
+    0.4745990414582267
+   ],
+   "observed_top10pct": 0.7886625905066246,
+   "K_equal_10pct_of_observed_pairs": 12831,
+   "null_topK_share_mean": 0.24869377598651637,
+   "null_topK_share_max": 0.24923879138999183,
+   "note": "independent null is the easy null (ignores distance); the like-for-like figure is null_topK_share_* (same NUMBER of top cells as the observed top 10%)"
+  },
+  "test": {
+   "stations": 2039,
+   "trips": 1524898,
+   "possible_cells": 4155482,
+   "null_pairs_mean": 482273.3,
+   "null_gini_mean": 0.5438867217741054,
+   "null_top10pct_of_null_nonempty_mean": 0.4707667332503552,
+   "null_top10pct_range": [
+    0.4699396287489393,
+    0.47153645686465584
+   ],
+   "observed_top10pct": 0.7833914137207866,
+   "K_equal_10pct_of_observed_pairs": 13505,
+   "null_topK_share_mean": 0.24999114694884508,
+   "null_topK_share_max": 0.25071250667257744,
+   "note": "independent null is the easy null (ignores distance); the like-for-like figure is null_topK_share_* (same NUMBER of top cells as the observed top 10%)"
+  }
+ },
+ "lift": {
+  "test": {
+   "top20_filtered_median_km": 0.520528134308291,
+   "trip_weighted_median_km_sample": 0.7135715691542264,
+   "distance_note": "filtered top-lift pairs are mostly short hops (MRT exit to a nearby school/park; median km in top20_filtered_median_km vs trip-weighted median in trip_weighted_median_km_sample); the independent null ignores distance, so these lifts mostly reflect short distances, not a corridor effect beyond distance",
+   "top20_unfiltered": [
+    {
+     "origin": "敦南山林",
+     "dest": "博嘉運動公園",
+     "observed": 6,
+     "expected": 0.0001,
+     "lift": 45708.2042,
+     "km": 0.2529
+    },
+    {
+     "origin": "葫蘆國小",
+     "dest": "頭前國中",
+     "observed": 1,
+     "expected": 0.0,
+     "lift": 42322.4113,
+     "km": 5.7852
+    },
+    {
+     "origin": "樟新街8巷",
+     "dest": "寶橋路29巷",
+     "observed": 1,
+     "expected": 0.0,
+     "lift": 39066.8412,
+     "km": 1.1359
+    },
+    {
+     "origin": "和興路26巷口",
+     "dest": "景新立體停車場",
+     "observed": 1,
+     "expected": 0.0,
+     "lift": 31094.0165,
+     "km": 3.2885
+    },
+    {
+     "origin": "中正高中",
+     "dest": "清水高中",
+     "observed": 1,
+     "expected": 0.0,
+     "lift": 30472.1362,
+     "km": 14.5783
+    },
+    {
+     "origin": "吳興街394巷口",
+     "dest": "溪尾街196巷/仁美街口",
+     "observed": 1,
+     "expected": 0.0001,
+     "lift": 19286.1621,
+     "km": 10.2712
+    },
+    {
+     "origin": "建國北路高架橋下停車場G區",
+     "dest": "重陽國小",
+     "observed": 1,
+     "expected": 0.0001,
+     "lift": 18580.5708,
+     "km": 5.2831
+    },
+    {
+     "origin": "老泉街籃球場",
+     "dest": "寶橋路78巷",
+     "observed": 1,
+     "expected": 0.0001,
+     "lift": 17313.7137,
+     "km": 1.1141
+    },
+    {
+     "origin": "文德二號公園(南側)",
+     "dest": "板橋重慶公園",
+     "observed": 1,
+     "expected": 0.0001,
+     "lift": 16928.9645,
+     "km": 14.7454
+    },
+    {
+     "origin": "華江污水廠",
+     "dest": "大明街20巷19弄口",
+     "observed": 1,
+     "expected": 0.0001,
+     "lift": 15870.9042,
+     "km": 5.0539
+    },
+    {
+     "origin": "長沙公園",
+     "dest": "金城路三段156號前",
+     "observed": 1,
+     "expected": 0.0001,
+     "lift": 15870.9042,
+     "km": 6.8969
+    },
+    {
+     "origin": "威剛科技總部",
+     "dest": "民權瑞光路口",
+     "observed": 1,
+     "expected": 0.0001,
+     "lift": 15707.2867,
+     "km": 1.8819
+    },
+    {
+     "origin": "政大水岸電梯",
+     "dest": "中和青年社會住宅",
+     "observed": 2,
+     "expected": 0.0001,
+     "lift": 15389.9678,
+     "km": 5.387
+    },
+    {
+     "origin": "民福簡易綠地",
+     "dest": "仁愛廣場",
+     "observed": 1,
+     "expected": 0.0001,
+     "lift": 15389.9678,
+     "km": 7.9108
+    },
+    {
+     "origin": "後港公園",
+     "dest": "三重五常公園",
+     "observed": 1,
+     "expected": 0.0001,
+     "lift": 14650.0655,
+     "km": 9.1893
+    },
+    {
+     "origin": "老泉街籃球場",
+     "dest": "台灣科技總部",
+     "observed": 3,
+     "expected": 0.0002,
+     "lift": 12985.2853,
+     "km": 0.9812
+    },
+    {
+     "origin": "樟新街8巷",
+     "dest": "新店高中(中央路)",
+     "observed": 2,
+     "expected": 0.0002,
+     "lift": 12696.7234,
+     "km": 2.3687
+    },
+    {
+     "origin": "華江污水廠",
+     "dest": "縣民漢生東路口(西北側)",
+     "observed": 3,
+     "expected": 0.0002,
+     "lift": 12420.7077,
+     "km": 3.445
+    },
+    {
+     "origin": "華中疏散門",
+     "dest": "仁愛路40巷口",
+     "observed": 1,
+     "expected": 0.0001,
+     "lift": 11903.1782,
+     "km": 1.9341
+    },
+    {
+     "origin": "師大水源路口",
+     "dest": "土城國中",
+     "observed": 1,
+     "expected": 0.0001,
+     "lift": 11285.9764,
+     "km": 11.3401
+    }
+   ],
+   "top20_unfiltered_median_observed": 1.0,
+   "top20_unfiltered_max_observed": 6,
+   "top20_unfiltered_median_expected": 6.333655081813407e-05,
+   "top20_filtered_expected_ge5_observed_ge30": [
+    {
+     "origin": "吳興公車總站",
+     "dest": "泰和公園",
+     "observed": 1447,
+     "expected": 5.099,
+     "lift": 283.7817,
+     "km": 0.5237
+    },
+    {
+     "origin": "捷運大直站(1號出口)",
+     "dest": "通北街65巷口",
+     "observed": 1244,
+     "expected": 5.1759,
+     "lift": 240.3464,
+     "km": 0.758
+    },
+    {
+     "origin": "捷運關渡站(1號出口)",
+     "dest": "關渡自然公園",
+     "observed": 1804,
+     "expected": 8.7053,
+     "lift": 207.2307,
+     "km": 0.6049
+    },
+    {
+     "origin": "捷運關渡站(1號出口)",
+     "dest": "關渡醫院",
+     "observed": 1555,
+     "expected": 7.9278,
+     "lift": 196.1456,
+     "km": 0.4128
+    },
+    {
+     "origin": "捷運萬隆站(2號出口)",
+     "dest": "萬有3號公園",
+     "observed": 1319,
+     "expected": 7.0238,
+     "lift": 187.7905,
+     "km": 0.4502
+    },
+    {
+     "origin": "捷運南京三民站(2號出口)",
+     "dest": "中崙高中",
+     "observed": 1136,
+     "expected": 6.0989,
+     "lift": 186.2629,
+     "km": 0.3483
+    },
+    {
+     "origin": "捷運劍南路站(1號出口)",
+     "dest": "文湖國小",
+     "observed": 1623,
+     "expected": 9.0748,
+     "lift": 178.8477,
+     "km": 0.6085
+    },
+    {
+     "origin": "捷運中正紀念堂站(2號出口)",
+     "dest": "泉州寧波西街口",
+     "observed": 1365,
+     "expected": 7.9941,
+     "lift": 170.7501,
+     "km": 0.5266
+    },
+    {
+     "origin": "捷運松江南京站(4號出口)",
+     "dest": "伊通長安路口",
+     "observed": 1259,
+     "expected": 7.523,
+     "lift": 167.3539,
+     "km": 0.3562
+    },
+    {
+     "origin": "捷運奇岩站(三合街)",
+     "dest": "清江國小",
+     "observed": 4260,
+     "expected": 25.5264,
+     "lift": 166.8861,
+     "km": 0.5896
+    },
+    {
+     "origin": "捷運內湖站(1號出口)",
+     "dest": "碧山公園",
+     "observed": 1301,
+     "expected": 8.3632,
+     "lift": 155.5617,
+     "km": 0.4871
+    },
+    {
+     "origin": "捷運忠孝新生站(4號出口)",
+     "dest": "八德市場",
+     "observed": 1074,
+     "expected": 6.9087,
+     "lift": 155.456,
+     "km": 0.4243
+    },
+    {
+     "origin": "捷運忠孝新生站(4號出口)",
+     "dest": "台北科技大學億光大樓",
+     "observed": 1369,
+     "expected": 8.8387,
+     "lift": 154.8876,
+     "km": 0.5174
+    },
+    {
+     "origin": "捷運信義安和站(2號出口)",
+     "dest": "立人國小",
+     "observed": 793,
+     "expected": 5.1206,
+     "lift": 154.8637,
+     "km": 0.3678
+    },
+    {
+     "origin": "捷運國父紀念館站(1號出口)",
+     "dest": "光復南路22巷口",
+     "observed": 956,
+     "expected": 6.6497,
+     "lift": 143.7656,
+     "km": 0.5547
+    },
+    {
+     "origin": "捷運關渡站(1號出口)",
+     "dest": "關渡宮",
+     "observed": 896,
+     "expected": 6.2898,
+     "lift": 142.4526,
+     "km": 0.8471
+    },
+    {
+     "origin": "捷運明德站(3號出口)",
+     "dest": "榮華二明德路口",
+     "observed": 732,
+     "expected": 5.2056,
+     "lift": 140.6182,
+     "km": 0.5756
+    },
+    {
+     "origin": "捷運昆陽站(1號出口)",
+     "dest": "忠孝東路六段278巷口",
+     "observed": 702,
+     "expected": 5.0135,
+     "lift": 140.0229,
+     "km": 0.3517
+    },
+    {
+     "origin": "捷運景美站(2號出口)",
+     "dest": "景華街128巷口",
+     "observed": 1109,
+     "expected": 8.0613,
+     "lift": 137.5701,
+     "km": 0.6369
+    },
+    {
+     "origin": "捷運中山站(5號出口)",
+     "dest": "南京太原路口",
+     "observed": 1133,
+     "expected": 8.2424,
+     "lift": 137.4597,
+     "km": 0.3121
+    }
+   ],
+   "top20_filtered_min_observed": 702,
+   "pairs_passing_filter": 2812
+  }
+ },
+ "null_gravity": {
+  "scope": "test split; pairs with both ends matched to station-list coordinates by exact name key",
+  "pairs": 129397,
+  "trips": 1479329,
+  "pairs_dropped_no_coords_share": 0.04181600071087943,
+  "trips_dropped_no_coords_share": 0.029883310227962756,
+  "learn_fit_sweeps": 156,
+  "learn_fit_error": 9.95802076983722e-07,
+  "test_fit_sweeps": 138,
+  "test_fit_error": 9.94385268599887e-07,
+  "observed_mean_trip_km": 0.9877409580130454,
+  "gravity_mean_trip_km": 0.9922736680723735,
+  "observed_top10pct": 0.7844421355898519,
+  "null_pairs_mean": 146219.7,
+  "null_top10pct_of_null_nonempty_mean": 0.7450290300534904,
+  "K_equal_10pct_of_observed_pairs": 12940,
+  "null_topK_share_mean": 0.724714346842386,
+  "null_topK_share_max": 0.7253957706500718,
+  "spec": "doubly constrained, 0.1 km bands to 5 km + open band, deterrence fitted on learn, held fixed on test; 20 multinomial samples"
+ },
+ "null_independent_pipeline_like_test": {
+  "stations": 2037,
+  "trips": 1527183,
+  "possible_cells": 4147332,
+  "null_pairs_mean": 482195.2,
+  "null_gini_mean": 0.5443636293595051,
+  "null_top10pct_of_null_nonempty_mean": 0.47127122289863105,
+  "null_top10pct_range": [
+   0.47080015950937115,
+   0.47206654343323623
+  ],
+  "observed_top10pct": 0.7835563910808332,
+  "K_equal_10pct_of_observed_pairs": 13501,
+  "null_topK_share_mean": 0.2504707687290914,
+  "null_topK_share_max": 0.25093521863457097,
+  "note": "independent null is the easy null (ignores distance); the like-for-like figure is null_topK_share_* (same NUMBER of top cells as the observed top 10%)"
+ },
+ "stability": {
+  "learn_vs_test_top100_jaccard": 0.6666666666666666,
+  "learn_vs_validate_top100_jaccard": 0.7241379310344828,
+  "rank100_count_learn": 3492,
+  "ties_at_rank100_learn": 1,
+  "rank100_count_test": 1133,
+  "ties_at_rank100_test": 1
+ },
+ "top10_full_year": [
+  {
+   "origin": "捷運劍潭站(2號出口)",
+   "dest": "百齡國小",
+   "trips": 25982
+  },
+  {
+   "origin": "捷運劍南路站(2號出口)",
+   "dest": "樂群二敬業四路口",
+   "trips": 24380
+  },
+  {
+   "origin": "捷運台北101/世貿站(2號出口)",
+   "dest": "臺北醫學大學",
+   "trips": 22034
+  },
+  {
+   "origin": "捷運奇岩站(三合街)",
+   "dest": "清江國小",
+   "trips": 21722
+  },
+  {
+   "origin": "捷運公館站(2號出口)",
+   "dest": "臺灣科技大學側門",
+   "trips": 20475
+  },
+  {
+   "origin": "捷運大安森林公園站(5號出口)",
+   "dest": "臺北市立圖書館(總館)",
+   "trips": 17232
+  },
+  {
+   "origin": "捷運象山站(2號出口)",
+   "dest": "象山公園",
+   "trips": 17154
+  },
+  {
+   "origin": "捷運古亭站(5號出口)",
+   "dest": "臺灣師範大學(圖書館)",
+   "trips": 16412
+  },
+  {
+   "origin": "捷運芝山站(2號出口)_1",
+   "dest": "蘭雅公園",
+   "trips": 16089
+  },
+  {
+   "origin": "捷運公館站(2號出口)",
+   "dest": "臺灣科技大學後門",
+   "trips": 15682
+  }
+ ]
+}

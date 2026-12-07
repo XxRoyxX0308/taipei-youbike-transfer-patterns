@@ -1,0 +1,10 @@
+# Audit scripts are throwaway recomputations, kept for traceability. They follow the
+# project's lint rules except the purely stylistic ones below, so `ruff check src tests`
+# in CI stays green without rewriting the audit code.
+extend = "../../pyproject.toml"
+
+[lint]
+extend-ignore = [
+    "E501", "E702", "E731", "N803", "N806", "PD008", "PD011", "PD101",
+    "B007", "B905", "PTH123", "RUF001", "RUF046", "SIM300",
+]

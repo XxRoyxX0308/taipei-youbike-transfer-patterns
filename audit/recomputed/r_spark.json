@@ -1,0 +1,319 @@
+{
+  "input": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\run1\\processed",
+  "versions": {
+    "pyspark": "4.3.0",
+    "pandas": "2.3.3",
+    "pyarrow": "26.0.1",
+    "python": "3.12.10",
+    "java": "openjdk version \"25.0.2\" 2026-01-20 LTS\nOpenJDK Runtime Environment Temurin-25.0.2+10 (build 25.0.2+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.2+10 (build 25.0.2+10-LTS, mixed mode, sharing)",
+    "os": "win32"
+  },
+  "pipeline_rdd_timing": {
+    "log": "audit\\logs\\step2_analyze_run1.log",
+    "stamps": {
+      "MapReduce": "2026-12-06 04:56:49",
+      "hourly_rentals": "2026-12-06 05:28:44",
+      "station_hour": "2026-12-06 05:28:55",
+      "od_pairs": "2026-12-06 05:28:57",
+      "daily_destinations": "2026-12-06 05:28:59"
+    },
+    "psutil_spill_warnings": 1576,
+    "rdd_job_s": 1915.0,
+    "rdd_job_plus_writes_s": 1930.0
+  },
+  "pandas_meta": {
+    "trips": 7386834,
+    "null_origin": 30736,
+    "null_dest": 98288,
+    "null_rent_hour": 0,
+    "null_return_hour": 0,
+    "null_split_daytype_period": 0,
+    "load_s": 1.6,
+    "total_s": 13.1
+  },
+  "pandas_hour_fill": {
+    "grid_hours": 8760,
+    "hours_with_rentals": 7759,
+    "zero_filled_hours": 1001,
+    "rent_hours_outside_grid": 0,
+    "rentals_outside_grid": 0
+  },
+  "spark_version": "4.3.0",
+  "df_meta": {
+    "trips": 7386834,
+    "reader": "pyarrow fallback (Py4JJavaError)",
+    "load_and_cache_s": 12.9,
+    "per_aggregate_s": {
+      "hourly_rentals": 9.8,
+      "station_hour": 13.7,
+      "od_pairs": 12.0,
+      "daily_destinations": 6.8
+    },
+    "total_s": 55.5
+  },
+  "df_hour_fill": {
+    "grid_hours": 8760,
+    "hours_with_rentals": 7759,
+    "zero_filled_hours": 1001,
+    "rent_hours_outside_grid": 0,
+    "rentals_outside_grid": 0
+  },
+  "mini_rdd": {
+    "month": "2023-01",
+    "reader": "pyarrow fallback (Py4JJavaError)",
+    "rdd_ok": true,
+    "rdd_error": null,
+    "rdd_s": 21.8,
+    "python_worker_crash": false,
+    "df_s": 2.0,
+    "pandas_s": 0.4,
+    "trips_in_month": 590654,
+    "df_vs_pandas": {
+      "rows_a": 33405,
+      "rows_b": 33405,
+      "mismatched_keys": 0
+    },
+    "rdd_vs_df": {
+      "rows_a": 33405,
+      "rows_b": 33405,
+      "mismatched_keys": 0
+    },
+    "rdd_vs_pandas": {
+      "rows_a": 33405,
+      "rows_b": 33405,
+      "mismatched_keys": 0
+    }
+  },
+  "comparisons": {
+    "hourly_rentals": {
+      "rdd_vs_df": {
+        "rows_a": 8760,
+        "rows_b": 8760,
+        "dup_keys_a": 0,
+        "dup_keys_b": 0,
+        "null_keys_a": 0,
+        "null_keys_b": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "value_mismatch": 0,
+        "mismatched_keys": 0,
+        "sums_a": {
+          "rentals": 7386834
+        },
+        "sums_b": {
+          "rentals": 7386834
+        }
+      },
+      "rdd_vs_pandas": {
+        "rows_a": 8760,
+        "rows_b": 8760,
+        "dup_keys_a": 0,
+        "dup_keys_b": 0,
+        "null_keys_a": 0,
+        "null_keys_b": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "value_mismatch": 0,
+        "mismatched_keys": 0,
+        "sums_a": {
+          "rentals": 7386834
+        },
+        "sums_b": {
+          "rentals": 7386834
+        }
+      },
+      "df_vs_pandas": {
+        "rows_a": 8760,
+        "rows_b": 8760,
+        "dup_keys_a": 0,
+        "dup_keys_b": 0,
+        "null_keys_a": 0,
+        "null_keys_b": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "value_mismatch": 0,
+        "mismatched_keys": 0,
+        "sums_a": {
+          "rentals": 7386834
+        },
+        "sums_b": {
+          "rentals": 7386834
+        }
+      }
+    },
+    "station_hour": {
+      "rdd_vs_df": {
+        "rows_a": 4620909,
+        "rows_b": 4620909,
+        "dup_keys_a": 0,
+        "dup_keys_b": 0,
+        "null_keys_a": 0,
+        "null_keys_b": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "value_mismatch": 0,
+        "mismatched_keys": 0,
+        "sums_a": {
+          "departures": 7356098,
+          "arrivals": 7288546
+        },
+        "sums_b": {
+          "departures": 7356098,
+          "arrivals": 7288546
+        }
+      },
+      "rdd_vs_pandas": {
+        "rows_a": 4620909,
+        "rows_b": 4620909,
+        "dup_keys_a": 0,
+        "dup_keys_b": 0,
+        "null_keys_a": 0,
+        "null_keys_b": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "value_mismatch": 0,
+        "mismatched_keys": 0,
+        "sums_a": {
+          "departures": 7356098,
+          "arrivals": 7288546
+        },
+        "sums_b": {
+          "departures": 7356098,
+          "arrivals": 7288546
+        }
+      },
+      "df_vs_pandas": {
+        "rows_a": 4620909,
+        "rows_b": 4620909,
+        "dup_keys_a": 0,
+        "dup_keys_b": 0,
+        "null_keys_a": 0,
+        "null_keys_b": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "value_mismatch": 0,
+        "mismatched_keys": 0,
+        "sums_a": {
+          "departures": 7356098,
+          "arrivals": 7288546
+        },
+        "sums_b": {
+          "departures": 7356098,
+          "arrivals": 7288546
+        }
+      }
+    },
+    "od_pairs": {
+      "rdd_vs_df": {
+        "rows_a": 938862,
+        "rows_b": 938862,
+        "dup_keys_a": 0,
+        "dup_keys_b": 0,
+        "null_keys_a": 0,
+        "null_keys_b": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "value_mismatch": 0,
+        "mismatched_keys": 0,
+        "sums_a": {
+          "trips": 7259451
+        },
+        "sums_b": {
+          "trips": 7259451
+        }
+      },
+      "rdd_vs_pandas": {
+        "rows_a": 938862,
+        "rows_b": 938862,
+        "dup_keys_a": 0,
+        "dup_keys_b": 0,
+        "null_keys_a": 0,
+        "null_keys_b": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "value_mismatch": 0,
+        "mismatched_keys": 0,
+        "sums_a": {
+          "trips": 7259451
+        },
+        "sums_b": {
+          "trips": 7259451
+        }
+      },
+      "df_vs_pandas": {
+        "rows_a": 938862,
+        "rows_b": 938862,
+        "dup_keys_a": 0,
+        "dup_keys_b": 0,
+        "null_keys_a": 0,
+        "null_keys_b": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "value_mismatch": 0,
+        "mismatched_keys": 0,
+        "sums_a": {
+          "trips": 7259451
+        },
+        "sums_b": {
+          "trips": 7259451
+        }
+      }
+    },
+    "daily_destinations": {
+      "rdd_vs_df": {
+        "rows_a": 1151679,
+        "rows_b": 1151679,
+        "dup_keys_a": 0,
+        "dup_keys_b": 0,
+        "null_keys_a": 0,
+        "null_keys_b": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "value_mismatch": 0,
+        "mismatched_keys": 0,
+        "sums_a": {
+          "trips": 7288546
+        },
+        "sums_b": {
+          "trips": 7288546
+        }
+      },
+      "rdd_vs_pandas": {
+        "rows_a": 1151679,
+        "rows_b": 1151679,
+        "dup_keys_a": 0,
+        "dup_keys_b": 0,
+        "null_keys_a": 0,
+        "null_keys_b": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "value_mismatch": 0,
+        "mismatched_keys": 0,
+        "sums_a": {
+          "trips": 7288546
+        },
+        "sums_b": {
+          "trips": 7288546
+        }
+      },
+      "df_vs_pandas": {
+        "rows_a": 1151679,
+        "rows_b": 1151679,
+        "dup_keys_a": 0,
+        "dup_keys_b": 0,
+        "null_keys_a": 0,
+        "null_keys_b": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "value_mismatch": 0,
+        "mismatched_keys": 0,
+        "sums_a": {
+          "trips": 7288546
+        },
+        "sums_b": {
+          "trips": 7288546
+        }
+      }
+    }
+  }
+}
