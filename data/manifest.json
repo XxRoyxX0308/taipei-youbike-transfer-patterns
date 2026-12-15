@@ -12,6 +12,4086 @@
       "catalogue_url": "https://data.gov.tw/dataset/14718",
       "request": {}
     },
+    "raw/rain_gauges/466910_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:23:37Z",
+      "sha256": "87c6d2dafbb84d36057a937fde7d71149b613cbcaa12edab5bef9324d20d411f",
+      "size_bytes": 1160540,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466910",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466910_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:23:39Z",
+      "sha256": "5cb3d9ec72e87c773472ee1a1137132c6e3eebc0782253cfeef51161fe91712f",
+      "size_bytes": 1049371,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466910",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466910_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:23:42Z",
+      "sha256": "4b9e5cfdfef4ecb866e719ddae405db1dbeb01ca76e1297445f4fe810814d8b7",
+      "size_bytes": 1159897,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466910",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466910_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:23:44Z",
+      "sha256": "114dfdf0cff234c29c47a704013935ccc1cbc6cda49fbcebc860e340225711ce",
+      "size_bytes": 1122746,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466910",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466910_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:23:47Z",
+      "sha256": "63ec5bcb740d28421c08fd2297bea078e43ff074a1a1fb86590b355ecd418e51",
+      "size_bytes": 1160516,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466910",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466910_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:23:50Z",
+      "sha256": "441177dd82f60e182c07da29afda858ca827f82545e865ebba5ff6a322f05396",
+      "size_bytes": 1122989,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466910",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466910_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:23:52Z",
+      "sha256": "fbda6a0a1424e0c3812a3ba335bd6e92608bd695c4b52c311185f4e245019525",
+      "size_bytes": 1160480,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466910",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466910_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:23:53Z",
+      "sha256": "a4af16335d7c879e3d188892c25e47d400c6b6f66ab741f8e10d12ac6ded7424",
+      "size_bytes": 1160433,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466910",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466910_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:23:56Z",
+      "sha256": "a8c100792baba9bca76de109d96b057c677f5711a1d123b4c68e8b4838d2d56f",
+      "size_bytes": 1122998,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466910",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466910_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:23:58Z",
+      "sha256": "f856c13539a2303cc9f07e14c18dbe5bfdc78d55e8f00e431ceabd166e8b9ed5",
+      "size_bytes": 1160667,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466910",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466910_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:00Z",
+      "sha256": "b61247811dfe38190661c05abfa7ca93528f5f782c7d8e96cc8e9de6e323dde9",
+      "size_bytes": 1122641,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466910",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466910_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:02Z",
+      "sha256": "60ec97f9b84583129004ea95b8cb17fa3547a9647de0ba979ceb2683484ec9cb",
+      "size_bytes": 1160590,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466910",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466920_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:04Z",
+      "sha256": "e92fb7b39eae89b870aa416409fafc78c08f94d5cc6ac3de4a894c71e3dedae6",
+      "size_bytes": 1159842,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466920",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466920_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:07Z",
+      "sha256": "84676bf37988a4090e04b219934eeab4843b059a8680399232ec7004dc6fd915",
+      "size_bytes": 1048872,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466920",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466920_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:09Z",
+      "sha256": "5f73f3ae1666a4a5f49c543c1340f63cb206e40344acfdd986fa52cabaa9d8df",
+      "size_bytes": 1159787,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466920",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466920_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:11Z",
+      "sha256": "afd3366358d305f24e2077a5a3008c30053e0b91ef93d43716915b3e12ca8190",
+      "size_bytes": 1122857,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466920",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466920_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:13Z",
+      "sha256": "141322e115dd9ee9535384df9ff7e2207aa47b7ee7a44a99e17de075cb12c691",
+      "size_bytes": 1160532,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466920",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466920_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:14Z",
+      "sha256": "bf1ef632f74f65f82bc1fa06dd76646a2512feef6ec57cc1fc8ecef76824ff29",
+      "size_bytes": 1123491,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466920",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466920_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:17Z",
+      "sha256": "0e7132b3b37a862dce8138ab83b1b2bbd610a692ef96d1204f7046a1fb91d79b",
+      "size_bytes": 1160790,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466920",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466920_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:19Z",
+      "sha256": "0ff8585302b293e963784136d69a5fad8f6af37ed3a69cd9a7941d1f32bed61b",
+      "size_bytes": 1160749,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466920",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466920_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:21Z",
+      "sha256": "9c2884329961f71476121a7fdbef95f6e2dab9865bb172cebe695f90b3ab12cf",
+      "size_bytes": 1122480,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466920",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466920_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:23Z",
+      "sha256": "e14f2f5c0186e46dcd8b66e3a7daa26e4daaacfa4bf3b6bac00d279fb6aca774",
+      "size_bytes": 1159877,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466920",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466920_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:25Z",
+      "sha256": "6ae2083d35ca855d78bcc6c9285b961aff777fa3e35d8eb2e2dcd925b124ab33",
+      "size_bytes": 1122401,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466920",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466920_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:27Z",
+      "sha256": "50316cdf6361f0896d4552fa7ff207eb213b9cf22ae027c80814d4cc5b9706bd",
+      "size_bytes": 1160094,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466920",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466930_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:29Z",
+      "sha256": "9fd6a38a0e68f63e6b72917134830e5086910bd1782696aec7a43248feb47af5",
+      "size_bytes": 1159128,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466930",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466930_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:31Z",
+      "sha256": "3bee76dc6346d5ede3ab77f172ff0cf0dea38a92d52fcd678a143b608cde4c2f",
+      "size_bytes": 1048714,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466930",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466930_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:33Z",
+      "sha256": "41da113db58ec812fef7a3282f90c05c5ed2c8128b1c061c7c18b1c614596d69",
+      "size_bytes": 1159249,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466930",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466930_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:35Z",
+      "sha256": "aa2db18200ce4fdc1de3217d327a621b14e269af9c7bd1fc5f5603fec49ce482",
+      "size_bytes": 1122467,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466930",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466930_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:38Z",
+      "sha256": "d3d91c96ffbabd238a8f79195561bf4dffa143d3c745348f7a04f916af28bf00",
+      "size_bytes": 1160083,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466930",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466930_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:40Z",
+      "sha256": "cd66b5f1c4166f69eda87f0d66d1874476fc7dd657bf3fa405d1b5d974f78127",
+      "size_bytes": 1123024,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466930",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466930_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:43Z",
+      "sha256": "0dbaa7fbd5d036db6e21a9e5ac50a0aa6f62167cf5e597acbdbad2ea089f41c6",
+      "size_bytes": 1160913,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466930",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466930_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:45Z",
+      "sha256": "392076438fb350bf071707e56523dc24c52c920439eeab3ebf41f305d8fa3530",
+      "size_bytes": 1160276,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466930",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466930_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:47Z",
+      "sha256": "04feb455b40461050a9960e7fec11f2befa585043eff2fca681e1efb95fae7aa",
+      "size_bytes": 1121803,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466930",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466930_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:49Z",
+      "sha256": "737a3abf2bec5c6e24a4047e64f67d020388c4bb93827b6d060ecb3c937c45fa",
+      "size_bytes": 1159546,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466930",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466930_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:52Z",
+      "sha256": "7454255cf999bef3a663a340fe465bbe79c345ef7bc6ee8fb6ad7dced47c9280",
+      "size_bytes": 1121660,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466930",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/466930_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:55Z",
+      "sha256": "c4a713013108c93adb9cf34f250a443baaa70e0cdb7e407bcd74bd10526af423",
+      "size_bytes": 1159136,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "466930",
+        "stn_type": "cwb",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A770_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:57Z",
+      "sha256": "4c4d34f4165696cbe0f57630cf7e991d4174461b08ab5d553807ecf3e940ef0c",
+      "size_bytes": 773211,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A770",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A770_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:24:59Z",
+      "sha256": "e0d806f662baccb4d2d2daf84e62e7e39fcf3723641bdda70dc17d0afec50ab2",
+      "size_bytes": 698404,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A770",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A770_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:01Z",
+      "sha256": "b37e0372818094591aedd0a313e76558ba74a543134c4cc415513b6bef124019",
+      "size_bytes": 773283,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A770",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A770_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:03Z",
+      "sha256": "52ea4c3dda75e6e881d0f389ab8e46adfa922a9eccf75c42c79681ac7ba98a6a",
+      "size_bytes": 748405,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A770",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A770_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:05Z",
+      "sha256": "22133e54a6d92eea121739c154f27d4106f0ec5c616b40e18ad114bd81309f39",
+      "size_bytes": 773364,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A770",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A770_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:07Z",
+      "sha256": "7b100946132213500d1ae65990fbabf5726dc626925da00deaca41986c38880a",
+      "size_bytes": 748503,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A770",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A770_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:10Z",
+      "sha256": "b682c855415ae08e079bc23cda6a3fea785185988900099c3b448649bd146777",
+      "size_bytes": 773484,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A770",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A770_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:11Z",
+      "sha256": "dfb277e8cde51c62f81c1570812e005fbaee8242ba0e0ad923830c4bb8413231",
+      "size_bytes": 773256,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A770",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A770_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:14Z",
+      "sha256": "fa0cd46ace4393b8d28ec45aa96d40cab7865ee0413d3e511ebcd19cba5535a4",
+      "size_bytes": 748298,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A770",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A770_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:16Z",
+      "sha256": "5c5db0bfcfb98feb44b4fe055012788330283f0ba56b70e1814a48419449d693",
+      "size_bytes": 773302,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A770",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A770_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:18Z",
+      "sha256": "2494b130c845505dbf6a54dd19aade22c872bd66e2953bfa74aa87452ccd3223",
+      "size_bytes": 748338,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A770",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A770_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:20Z",
+      "sha256": "7314de855e8cb1f55856b7ec0629d35efe0555c7c0e5dab8186aa6fb190ce13a",
+      "size_bytes": 773247,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A770",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A980_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:21Z",
+      "sha256": "890ea9fc5d2be5e538d87ecee232240462bcd50220ea13d647b47e55a3449b93",
+      "size_bytes": 773090,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A980",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A980_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:24Z",
+      "sha256": "48ddf000a5407b1f99a916a3d065a231a873498aa2a2aa29a6777ba5367eedd4",
+      "size_bytes": 698329,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A980",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A980_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:26Z",
+      "sha256": "fba1d551e8ff9a372ab5f9680949cc7fb2305aac42ed83b13f3a0216bbd17ef6",
+      "size_bytes": 772931,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A980",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A980_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:27Z",
+      "sha256": "c2e2f5c4d152eaa1e1f4001a20fdc60481207948b7e5063d05a05b3a639de0d1",
+      "size_bytes": 748019,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A980",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A980_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:29Z",
+      "sha256": "242b1125bfb159aeebb7a77c117bd8c40e2e82f668c94bf1ec5a7105c02402f8",
+      "size_bytes": 772842,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A980",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A980_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:31Z",
+      "sha256": "29b748e12b4bd482054b4fa3bf108b1593eb6d36eb50cbd3238ea3262a3af28e",
+      "size_bytes": 747726,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A980",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A980_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:33Z",
+      "sha256": "7afc7dd99dada633213d2eab5fc2d4f5b9cbe6a7cff3454417f47e7a37a44f16",
+      "size_bytes": 772783,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A980",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A980_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:35Z",
+      "sha256": "cfc5563087efdf158e9c9be13d42c2ada210307233584868533a080d5ac3d13d",
+      "size_bytes": 772659,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A980",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A980_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:37Z",
+      "sha256": "b10b71770584e82a0078f79d23d4834a3fb482a2ab5bfabf5521c68cb029c111",
+      "size_bytes": 747976,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A980",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A980_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:40Z",
+      "sha256": "fc8de3232e3b5766b46fb17a42e53aba102a404807b989eb0582d42f2da0c94b",
+      "size_bytes": 773110,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A980",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A980_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:42Z",
+      "sha256": "14895f840d329a6f2773ca48d537b2a85f1ab598e3bdc772abd0dce9df1c6a02",
+      "size_bytes": 747894,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A980",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A980_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:44Z",
+      "sha256": "cb79181d7cc93c2db547945d102e562f3a609b27a1a6c6cfb4a16baac5d137f8",
+      "size_bytes": 772729,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A980",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9C0_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:46Z",
+      "sha256": "42711e1495960bc826ccf86efda262f37b1ed4ce782fcec79c2050c1ee36bf52",
+      "size_bytes": 773388,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9C0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9C0_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:47Z",
+      "sha256": "afeff8596487571e3d0a5a8f30bed29733ff8ef27626e07cbd7f1bd8d1e96bfa",
+      "size_bytes": 698752,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9C0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9C0_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:50Z",
+      "sha256": "b90b7aa56e86b91f10aab8510ca15cf4e378bbe6131e536f18e8ba6a4fb7575b",
+      "size_bytes": 773554,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9C0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9C0_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:52Z",
+      "sha256": "665960eefd680ebefb4824aed7dbbc110c3c51e0459c02ba655e12bfc16010fb",
+      "size_bytes": 748473,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9C0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9C0_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:54Z",
+      "sha256": "94e69d2e7896cdb4beebf1ccaf47f84c888fe7c2a57bb626c5093fec092b4e82",
+      "size_bytes": 773440,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9C0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9C0_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:56Z",
+      "sha256": "e8a921372cb21c020124987172d1d5fafc8ac28235e55cf9abe32a058c575703",
+      "size_bytes": 748347,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9C0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9C0_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:25:58Z",
+      "sha256": "1af781d4749a10a032367f6271f7ca60605742e23622ce6f0b8ed2f1c4206673",
+      "size_bytes": 773407,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9C0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9C0_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:00Z",
+      "sha256": "74bb900d016d4114db2a0bdb15ee30ba4d22eb8739b4b55c49e7d241fdc90d15",
+      "size_bytes": 773296,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9C0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9C0_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:02Z",
+      "sha256": "d87557c0fa04edcb308d70c2de8fa3c9c2d77a591d8ada3668d15fd4d660b56b",
+      "size_bytes": 748521,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9C0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9C0_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:04Z",
+      "sha256": "52a6e5b007c63f31012a81da2e6eeaa6b8c36f334eb113ad3c6c1112e728fa30",
+      "size_bytes": 773524,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9C0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9C0_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:06Z",
+      "sha256": "a67f4d43f2e97e3ceb9324550b9bb6372408b1409495f835695d94ab03b73024",
+      "size_bytes": 748494,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9C0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9C0_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:08Z",
+      "sha256": "1adf046865e07bbf15b0bad1a3b4f54e69ceba25f6cbb7f6ebf5e75f7a46c8bf",
+      "size_bytes": 773544,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9C0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9F0_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:10Z",
+      "sha256": "2cb93489c9eaac6e723b781de5cad7925c88aaed7bf31cf24785f2cce41bcbd9",
+      "size_bytes": 774977,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9F0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9F0_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:12Z",
+      "sha256": "a91f00feea46a5c0d5682778da55705ac76ef409814ff713a5c46d79a35e735b",
+      "size_bytes": 700207,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9F0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9F0_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:14Z",
+      "sha256": "6b73094dc3352ba26513267e69d29dd4ddb6569b9ca3fe2bba4e29e93fc87992",
+      "size_bytes": 775280,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9F0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9F0_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:16Z",
+      "sha256": "ebed3e16c1c41c3c356fd5a28de375a80ada7dae00fa91d52062c604e0a1a17d",
+      "size_bytes": 750143,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9F0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9F0_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:18Z",
+      "sha256": "11bc01593e54670f4b09bd2619cf78126238702336953fc70bfb2fef5ba6336d",
+      "size_bytes": 775030,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9F0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9F0_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:20Z",
+      "sha256": "74398afb3b3437c5498be1169a0ff32dda3423bcfa66664fe74204b4fc53cc94",
+      "size_bytes": 749156,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9F0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9F0_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:22Z",
+      "sha256": "0a59e25d7ecd8e10fce5a592fa6664781effbbede9f662699beda321fc8a21b9",
+      "size_bytes": 775127,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9F0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9F0_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:24Z",
+      "sha256": "9495c8732fe5e6f77b59b7344c6531afd83ec6c0f5d8f3659ea084a6e84a1354",
+      "size_bytes": 775070,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9F0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9F0_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:26Z",
+      "sha256": "5bae14a28412ca5856649aa5a1e94e98f525f0d65a9be2c68e1bea4a45170bf8",
+      "size_bytes": 749259,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9F0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9F0_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:28Z",
+      "sha256": "b67d0b96be600c5f79aea0ae43ec032d57c02cd842ef3d404ec5e886c1cfa453",
+      "size_bytes": 775325,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9F0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9F0_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:30Z",
+      "sha256": "89a37834d2f03cc28db62800a07fe33ff095b1787c539dec8b03b592be558287",
+      "size_bytes": 750167,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9F0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0A9F0_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:32Z",
+      "sha256": "f8a6fbfe87b682d32cb14f5e66db737ac4e72b64230cec235ba63e0f96e7748f",
+      "size_bytes": 775053,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0A9F0",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC40_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:33Z",
+      "sha256": "8eb3fa97720147c1e7ff10998497448446ef0069fa2ff773c4606395b59f68b0",
+      "size_bytes": 774829,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC40_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:35Z",
+      "sha256": "00ac395edef662bccac4b551a2ddc39011869605317d594aff61addb9e62ae34",
+      "size_bytes": 699526,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC40_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:37Z",
+      "sha256": "bd07654dc1686d6a485ab3611462cd4d676c1317d017db94ec6ca96a458ff27a",
+      "size_bytes": 773015,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC40_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:40Z",
+      "sha256": "c84e7df77a4ea79767a6986777d02458003c734d2555527f03fff704e39e6dd9",
+      "size_bytes": 748122,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC40_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:42Z",
+      "sha256": "1c1dbd5499388673854c8664532aed1f1b8f43f03b53c2ace2a74a9417e115ab",
+      "size_bytes": 773295,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC40_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:44Z",
+      "sha256": "9df68eddd15a407a1115b165a8ec5e93bb53a6ece87cc3f604927dfd8b2d8606",
+      "size_bytes": 748442,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC40_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:45Z",
+      "sha256": "58c4dbffb8c9d0d77ae0fc7c3656a6df89139771a1570473e439a1ecc82d04b4",
+      "size_bytes": 773423,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC40_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:48Z",
+      "sha256": "317d21c5771c34505af4e2ac3d541310b64580ac51fe5797dcdc094b96dc90b4",
+      "size_bytes": 773706,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC40_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:50Z",
+      "sha256": "7a2833b3b15bd4d3ae1fab06f2a9009b8723b43ca0b7a73f887a81f07c608071",
+      "size_bytes": 748406,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC40_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:52Z",
+      "sha256": "b2b2f70d2d5cf422aa861fb37eac415e4e1515975b72cefb084d073c01089d43",
+      "size_bytes": 773090,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC40_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:54Z",
+      "sha256": "755db29e505b9868d7e889fc5539fef6ffc0b4e822d3fa95baadac97665d162e",
+      "size_bytes": 748318,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC40_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:56Z",
+      "sha256": "41b171b9d7e5b9ee7862c2e1f8228b2f16721603adcfa5826bff1a85b8137f1c",
+      "size_bytes": 773152,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC70_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:26:58Z",
+      "sha256": "d0073d4f03c846a4fff86cb096cb6aadffda5a7fa5e26cabbc9e18996ed247a9",
+      "size_bytes": 772579,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC70_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:00Z",
+      "sha256": "e0678c4dc153791985b926f928dd68a467bdf547e2dc9bbef20f2d03791a52c4",
+      "size_bytes": 697877,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC70_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:02Z",
+      "sha256": "e3505bc496189ad761a0c3de0d92dcd936489094fdab73a28e80fe40027f3c27",
+      "size_bytes": 772648,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC70_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:04Z",
+      "sha256": "dffc19e6c74c7390e4c2acda043d4a3cae3994ece784054bbfca7b7168ff2340",
+      "size_bytes": 747673,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC70_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:06Z",
+      "sha256": "5611ae70499b3200147cd8d16262f83215c525b942f3b8e5eff88ace9c69a279",
+      "size_bytes": 772347,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC70_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:08Z",
+      "sha256": "396b7ae6ce6860769e4e2873cbe21e282b5edb1d6cd0556218bd87be4c168ec8",
+      "size_bytes": 747372,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC70_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:10Z",
+      "sha256": "bffc2830a2b20cc658d44a3673bc9237a1be6876be63b8a31aebb66b0dae5a29",
+      "size_bytes": 772437,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC70_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:12Z",
+      "sha256": "918aa882eb6a5e443d0e76be9d14dcb73924a3b9d410f73f66704ec181747ac3",
+      "size_bytes": 772370,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC70_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:14Z",
+      "sha256": "98f69668fbef61be2b23e42ebd592ed0d0f58106af067b47c8ec8d105cbf4a0a",
+      "size_bytes": 747501,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC70_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:16Z",
+      "sha256": "99b2ef4d65917ad1b0c16a8cd52edfa803f32de0e44539abe18dfe0a3e514645",
+      "size_bytes": 772624,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC70_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:18Z",
+      "sha256": "cc71336ecc61c519b3a78f2fafb05c8b60f9293e44dbae982fd6ddef37b6e38d",
+      "size_bytes": 747620,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC70_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:20Z",
+      "sha256": "1dba7ba386b761be4eaa925cdcc3bff0b2be9adf74d29ee47ae06a7414b5fa69",
+      "size_bytes": 772490,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC80_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:22Z",
+      "sha256": "16866b5a21d5338a2bdfa655a82d09385babce5a1264918eadbe96469c0d5c8b",
+      "size_bytes": 772182,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC80",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC80_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:24Z",
+      "sha256": "df59846221b14b938f0688ad72779d5c687ef21a738e898af76223f3591a6425",
+      "size_bytes": 697611,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC80",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC80_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:26Z",
+      "sha256": "eb22499f6abffee98104000c210f04d2e35db33dc75b6d0fdc8215f449174d69",
+      "size_bytes": 772239,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC80",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC80_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:28Z",
+      "sha256": "96e13ad73f6cc1ca980273e6a0549f8b8fc2e83077e8f5fd22471b9c569c9078",
+      "size_bytes": 747188,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC80",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC80_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:30Z",
+      "sha256": "d5687f7fef15f86782e0ee618aa62be0ef770e3bfd4409f98ed7d328dc2586cc",
+      "size_bytes": 772241,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC80",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC80_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:32Z",
+      "sha256": "1bcd18fa7a279c3699ff5c7ba4233b96d160bbf5f1714c1d021da084913f2629",
+      "size_bytes": 746838,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC80",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC80_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:34Z",
+      "sha256": "61d658bc16b009a666a0d3ba410ee0234799fdcca74291194fc0dc1eb134789c",
+      "size_bytes": 772076,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC80",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC80_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:36Z",
+      "sha256": "fdb04fb3e7dc78edc68c9da0378dd0c90344f8cef9d9bb392dfef4e4034a9501",
+      "size_bytes": 772011,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC80",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC80_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:38Z",
+      "sha256": "adcac3bb6c1b92f250f0f7300a3ef2536f7ab16c988fa1b3db58d39b57e96912",
+      "size_bytes": 747403,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC80",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC80_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:40Z",
+      "sha256": "942cc31b7055afbc9710ee462df2f61a3061c3e376e56aff2959b98d1206bbc6",
+      "size_bytes": 772383,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC80",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC80_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:42Z",
+      "sha256": "dbf55fd8797456ffc0b7341064a927efaa101a416bfe1fd8eecbe1caaea656f8",
+      "size_bytes": 747447,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC80",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AC80_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:43Z",
+      "sha256": "dc300430c965e9400ea6db7795ce8fbb4106ffe99bd1b91e530b04ed125de9af",
+      "size_bytes": 772107,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AC80",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH10_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:39Z",
+      "sha256": "05b9bd64a5d00e5e4770a71830fca59c753296d5f749df9cb1930f552814e807",
+      "size_bytes": 774343,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH10",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH10_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:41Z",
+      "sha256": "e51a54dff0a6cb7abed9d6e7d77bfa578cb7197e438a752ef1f2b5dc30b7dc24",
+      "size_bytes": 698726,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH10",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH10_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:43Z",
+      "sha256": "b96589822be010eee154dcb12513a8706c4237078613b5fabcaa35f0f609555f",
+      "size_bytes": 773992,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH10",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH10_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:46Z",
+      "sha256": "99257fcc3eaf9e8ca75f30e5359e136506b841d2d9bd80c0de2c7a9a58792fae",
+      "size_bytes": 748908,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH10",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH10_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:49Z",
+      "sha256": "f17de9c6a7b5d205ff9384a17bfe126492858e546aa499f3f24feec56c1cce0b",
+      "size_bytes": 774046,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH10",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH10_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:51Z",
+      "sha256": "aeb0b6f54e34c22bed62c2a1c589613ce6288674939d265c7ad8125257b431c7",
+      "size_bytes": 749422,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH10",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH10_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:53Z",
+      "sha256": "8c274ea102f5e5afcf76edc855ffa2e1126565cdd16f81c963a14ec30c716f86",
+      "size_bytes": 774409,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH10",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH10_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:55Z",
+      "sha256": "a8302e25dc8f158641668e79ccce1709ca306dc64d2a21493e2e548e34568434",
+      "size_bytes": 774156,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH10",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH10_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:57Z",
+      "sha256": "58ec33ab355047d9e1f98e0ffa7ab5655ca78e7baf5a466eefac827b0145a3cb",
+      "size_bytes": 748866,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH10",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH10_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:59Z",
+      "sha256": "d1bb858b3b709c2a352103d0154581d99defc806f0fb67b5abab085e0c915826",
+      "size_bytes": 773572,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH10",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH10_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:02Z",
+      "sha256": "314d29cb4cbdc33927d09e50cef4e725056c04a8f80335c2b0a9d43f1e197ed9",
+      "size_bytes": 748971,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH10",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH10_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:04Z",
+      "sha256": "2aa60369744474dde88565f17f81f50c2ad67f4619e6ebb31ece6803d4fc373f",
+      "size_bytes": 773774,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH10",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH40_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:45Z",
+      "sha256": "52d4332fbda1aac404f75173b1276dc1e76ed1a3ac44e2bcdc6bf36deadfeee7",
+      "size_bytes": 772423,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH40_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:48Z",
+      "sha256": "06666852e1ab25cca86f32fcd64cc0f1bfafcbc555c31c588a9ea1ecaf2d7de5",
+      "size_bytes": 697726,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH40_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:50Z",
+      "sha256": "28a6e97b0eff50ab11a8ef3d0816dafaf58b112edfe76402d9b68f9d00d1eb72",
+      "size_bytes": 772267,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH40_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:52Z",
+      "sha256": "eb41577eb8001caa6f4fa3151c0988552e36077397f2daeeb71126965bf983db",
+      "size_bytes": 747449,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH40_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:54Z",
+      "sha256": "09d8c10d5efa86de956586bfe1f5e32e63bb5d10144971a4bd710ab5cc2740d7",
+      "size_bytes": 772362,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH40_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:56Z",
+      "sha256": "214ea3083495acc061b4a88083a897a81cc45e1c6a6ae6d8a16d0885dbfda804",
+      "size_bytes": 747263,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH40_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:58Z",
+      "sha256": "74dc5f3ec011dbd1547c250ff90fe5abfb160093d6cf847988ec0ab7d12e2e21",
+      "size_bytes": 772730,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH40_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:27:59Z",
+      "sha256": "2d85c4a8313070503be2a4a2e4892ca010103f92cfdacbe8239516acc73b9a61",
+      "size_bytes": 770878,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH40_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:01Z",
+      "sha256": "2b112fcb933715d461a1fce4d450a2e53cf5524518ce826a49e1599597e9ed39",
+      "size_bytes": 747543,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH40_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:03Z",
+      "sha256": "c13b9babf79315476a767b87a03ac4056fb1e2ea5c81ae8b308e15a9427eb4e5",
+      "size_bytes": 772537,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH40_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:05Z",
+      "sha256": "220afeab060c5fda6b5925ac95903be781cd4c8c48bfcb85564522feac4585e1",
+      "size_bytes": 747603,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH40_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:07Z",
+      "sha256": "64285caa2f231c1950b8a9f98f10394f69908edef41f2f0144fab7cb43f43f50",
+      "size_bytes": 772510,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH70_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:09Z",
+      "sha256": "dc8bd77846e88da0fede2c45590dff8b25ba0013bbb97a59dd62ea0eaf3f2188",
+      "size_bytes": 772950,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH70_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:10Z",
+      "sha256": "a07a3b1ec5e3bb3c8455e02d0f4f148a3b7b51aa876507614cb83b4fb6695073",
+      "size_bytes": 698272,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH70_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:12Z",
+      "sha256": "0a2ef88ebdbfc3241023fc2ba0c1a37992ff265de9b80be8f5d80ff949bb9709",
+      "size_bytes": 772969,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH70_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:14Z",
+      "sha256": "7174bfdb55ae62e78c708bcc5c405ec316be4b38a63f6763c779a7b7636122cc",
+      "size_bytes": 748174,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH70_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:15Z",
+      "sha256": "c4689a49cd7e7719ed7849cd4e97891b713509c79e4d6958a72120e346d8527a",
+      "size_bytes": 773193,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH70_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:17Z",
+      "sha256": "f13f782680f7683d9e4e128cff5440c27a4206ee8f18a019f704962be0c42900",
+      "size_bytes": 748549,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH70_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:19Z",
+      "sha256": "b722962fafcaa1827599c8583e3d74238f93ef1081eba7cd06cfd329033f3f90",
+      "size_bytes": 775699,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH70_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:21Z",
+      "sha256": "73a2e1c53014f0d0dcd04861fd584cf3c5fc5212880d12513f6124c470ec072d",
+      "size_bytes": 775776,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH70_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:23Z",
+      "sha256": "7d2f09354a4bd4e9bb037ac1c54fca18e68c48f8eda561731c116e5fbca157fa",
+      "size_bytes": 750068,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH70_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:24Z",
+      "sha256": "2cdf6db18a385f31f7c400bfac5462d4141a97edaea9b05b223e7c18d742a53e",
+      "size_bytes": 774991,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH70_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:26Z",
+      "sha256": "817fd626eb03582be7a740b257374a1abfc3a49b258b4c36841f434c783024e8",
+      "size_bytes": 750059,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AH70_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:28Z",
+      "sha256": "23d263080e21400a50b436ceed87487ffda233976c2aff30ec24d5dc74b24b55",
+      "size_bytes": 775227,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AH70",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI30_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:06Z",
+      "sha256": "e923053e8cb6ab43478967e8a283dda9af0eefca58bb07c4693e4a5cff399267",
+      "size_bytes": 772908,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI30",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI30_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:09Z",
+      "sha256": "83a9e0a0cdf3bf05d73062a396ee40d293cc31ded09a24a05f37b000c235d1e9",
+      "size_bytes": 698186,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI30",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI30_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:11Z",
+      "sha256": "a624bd72b95b281c3e8912627a3988f2eac365146f086b7cb9e885b394c9e470",
+      "size_bytes": 772989,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI30",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI30_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:13Z",
+      "sha256": "903bf500aff34c412cba3b6a171399900e1660e4a075858ae39a80de283be3b5",
+      "size_bytes": 748195,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI30",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI30_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:15Z",
+      "sha256": "8f8505bc387c151a682a22421784e2242186938b4956f0cb6446c876c6f91ac5",
+      "size_bytes": 773120,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI30",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI30_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:16Z",
+      "sha256": "5e23270d8cc77e64dc7a2506781790f9d7f6b4469f0aa30875ef0a5d4feb1613",
+      "size_bytes": 748414,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI30",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI30_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:18Z",
+      "sha256": "bf66f6bfb0eeabe8305cff415ba4a3364397e49a94ae8f57fd80877c17139178",
+      "size_bytes": 773582,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI30",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI30_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:20Z",
+      "sha256": "5690dd166361ac1356f7346dd7016aa301e673260c55fe56a4648c03b110a156",
+      "size_bytes": 773420,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI30",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI30_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:22Z",
+      "sha256": "a4965ef0d7e7edc1e151cef5c3850c5a254fe97f0eae6bbdcb9357298a1566d6",
+      "size_bytes": 748165,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI30",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI30_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:24Z",
+      "sha256": "234e2b353a2855e5d26cc725b5d10a2319c961c4c2718375c7e74a872f6d8a3c",
+      "size_bytes": 772953,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI30",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI30_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:25Z",
+      "sha256": "d83aee82eff5e65cc5ff0485e38f66bf4e4b3a967ae0717d20006822148f6ab8",
+      "size_bytes": 748102,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI30",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI30_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:30:27Z",
+      "sha256": "65d36899a831b97b1a95e3c9540515d53dccece34f78d8a866bdc78d47a4d96a",
+      "size_bytes": 772962,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI30",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI40_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:30Z",
+      "sha256": "d65a2d2d243a2d3cc1caf03307619af468ff9c583a0210d5526a5d93dc404ac7",
+      "size_bytes": 773087,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI40_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:31Z",
+      "sha256": "534f40cdca896b669895560e4c05ffdec464123e9747dd15d3dd54f462c9834c",
+      "size_bytes": 698272,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI40_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:33Z",
+      "sha256": "4bc0c684e5e4411e417f0313eee217099b9abe9b5cc1836eb4a86b2fd202765b",
+      "size_bytes": 773089,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI40_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:35Z",
+      "sha256": "2547bae72e6d09ac0fdcd2535464c2c108a63836bb3e2691ce5f9f0ef7c5b96c",
+      "size_bytes": 748048,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI40_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:37Z",
+      "sha256": "98fea711860fdac25267e20021e4bb95b7176614ea1621bf7ba04cc91a847032",
+      "size_bytes": 773030,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI40_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:39Z",
+      "sha256": "40a2a9be25e0c1ac4c3d5b39d7831b3b941548a396eeeebb74d2e19347ab5a8b",
+      "size_bytes": 748334,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI40_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:41Z",
+      "sha256": "2e8ae9d7941e287d99bc353e2bbabf00c9e7fce3417ece992ad2c253563e608e",
+      "size_bytes": 773248,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI40_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:43Z",
+      "sha256": "f2415a112e711e1090b67af615bd79fe02c948eefe05e19b74659b897bccbef6",
+      "size_bytes": 773262,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI40_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:44Z",
+      "sha256": "054f0cfa714aa6491fbc793d62aae3b751fa7cdd11c08ee6e749dbb12961bcb9",
+      "size_bytes": 748293,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI40_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:46Z",
+      "sha256": "19b5077e070378ba7d8ae2dc92aea6eaceb71bc6a5023a5b1f85d7a75fb5efb5",
+      "size_bytes": 773150,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI40_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:48Z",
+      "sha256": "4425e022f0291d235096d2e8120d9930d3f8e8019c2261a3e350699dbd4e784c",
+      "size_bytes": 748117,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C0AI40_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:50Z",
+      "sha256": "b190411ecdfa147577de6f127f29e7886634e211e3c30fc13c662b9927d06195",
+      "size_bytes": 772912,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C0AI40",
+        "stn_type": "auto_C0",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AC50_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:52Z",
+      "sha256": "5297d46a8fbe231a7857d107b4a156450f9a3e229cef644c932652e83c93736a",
+      "size_bytes": 764980,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AC50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AC50_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:54Z",
+      "sha256": "c963f4a32b11f1e5af5196e9919afddb9a2c7e54d5cf3ececfd3b0c7be6d46d5",
+      "size_bytes": 690954,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AC50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AC50_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:55Z",
+      "sha256": "97dcaa13f13d832b455398398bd559eaaeeea84d84119372ea1fcfce618d5d01",
+      "size_bytes": 764974,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AC50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AC50_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:57Z",
+      "sha256": "ab7b76692751bd96b99cee3c53845d1172a4704ffb643db930b526337eeb2800",
+      "size_bytes": 740326,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AC50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AC50_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:28:59Z",
+      "sha256": "fb0d5ad5646025fb1b8d8a4d7121de2b112b7e4a2789879a172a7d9c924f5ee1",
+      "size_bytes": 765014,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AC50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AC50_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:01Z",
+      "sha256": "b5b730a013ce62aa089c8476cdf873d9c5a0ac5ee1332abfd4411500e9302f63",
+      "size_bytes": 740337,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AC50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AC50_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:03Z",
+      "sha256": "ae802979ef278d875d581dfb27cad0fba02ac8d80d49bd8961643a3cb0b81926",
+      "size_bytes": 764970,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AC50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AC50_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:05Z",
+      "sha256": "44a0bf19e345aad25c57dda5d5708f2c56ec2e8893f1c20b977723e19ef81768",
+      "size_bytes": 765041,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AC50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AC50_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:07Z",
+      "sha256": "458db4ab4222fba580deca6db559a767815c0adf9f6fb963ea7c4e4d6f30baa0",
+      "size_bytes": 740329,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AC50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AC50_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:09Z",
+      "sha256": "329d0951c0e38820772ca11038073dde2466626277530797a3a13b9cb49e97c3",
+      "size_bytes": 765034,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AC50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AC50_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:10Z",
+      "sha256": "247700832dd40f7f9986501071395eed36772238c2b044130feba336e0d5ff14",
+      "size_bytes": 740286,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AC50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AC50_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:12Z",
+      "sha256": "ae82fc24a809f55193f2371d5985e34d8e79bcee343c6a6fd8064417e82917dc",
+      "size_bytes": 764994,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AC50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AI50_2023-01.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:14Z",
+      "sha256": "9085465b496a34fbd994a49a9a0213bf768a8cf4fc314768b809017d513d2d1b",
+      "size_bytes": 765115,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-01-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AI50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-01-01T00:00:00",
+        "end": "2023-01-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AI50_2023-02.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:16Z",
+      "sha256": "8f4d38a7473df7c342177d0de353dfb33b957b502da28dca04b0c6784740ebff",
+      "size_bytes": 691102,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-02-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AI50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-02-01T00:00:00",
+        "end": "2023-02-28T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AI50_2023-03.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:18Z",
+      "sha256": "7e6895783e6c6c1dcb58467fa75ecb0be1ad835f1deed878f96b5686bde38dd7",
+      "size_bytes": 764988,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-03-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AI50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-03-01T00:00:00",
+        "end": "2023-03-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AI50_2023-04.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:21Z",
+      "sha256": "fbdb56b355cde5a1bc03a660a9309aa4995050f0a2d84be3c2f9d2e1c3345e62",
+      "size_bytes": 740350,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-04-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AI50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-04-01T00:00:00",
+        "end": "2023-04-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AI50_2023-05.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:23Z",
+      "sha256": "2f98d1d431e3de16c85ffef13d91c7ee44705357e876f14503e871eb8f4da782",
+      "size_bytes": 765060,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-05-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AI50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-05-01T00:00:00",
+        "end": "2023-05-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AI50_2023-06.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:25Z",
+      "sha256": "880f50f0e3f479343bf2e731d2c666e9b3f139ce0fca66605535cca81ed1edc9",
+      "size_bytes": 740363,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-06-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AI50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-06-01T00:00:00",
+        "end": "2023-06-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AI50_2023-07.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:27Z",
+      "sha256": "c181a5cea09c4bfba14d278a9693a9dc01d29c5a938461af91fbfc8b0aa752da",
+      "size_bytes": 765014,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-07-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AI50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-07-01T00:00:00",
+        "end": "2023-07-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AI50_2023-08.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:28Z",
+      "sha256": "1cb6ed976e4397d233db99c1a0615eaabce8302b566cdc5a136a4785e0cef694",
+      "size_bytes": 765064,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-08-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AI50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-08-01T00:00:00",
+        "end": "2023-08-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AI50_2023-09.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:30Z",
+      "sha256": "5925451b4d18cd7ee1da79bfffb625fcbad342b2122ec1c353ffe56bfd64ba72",
+      "size_bytes": 740387,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-09-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AI50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-09-01T00:00:00",
+        "end": "2023-09-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AI50_2023-10.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:32Z",
+      "sha256": "4958c64e6ea6a440690f215c5e1383a7799556d8780c43c44a572186958ad7bd",
+      "size_bytes": 765133,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-10-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AI50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-10-01T00:00:00",
+        "end": "2023-10-31T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AI50_2023-11.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:34Z",
+      "sha256": "78ffae03448f47f686de822503f3777e5370d16c887cf66a2d29f77d98732644",
+      "size_bytes": 740374,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-11-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AI50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-11-01T00:00:00",
+        "end": "2023-11-30T23:59:59",
+        "item": ""
+      }
+    },
+    "raw/rain_gauges/C1AI50_2023-12.json": {
+      "source": "rain_gauges",
+      "url": "https://codis.cwa.gov.tw/api/station",
+      "retrieved_at": "2026-12-14T16:29:36Z",
+      "sha256": "f2bc93746c8542bc3212b2aba69021e6712fd8b7cf1e3fc23d2f4a8a4ba795d7",
+      "size_bytes": 765186,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://codis.cwa.gov.tw/StationData",
+      "request": {
+        "date": "2023-12-01T00:00:00.000+08:00",
+        "type": "report_date",
+        "stn_ID": "C1AI50",
+        "stn_type": "auto_C1",
+        "more": "",
+        "start": "2023-12-01T00:00:00",
+        "end": "2023-12-31T23:59:59",
+        "item": ""
+      }
+    },
     "raw/stations/youbike2_new_taipei.json": {
       "source": "stations",
       "url": "https://data.ntpc.gov.tw/api/datasets/010e5b15-3823-4b20-b401-b1cf000550c5/json",
@@ -408,6 +4488,28 @@
         "end": "2023-12-31T23:59:59",
         "item": ""
       }
+    },
+    "raw/zoning/detail.zip": {
+      "source": "zoning",
+      "url": "https://data.taipei/api/dataset/3bab0a01-7936-4218-8cb5-f74dfcb43dda/resource/0cb6e68a-87c1-4846-b766-bcde3ebe179c/download",
+      "retrieved_at": "2026-12-14T16:24:53Z",
+      "sha256": "d89e3ab3dcdc60de2b2b83987c0774d87ae3037d53af2adf5a28f47b3a44a21b",
+      "size_bytes": 4187541,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://data.gov.tw/dataset/156197",
+      "request": {}
+    },
+    "raw/zoning/main.zip": {
+      "source": "zoning",
+      "url": "https://data.taipei/api/dataset/3bab0a01-7936-4218-8cb5-f74dfcb43dda/resource/10196e7d-2460-4b8a-b1d2-84001d09d7a4/download",
+      "retrieved_at": "2026-12-14T16:24:51Z",
+      "sha256": "7abe625f329454e1079bc449d3c71f54c7e58eeafecdb71eb2e64f88f3c7f146",
+      "size_bytes": 2008868,
+      "license": "Open Government Data License, version 1.0",
+      "license_url": "https://data.gov.tw/license",
+      "catalogue_url": "https://data.gov.tw/dataset/156197",
+      "request": {}
     }
   }
 }
