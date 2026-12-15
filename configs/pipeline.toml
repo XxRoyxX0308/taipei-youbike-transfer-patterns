@@ -163,8 +163,13 @@ min_test_ari = 0.5
 min_test_persistence = 0.7
 
 [analysis.station_types.name_keywords]
-# Name-based tag used to call an AM-arrival type "campus".
+# Name-based station tags. "campus" names an AM-arrival type (H1); "mrt" is matched on in
+# the H2 v2 MRT-proximity analysis (S1). All five also appear in the H1 type summary.
 campus = ["大學", "學院", "科大", "校區", "高中", "高職", "國中", "國小", "中學", "學生活動中心"]
+mrt = ["捷運"]
+park = ["公園", "綠地", "河濱", "濱江"]
+hospital = ["醫院", "榮總", "醫學中心"]
+market = ["市場", "商圈", "夜市"]
 
 [analysis.rain]
 # H3: each rainy hour is compared with dry hours of the same hour-of-day and day
