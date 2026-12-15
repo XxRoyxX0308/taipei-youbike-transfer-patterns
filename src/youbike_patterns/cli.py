@@ -28,7 +28,7 @@ from youbike_patterns.logging_utils import configure_logging
 
 logger = logging.getLogger("youbike_patterns")
 
-ANALYSIS_TASKS = ("counts", "station-types", "rain", "corridors", "rules")
+ANALYSIS_TASKS = ("counts", "station-types", "landuse", "rain", "rain-local", "corridors", "rules")
 
 
 def _cmd_collect(config: Config, args: argparse.Namespace) -> int:
