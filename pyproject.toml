@@ -37,6 +37,13 @@ dev = [
     "pytest-cov>=5",
     "ruff>=0.6",
 ]
+# Only needed to rebuild the H2 zoning labels (research/h2_landuse/01_ to 03_*.py).
+# Pinned to the versions that produced the committed labels.
+geo = [
+    "geopandas==1.2.1",
+    "pyogrio==0.13.0",
+    "shapely==2.2.0",
+]
 
 [project.scripts]
 ybp = "youbike_patterns.cli:main"
@@ -73,6 +80,7 @@ testpaths = ["tests"]
 addopts = "-ra --strict-markers"
 markers = [
     "spark: tests that start a local Spark session (slower, need Java 17+)",
+    "data: tests that need the real processed data (skipped when it is absent)",
 ]
 filterwarnings = [
     "ignore::DeprecationWarning:pyspark.*",

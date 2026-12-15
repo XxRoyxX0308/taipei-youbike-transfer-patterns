@@ -1,0 +1,1391 @@
+{
+  "hypothesis": "H3 (EXPLORATORY): riding drops in rainy hours, measured at each station's nearest rain gauge.",
+  "plan": {
+    "document": "research/rain_gauges/analysis_plan_nearest_gauge.md",
+    "commit": "8e7d574"
+  },
+  "main_result_not_replaced": "Citywide H3 (reports/metrics/h3_rain.json)",
+  "label": "EXPLORATORY",
+  "version_A_published": {
+    "learn": {
+      "overall": {
+        "rainy_hours": 167,
+        "rainy_days": 50,
+        "mean_rentals_rainy": 603.7125748502993,
+        "mean_rentals_matched_dry": 1436.7057862810293,
+        "change": -0.6410229416318878,
+        "ci_low": -0.6848567552870358,
+        "ci_high": -0.5898478184936516
+      },
+      "placebo_dry_vs_dry": {
+        "hours": 2539,
+        "change": -0.013950490751327866
+      }
+    },
+    "validate": {
+      "overall": {
+        "rainy_hours": 126,
+        "rainy_days": 37,
+        "mean_rentals_rainy": 480.6746031746032,
+        "mean_rentals_matched_dry": 1031.813867766091,
+        "change": -0.7013279346140449,
+        "ci_low": -0.8676866626409531,
+        "ci_high": -0.49438947882632084
+      },
+      "placebo_dry_vs_dry": {
+        "hours": 1322,
+        "change": -0.01402376858676374
+      }
+    },
+    "test": {
+      "overall": {
+        "rainy_hours": 96,
+        "rainy_days": 21,
+        "mean_rentals_rainy": 449.59375,
+        "mean_rentals_matched_dry": 1061.2293450286097,
+        "change": -0.6256752928619038,
+        "ci_low": -0.700070632095837,
+        "ci_high": -0.5277453318896905
+      },
+      "placebo_dry_vs_dry": {
+        "hours": 1166,
+        "change": -0.00734562175758746
+      }
+    }
+  },
+  "weights_jan_jun": {
+    "466920": 0.1665491201781558,
+    "C0A770": 0.090989510841561,
+    "C0A980": 0.00064060269721217,
+    "C0A9C0": 0.004752400187158333,
+    "C0A9F0": 0.06087076006420242,
+    "C0AC70": 0.20638565277391155,
+    "C0AC80": 0.019793770470442607,
+    "C0AH10": 0.10248103245064884,
+    "C0AH70": 0.18253860140605657,
+    "C0AI30": 0.07416113384782132,
+    "C0AI40": 0.0501766750966886,
+    "C1AC50": 0.010641491107017845,
+    "C1AI50": 0.03001924887912296
+  },
+  "versions": {
+    "B": {
+      "learn": {
+        "label": "EXPLORATORY",
+        "pooled_change": -0.6499907985302178,
+        "ci_95": [
+          -0.6939204241200262,
+          -0.5984629371387661
+        ],
+        "rainy_hours_matched": 2171,
+        "rainy_days": 50,
+        "areas_with_rainy_hours": 13,
+        "placebo_dry_vs_dry": {
+          "hours": 33007,
+          "pooled_change": -0.020204914002703356
+        },
+        "per_area_descriptive": {
+          "466920": {
+            "stations": 189,
+            "weight_jan_jun": 0.1665491201781558,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.6865907143660472
+          },
+          "C0A770": {
+            "stations": 87,
+            "weight_jan_jun": 0.090989510841561,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.6106056688884922
+          },
+          "C0A980": {
+            "stations": 4,
+            "weight_jan_jun": 0.00064060269721217,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.3221314322644707
+          },
+          "C0A9C0": {
+            "stations": 29,
+            "weight_jan_jun": 0.004752400187158333,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.5664179894938743
+          },
+          "C0A9F0": {
+            "stations": 137,
+            "weight_jan_jun": 0.06087076006420242,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.6421294715398836
+          },
+          "C0AC70": {
+            "stations": 216,
+            "weight_jan_jun": 0.20638565277391155,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.6523069903469316
+          },
+          "C0AC80": {
+            "stations": 64,
+            "weight_jan_jun": 0.019793770470442607,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.6963781271396855
+          },
+          "C0AH10": {
+            "stations": 105,
+            "weight_jan_jun": 0.10248103245064884,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.5818997957514538
+          },
+          "C0AH70": {
+            "stations": 179,
+            "weight_jan_jun": 0.18253860140605657,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.6621884795468895
+          },
+          "C0AI30": {
+            "stations": 71,
+            "weight_jan_jun": 0.07416113384782132,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.6771724165695668
+          },
+          "C0AI40": {
+            "stations": 52,
+            "weight_jan_jun": 0.0501766750966886,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.6152519487026444
+          },
+          "C1AC50": {
+            "stations": 23,
+            "weight_jan_jun": 0.010641491107017845,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.608158260766584
+          },
+          "C1AI50": {
+            "stations": 66,
+            "weight_jan_jun": 0.03001924887912296,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.6682950127878775
+          }
+        }
+      },
+      "validate": {
+        "label": "EXPLORATORY",
+        "pooled_change": -0.6641361371489558,
+        "ci_95": [
+          -0.8061354213424293,
+          -0.5057118528509681
+        ],
+        "rainy_hours_matched": 1638,
+        "rainy_days": 37,
+        "areas_with_rainy_hours": 13,
+        "placebo_dry_vs_dry": {
+          "hours": 17186,
+          "pooled_change": -0.01820049179481602
+        },
+        "per_area_descriptive": {
+          "466920": {
+            "stations": 189,
+            "weight_jan_jun": 0.1665491201781558,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.7135263162906306
+          },
+          "C0A770": {
+            "stations": 87,
+            "weight_jan_jun": 0.090989510841561,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.6306220088358669
+          },
+          "C0A980": {
+            "stations": 4,
+            "weight_jan_jun": 0.00064060269721217,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.21843053109429972
+          },
+          "C0A9C0": {
+            "stations": 29,
+            "weight_jan_jun": 0.004752400187158333,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.5204599032600365
+          },
+          "C0A9F0": {
+            "stations": 137,
+            "weight_jan_jun": 0.06087076006420242,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.6144826995467012
+          },
+          "C0AC70": {
+            "stations": 216,
+            "weight_jan_jun": 0.20638565277391155,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.6777120723441488
+          },
+          "C0AC80": {
+            "stations": 64,
+            "weight_jan_jun": 0.019793770470442607,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.6583197650543839
+          },
+          "C0AH10": {
+            "stations": 105,
+            "weight_jan_jun": 0.10248103245064884,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.6390715187420746
+          },
+          "C0AH70": {
+            "stations": 179,
+            "weight_jan_jun": 0.18253860140605657,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.6813884936129699
+          },
+          "C0AI30": {
+            "stations": 71,
+            "weight_jan_jun": 0.07416113384782132,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.6597405897654034
+          },
+          "C0AI40": {
+            "stations": 52,
+            "weight_jan_jun": 0.0501766750966886,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.5975108187286104
+          },
+          "C1AC50": {
+            "stations": 23,
+            "weight_jan_jun": 0.010641491107017845,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.5245169962788235
+          },
+          "C1AI50": {
+            "stations": 66,
+            "weight_jan_jun": 0.03001924887912296,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.6176368355583559
+          }
+        }
+      },
+      "test": {
+        "label": "EXPLORATORY",
+        "pooled_change": -0.6320910500438105,
+        "ci_95": [
+          -0.7031906888971138,
+          -0.5367205702222533
+        ],
+        "rainy_hours_matched": 1248,
+        "rainy_days": 21,
+        "areas_with_rainy_hours": 13,
+        "placebo_dry_vs_dry": {
+          "hours": 15158,
+          "pooled_change": -0.015344915563604001
+        },
+        "per_area_descriptive": {
+          "466920": {
+            "stations": 189,
+            "weight_jan_jun": 0.1665491201781558,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.6476615893940936
+          },
+          "C0A770": {
+            "stations": 87,
+            "weight_jan_jun": 0.090989510841561,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.5651402857600262
+          },
+          "C0A980": {
+            "stations": 4,
+            "weight_jan_jun": 0.00064060269721217,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.22332917978401715
+          },
+          "C0A9C0": {
+            "stations": 29,
+            "weight_jan_jun": 0.004752400187158333,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.5280653238476083
+          },
+          "C0A9F0": {
+            "stations": 137,
+            "weight_jan_jun": 0.06087076006420242,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.6273699384907672
+          },
+          "C0AC70": {
+            "stations": 216,
+            "weight_jan_jun": 0.20638565277391155,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.6623776509982439
+          },
+          "C0AC80": {
+            "stations": 64,
+            "weight_jan_jun": 0.019793770470442607,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.695265235854379
+          },
+          "C0AH10": {
+            "stations": 105,
+            "weight_jan_jun": 0.10248103245064884,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.5679261823394541
+          },
+          "C0AH70": {
+            "stations": 179,
+            "weight_jan_jun": 0.18253860140605657,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.6457991297423383
+          },
+          "C0AI30": {
+            "stations": 71,
+            "weight_jan_jun": 0.07416113384782132,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.6242680727498964
+          },
+          "C0AI40": {
+            "stations": 52,
+            "weight_jan_jun": 0.0501766750966886,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.5977482927355069
+          },
+          "C1AC50": {
+            "stations": 23,
+            "weight_jan_jun": 0.010641491107017845,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.5316708960239193
+          },
+          "C1AI50": {
+            "stations": 66,
+            "weight_jan_jun": 0.03001924887912296,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.7099634309835468
+          }
+        }
+      }
+    },
+    "C": {
+      "learn": {
+        "label": "EXPLORATORY",
+        "pooled_change": -0.6548789761662436,
+        "ci_95": [
+          -0.6962439037348239,
+          -0.6096077056709672
+        ],
+        "rainy_hours_matched": 2376,
+        "rainy_days": 85,
+        "areas_with_rainy_hours": 13,
+        "placebo_dry_vs_dry": {
+          "hours": 31864,
+          "pooled_change": -0.019915305940181226
+        },
+        "per_area_descriptive": {
+          "466920": {
+            "stations": 189,
+            "weight_jan_jun": 0.1665491201781558,
+            "rainy_hours_matched": 167,
+            "rainy_days": 50,
+            "effect": -0.6865907143660472
+          },
+          "C0A770": {
+            "stations": 87,
+            "weight_jan_jun": 0.090989510841561,
+            "rainy_hours_matched": 147,
+            "rainy_days": 40,
+            "effect": -0.6735206208068293
+          },
+          "C0A980": {
+            "stations": 4,
+            "weight_jan_jun": 0.00064060269721217,
+            "rainy_hours_matched": 161,
+            "rainy_days": 43,
+            "effect": -0.30245630102871496
+          },
+          "C0A9C0": {
+            "stations": 29,
+            "weight_jan_jun": 0.004752400187158333,
+            "rainy_hours_matched": 149,
+            "rainy_days": 43,
+            "effect": -0.6535146768384468
+          },
+          "C0A9F0": {
+            "stations": 137,
+            "weight_jan_jun": 0.06087076006420242,
+            "rainy_hours_matched": 163,
+            "rainy_days": 44,
+            "effect": -0.6703786650756397
+          },
+          "C0AC70": {
+            "stations": 216,
+            "weight_jan_jun": 0.20638565277391155,
+            "rainy_hours_matched": 207,
+            "rainy_days": 58,
+            "effect": -0.6295430387654384
+          },
+          "C0AC80": {
+            "stations": 64,
+            "weight_jan_jun": 0.019793770470442607,
+            "rainy_hours_matched": 248,
+            "rainy_days": 63,
+            "effect": -0.6640323022638996
+          },
+          "C0AH10": {
+            "stations": 105,
+            "weight_jan_jun": 0.10248103245064884,
+            "rainy_hours_matched": 170,
+            "rainy_days": 56,
+            "effect": -0.5705396414312539
+          },
+          "C0AH70": {
+            "stations": 179,
+            "weight_jan_jun": 0.18253860140605657,
+            "rainy_hours_matched": 187,
+            "rainy_days": 50,
+            "effect": -0.645042724948587
+          },
+          "C0AI30": {
+            "stations": 71,
+            "weight_jan_jun": 0.07416113384782132,
+            "rainy_hours_matched": 142,
+            "rainy_days": 39,
+            "effect": -0.7119135393713172
+          },
+          "C0AI40": {
+            "stations": 52,
+            "weight_jan_jun": 0.0501766750966886,
+            "rainy_hours_matched": 144,
+            "rainy_days": 41,
+            "effect": -0.6968060928649864
+          },
+          "C1AC50": {
+            "stations": 23,
+            "weight_jan_jun": 0.010641491107017845,
+            "rainy_hours_matched": 160,
+            "rainy_days": 43,
+            "effect": -0.6866491534773203
+          },
+          "C1AI50": {
+            "stations": 66,
+            "weight_jan_jun": 0.03001924887912296,
+            "rainy_hours_matched": 331,
+            "rainy_days": 71,
+            "effect": -0.622005641463723
+          }
+        }
+      },
+      "validate": {
+        "label": "EXPLORATORY",
+        "pooled_change": -0.6876874881533763,
+        "ci_95": [
+          -0.8232237372101984,
+          -0.5465742873238577
+        ],
+        "rainy_hours_matched": 1640,
+        "rainy_days": 52,
+        "areas_with_rainy_hours": 13,
+        "placebo_dry_vs_dry": {
+          "hours": 16494,
+          "pooled_change": -0.017640982550013073
+        },
+        "per_area_descriptive": {
+          "466920": {
+            "stations": 189,
+            "weight_jan_jun": 0.1665491201781558,
+            "rainy_hours_matched": 126,
+            "rainy_days": 37,
+            "effect": -0.7135263162906306
+          },
+          "C0A770": {
+            "stations": 87,
+            "weight_jan_jun": 0.090989510841561,
+            "rainy_hours_matched": 117,
+            "rainy_days": 33,
+            "effect": -0.7110732295714093
+          },
+          "C0A980": {
+            "stations": 4,
+            "weight_jan_jun": 0.00064060269721217,
+            "rainy_hours_matched": 104,
+            "rainy_days": 31,
+            "effect": -0.25340817995408593
+          },
+          "C0A9C0": {
+            "stations": 29,
+            "weight_jan_jun": 0.004752400187158333,
+            "rainy_hours_matched": 118,
+            "rainy_days": 30,
+            "effect": -0.5912692881617823
+          },
+          "C0A9F0": {
+            "stations": 137,
+            "weight_jan_jun": 0.06087076006420242,
+            "rainy_hours_matched": 129,
+            "rainy_days": 36,
+            "effect": -0.6637868143179242
+          },
+          "C0AC70": {
+            "stations": 216,
+            "weight_jan_jun": 0.20638565277391155,
+            "rainy_hours_matched": 145,
+            "rainy_days": 38,
+            "effect": -0.687417931132984
+          },
+          "C0AC80": {
+            "stations": 64,
+            "weight_jan_jun": 0.019793770470442607,
+            "rainy_hours_matched": 143,
+            "rainy_days": 35,
+            "effect": -0.6979582440740784
+          },
+          "C0AH10": {
+            "stations": 105,
+            "weight_jan_jun": 0.10248103245064884,
+            "rainy_hours_matched": 137,
+            "rainy_days": 39,
+            "effect": -0.6022912196743819
+          },
+          "C0AH70": {
+            "stations": 179,
+            "weight_jan_jun": 0.18253860140605657,
+            "rainy_hours_matched": 137,
+            "rainy_days": 35,
+            "effect": -0.701831908464352
+          },
+          "C0AI30": {
+            "stations": 71,
+            "weight_jan_jun": 0.07416113384782132,
+            "rainy_hours_matched": 102,
+            "rainy_days": 34,
+            "effect": -0.7079732764399661
+          },
+          "C0AI40": {
+            "stations": 52,
+            "weight_jan_jun": 0.0501766750966886,
+            "rainy_hours_matched": 117,
+            "rainy_days": 34,
+            "effect": -0.6873303228592682
+          },
+          "C1AC50": {
+            "stations": 23,
+            "weight_jan_jun": 0.010641491107017845,
+            "rainy_hours_matched": 101,
+            "rainy_days": 28,
+            "effect": -0.6122954141754612
+          },
+          "C1AI50": {
+            "stations": 66,
+            "weight_jan_jun": 0.03001924887912296,
+            "rainy_hours_matched": 164,
+            "rainy_days": 36,
+            "effect": -0.6669068654594671
+          }
+        }
+      },
+      "test": {
+        "label": "EXPLORATORY",
+        "pooled_change": -0.6401821121076772,
+        "ci_95": [
+          -0.7063075272705037,
+          -0.5524326666162035
+        ],
+        "rainy_hours_matched": 1480,
+        "rainy_days": 47,
+        "areas_with_rainy_hours": 13,
+        "placebo_dry_vs_dry": {
+          "hours": 14505,
+          "pooled_change": -0.012521680819587254
+        },
+        "per_area_descriptive": {
+          "466920": {
+            "stations": 189,
+            "weight_jan_jun": 0.1665491201781558,
+            "rainy_hours_matched": 96,
+            "rainy_days": 21,
+            "effect": -0.6476615893940936
+          },
+          "C0A770": {
+            "stations": 87,
+            "weight_jan_jun": 0.090989510841561,
+            "rainy_hours_matched": 69,
+            "rainy_days": 18,
+            "effect": -0.6521934726603456
+          },
+          "C0A980": {
+            "stations": 4,
+            "weight_jan_jun": 0.00064060269721217,
+            "rainy_hours_matched": 80,
+            "rainy_days": 19,
+            "effect": -0.22423277069831601
+          },
+          "C0A9C0": {
+            "stations": 29,
+            "weight_jan_jun": 0.004752400187158333,
+            "rainy_hours_matched": 80,
+            "rainy_days": 17,
+            "effect": -0.6576226681030067
+          },
+          "C0A9F0": {
+            "stations": 137,
+            "weight_jan_jun": 0.06087076006420242,
+            "rainy_hours_matched": 107,
+            "rainy_days": 27,
+            "effect": -0.627851288512465
+          },
+          "C0AC70": {
+            "stations": 216,
+            "weight_jan_jun": 0.20638565277391155,
+            "rainy_hours_matched": 137,
+            "rainy_days": 34,
+            "effect": -0.639455027742162
+          },
+          "C0AC80": {
+            "stations": 64,
+            "weight_jan_jun": 0.019793770470442607,
+            "rainy_hours_matched": 183,
+            "rainy_days": 38,
+            "effect": -0.6549511710229463
+          },
+          "C0AH10": {
+            "stations": 105,
+            "weight_jan_jun": 0.10248103245064884,
+            "rainy_hours_matched": 112,
+            "rainy_days": 26,
+            "effect": -0.5431470965777205
+          },
+          "C0AH70": {
+            "stations": 179,
+            "weight_jan_jun": 0.18253860140605657,
+            "rainy_hours_matched": 114,
+            "rainy_days": 26,
+            "effect": -0.6332970838927992
+          },
+          "C0AI30": {
+            "stations": 71,
+            "weight_jan_jun": 0.07416113384782132,
+            "rainy_hours_matched": 69,
+            "rainy_days": 18,
+            "effect": -0.680259775501616
+          },
+          "C0AI40": {
+            "stations": 52,
+            "weight_jan_jun": 0.0501766750966886,
+            "rainy_hours_matched": 69,
+            "rainy_days": 16,
+            "effect": -0.7129886907942818
+          },
+          "C1AC50": {
+            "stations": 23,
+            "weight_jan_jun": 0.010641491107017845,
+            "rainy_hours_matched": 84,
+            "rainy_days": 17,
+            "effect": -0.6448281549603021
+          },
+          "C1AI50": {
+            "stations": 66,
+            "weight_jan_jun": 0.03001924887912296,
+            "rainy_hours_matched": 280,
+            "rainy_days": 40,
+            "effect": -0.6743506228440272
+          }
+        }
+      }
+    }
+  },
+  "pre_run_check": {
+    "B": {
+      "466920": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C0A770": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C0A980": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C0A9C0": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C0A9F0": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C0AC70": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C0AC80": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C0AH10": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C0AH70": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C0AI30": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C0AI40": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C1AC50": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C1AI50": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      }
+    },
+    "C": {
+      "466920": {
+        "learn": {
+          "rainy_hours_in_service": 167,
+          "with_3_dry_matches": 167,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 126,
+          "with_3_dry_matches": 126,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 96,
+          "with_3_dry_matches": 96,
+          "lost": 0
+        }
+      },
+      "C0A770": {
+        "learn": {
+          "rainy_hours_in_service": 147,
+          "with_3_dry_matches": 147,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 117,
+          "with_3_dry_matches": 117,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 70,
+          "with_3_dry_matches": 69,
+          "lost": 1
+        }
+      },
+      "C0A980": {
+        "learn": {
+          "rainy_hours_in_service": 161,
+          "with_3_dry_matches": 161,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 104,
+          "with_3_dry_matches": 104,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 80,
+          "with_3_dry_matches": 80,
+          "lost": 0
+        }
+      },
+      "C0A9C0": {
+        "learn": {
+          "rainy_hours_in_service": 149,
+          "with_3_dry_matches": 149,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 118,
+          "with_3_dry_matches": 118,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 80,
+          "with_3_dry_matches": 80,
+          "lost": 0
+        }
+      },
+      "C0A9F0": {
+        "learn": {
+          "rainy_hours_in_service": 171,
+          "with_3_dry_matches": 163,
+          "lost": 8
+        },
+        "validate": {
+          "rainy_hours_in_service": 129,
+          "with_3_dry_matches": 129,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 107,
+          "with_3_dry_matches": 107,
+          "lost": 0
+        }
+      },
+      "C0AC70": {
+        "learn": {
+          "rainy_hours_in_service": 208,
+          "with_3_dry_matches": 207,
+          "lost": 1
+        },
+        "validate": {
+          "rainy_hours_in_service": 145,
+          "with_3_dry_matches": 145,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 141,
+          "with_3_dry_matches": 137,
+          "lost": 4
+        }
+      },
+      "C0AC80": {
+        "learn": {
+          "rainy_hours_in_service": 249,
+          "with_3_dry_matches": 248,
+          "lost": 1
+        },
+        "validate": {
+          "rainy_hours_in_service": 143,
+          "with_3_dry_matches": 143,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 185,
+          "with_3_dry_matches": 183,
+          "lost": 2
+        }
+      },
+      "C0AH10": {
+        "learn": {
+          "rainy_hours_in_service": 173,
+          "with_3_dry_matches": 170,
+          "lost": 3
+        },
+        "validate": {
+          "rainy_hours_in_service": 137,
+          "with_3_dry_matches": 137,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 113,
+          "with_3_dry_matches": 112,
+          "lost": 1
+        }
+      },
+      "C0AH70": {
+        "learn": {
+          "rainy_hours_in_service": 187,
+          "with_3_dry_matches": 187,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 137,
+          "with_3_dry_matches": 137,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 115,
+          "with_3_dry_matches": 114,
+          "lost": 1
+        }
+      },
+      "C0AI30": {
+        "learn": {
+          "rainy_hours_in_service": 142,
+          "with_3_dry_matches": 142,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 102,
+          "with_3_dry_matches": 102,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 69,
+          "with_3_dry_matches": 69,
+          "lost": 0
+        }
+      },
+      "C0AI40": {
+        "learn": {
+          "rainy_hours_in_service": 144,
+          "with_3_dry_matches": 144,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 117,
+          "with_3_dry_matches": 117,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 69,
+          "with_3_dry_matches": 69,
+          "lost": 0
+        }
+      },
+      "C1AC50": {
+        "learn": {
+          "rainy_hours_in_service": 160,
+          "with_3_dry_matches": 160,
+          "lost": 0
+        },
+        "validate": {
+          "rainy_hours_in_service": 101,
+          "with_3_dry_matches": 101,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 84,
+          "with_3_dry_matches": 84,
+          "lost": 0
+        }
+      },
+      "C1AI50": {
+        "learn": {
+          "rainy_hours_in_service": 338,
+          "with_3_dry_matches": 331,
+          "lost": 7
+        },
+        "validate": {
+          "rainy_hours_in_service": 164,
+          "with_3_dry_matches": 164,
+          "lost": 0
+        },
+        "test": {
+          "rainy_hours_in_service": 296,
+          "with_3_dry_matches": 280,
+          "lost": 16
+        }
+      }
+    }
+  },
+  "validate_without_2023_08_03": {
+    "B": {
+      "label": "EXPLORATORY",
+      "pooled_change": -0.5669336081750729,
+      "ci_95": [
+        -0.6342732914677867,
+        -0.4828104954767183
+      ],
+      "rainy_hours_matched": 1534,
+      "rainy_days": 36,
+      "areas_with_rainy_hours": 13,
+      "placebo_dry_vs_dry": {
+        "hours": 17160,
+        "pooled_change": -0.01322169474348176
+      },
+      "per_area_descriptive": {
+        "466920": {
+          "stations": 189,
+          "weight_jan_jun": 0.1665491201781558,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.6234751379306112
+        },
+        "C0A770": {
+          "stations": 87,
+          "weight_jan_jun": 0.090989510841561,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.5334675672004604
+        },
+        "C0A980": {
+          "stations": 4,
+          "weight_jan_jun": 0.00064060269721217,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.2137834723334737
+        },
+        "C0A9C0": {
+          "stations": 29,
+          "weight_jan_jun": 0.004752400187158333,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.4851040175490672
+        },
+        "C0A9F0": {
+          "stations": 137,
+          "weight_jan_jun": 0.06087076006420242,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.5228703389487854
+        },
+        "C0AC70": {
+          "stations": 216,
+          "weight_jan_jun": 0.20638565277391155,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.567183853913523
+        },
+        "C0AC80": {
+          "stations": 64,
+          "weight_jan_jun": 0.019793770470442607,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.6101204376872731
+        },
+        "C0AH10": {
+          "stations": 105,
+          "weight_jan_jun": 0.10248103245064884,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.5327933099491826
+        },
+        "C0AH70": {
+          "stations": 179,
+          "weight_jan_jun": 0.18253860140605657,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.5763778525844809
+        },
+        "C0AI30": {
+          "stations": 71,
+          "weight_jan_jun": 0.07416113384782132,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.5732710898638402
+        },
+        "C0AI40": {
+          "stations": 52,
+          "weight_jan_jun": 0.0501766750966886,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.5138160800702093
+        },
+        "C1AC50": {
+          "stations": 23,
+          "weight_jan_jun": 0.010641491107017845,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.4784860797890169
+        },
+        "C1AI50": {
+          "stations": 66,
+          "weight_jan_jun": 0.03001924887912296,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.5495225796075827
+        }
+      }
+    },
+    "C": {
+      "label": "EXPLORATORY",
+      "pooled_change": -0.5938466728138718,
+      "ci_95": [
+        -0.6445580906805618,
+        -0.5303833087828247
+      ],
+      "rainy_hours_matched": 1514,
+      "rainy_days": 51,
+      "areas_with_rainy_hours": 13,
+      "placebo_dry_vs_dry": {
+        "hours": 16470,
+        "pooled_change": -0.012455731511070265
+      },
+      "per_area_descriptive": {
+        "466920": {
+          "stations": 189,
+          "weight_jan_jun": 0.1665491201781558,
+          "rainy_hours_matched": 118,
+          "rainy_days": 36,
+          "effect": -0.6234751379306112
+        },
+        "C0A770": {
+          "stations": 87,
+          "weight_jan_jun": 0.090989510841561,
+          "rainy_hours_matched": 106,
+          "rainy_days": 32,
+          "effect": -0.5960612910197909
+        },
+        "C0A980": {
+          "stations": 4,
+          "weight_jan_jun": 0.00064060269721217,
+          "rainy_hours_matched": 93,
+          "rainy_days": 30,
+          "effect": -0.25265142813563485
+        },
+        "C0A9C0": {
+          "stations": 29,
+          "weight_jan_jun": 0.004752400187158333,
+          "rainy_hours_matched": 107,
+          "rainy_days": 29,
+          "effect": -0.5506667155853138
+        },
+        "C0A9F0": {
+          "stations": 137,
+          "weight_jan_jun": 0.06087076006420242,
+          "rainy_hours_matched": 119,
+          "rainy_days": 35,
+          "effect": -0.564404333919456
+        },
+        "C0AC70": {
+          "stations": 216,
+          "weight_jan_jun": 0.20638565277391155,
+          "rainy_hours_matched": 136,
+          "rainy_days": 37,
+          "effect": -0.5836881399653526
+        },
+        "C0AC80": {
+          "stations": 64,
+          "weight_jan_jun": 0.019793770470442607,
+          "rainy_hours_matched": 133,
+          "rainy_days": 34,
+          "effect": -0.6528623641687789
+        },
+        "C0AH10": {
+          "stations": 105,
+          "weight_jan_jun": 0.10248103245064884,
+          "rainy_hours_matched": 131,
+          "rainy_days": 38,
+          "effect": -0.5258327673062639
+        },
+        "C0AH70": {
+          "stations": 179,
+          "weight_jan_jun": 0.18253860140605657,
+          "rainy_hours_matched": 128,
+          "rainy_days": 34,
+          "effect": -0.6028061454650099
+        },
+        "C0AI30": {
+          "stations": 71,
+          "weight_jan_jun": 0.07416113384782132,
+          "rainy_hours_matched": 94,
+          "rainy_days": 33,
+          "effect": -0.6188880770362475
+        },
+        "C0AI40": {
+          "stations": 52,
+          "weight_jan_jun": 0.0501766750966886,
+          "rainy_hours_matched": 107,
+          "rainy_days": 33,
+          "effect": -0.6051735016290362
+        },
+        "C1AC50": {
+          "stations": 23,
+          "weight_jan_jun": 0.010641491107017845,
+          "rainy_hours_matched": 90,
+          "rainy_days": 27,
+          "effect": -0.5558899884551611
+        },
+        "C1AI50": {
+          "stations": 66,
+          "weight_jan_jun": 0.03001924887912296,
+          "rainy_hours_matched": 152,
+          "rainy_days": 35,
+          "effect": -0.6020938566146027
+        }
+      }
+    }
+  }
+}

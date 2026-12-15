@@ -5,6 +5,9 @@ Outputs (``data/processed``):
 * ``hours.parquet``     one row per hour: weather, rain flags, day type, split, period
 * ``stations.parquet``  station attributes, name tags, 2023 trip-end volumes
 * ``trips/``            one row per trip with rent-hour context, partitioned by month
+
+Master table v2 adds, from the committed research files (see ``local_context``): the
+zoning label of both ends and the local rain at the origin's nearest gauge.
 """
 
 from __future__ import annotations
@@ -20,6 +23,15 @@ from youbike_patterns.config import Config
 from youbike_patterns.io import read_parquet, write_parquet
 from youbike_patterns.layout import DataLayout
 from youbike_patterns.organize.hours import build_hours
+from youbike_patterns.organize.local_context import (
+    add_local_context,
+    landuse_series,
+    local_rain_table,
+    read_gauge_readings,
+    read_landuse_labels,
+    read_station_gauges,
+    used_gauges,
+)
 from youbike_patterns.organize.stations import build_station_dimension
 
 logger = logging.getLogger(__name__)
@@ -52,6 +64,16 @@ TRIP_COLUMNS = [
     "is_dry",
 ]
 
+# Master table v2: added after the original columns, which stay unchanged.
+LOCAL_CONTEXT_COLUMNS = [
+    "origin_landuse",
+    "dest_landuse",
+    "origin_gauge_id",
+    "rain_local_mm",
+    "is_rainy_local",
+    "is_dry_local",
+]
+
 
 def organize(config: Config) -> None:
     layout = DataLayout(config.paths)
@@ -70,6 +92,15 @@ def organize(config: Config) -> None:
 
     stations = read_parquet(layout.interim_stations)
     context = hours[HOUR_CONTEXT_COLUMNS].rename(columns={"hour_start": "rent_hour"})
+    labels = landuse_series(read_landuse_labels(layout.landuse_labels))
+    gauges = read_station_gauges(layout.station_gauges)
+    local_rain = local_rain_table(
+        read_gauge_readings(layout.gauge_precipitation, hours["hour_start"]),
+        used_gauges(gauges),
+        reference=config.weather_source.station_id,
+        rain_threshold_mm=config.weather.rain_threshold_mm,
+        dry_buffer_hours=config.weather.dry_buffer_hours,
+    )
 
     if layout.trips.exists():
         shutil.rmtree(layout.trips)
@@ -87,6 +118,9 @@ def organize(config: Config) -> None:
         trips = trips[TRIP_COLUMNS].astype(
             {"split": "category", "day_type": "category", "period": "category"}
         )
+        trips = add_local_context(trips, labels, gauges, local_rain)[
+            TRIP_COLUMNS + LOCAL_CONTEXT_COLUMNS
+        ]
         write_parquet(trips, layout.trips_partition(month))
         departures.update(trips["origin_id"].value_counts().to_dict())
         arrivals.update(trips["dest_id"].value_counts().to_dict())

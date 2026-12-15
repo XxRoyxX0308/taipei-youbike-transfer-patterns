@@ -1,0 +1,1272 @@
+{
+  "hypothesis": "H2: Morning riders head to offices and campuses; evening riders to homes.",
+  "version": "v2, pre-registered, zoning labels",
+  "preregistration": {
+    "document": "research/h2_landuse/preregistration_v2_DRAFT.md",
+    "commit": "8e7d574",
+    "label_file": "research/h2_landuse/station_landuse_labels.csv",
+    "label_file_sha256": "f501e59f6f112cec680829a0560fdc5b5236e27693ad37f74d003fd56529ef5f"
+  },
+  "definition": {
+    "trips": "workday trips, both ends matched, Taipei City destination",
+    "am_pm": "rent hours 07-09 (AM) and 17-19 (PM)",
+    "nulls": "volume-matched (2000 draws) and shuffled-label (1000)",
+    "bootstrap": "2000 resamples of whole workdays",
+    "seed": 20261206,
+    "min_effect_points": 2.0
+  },
+  "splits": {
+    "validate": {
+      "primary": {
+        "population_stations": 1296,
+        "strata": 10,
+        "trips": {
+          "am": 259504,
+          "pm": 319148
+        },
+        "workdays": 65,
+        "measures": {
+          "work_school": {
+            "delta": 0.14725710132856018,
+            "stations_in_set": 367,
+            "volume_null": {
+              "p_one_sided": 0.0004997501249375312,
+              "p_holm": 0.0009995002498750624,
+              "mean": 0.00483318983262741,
+              "pct_2_5": -0.030704584491529914,
+              "pct_97_5": 0.041436434029686414
+            },
+            "shuffled_null": {
+              "mean": -0.0003311110585096544,
+              "pct_95": 0.028202239160791457
+            },
+            "bootstrap_ci_95": [
+              0.14362510190698677,
+              0.15091970457187673
+            ],
+            "conditions": {
+              "holm_p_le_0.05": true,
+              "ci_entirely_above_0": true,
+              "effect_ge_2_points": true,
+              "above_shuffled_95th_percentile": true
+            },
+            "passes": true,
+            "contradicted": false
+          },
+          "residential": {
+            "delta": 0.16480735048896716,
+            "stations_in_set": 343,
+            "volume_null": {
+              "p_one_sided": 0.0004997501249375312,
+              "p_holm": 0.0009995002498750624,
+              "mean": 0.005071151806571473,
+              "pct_2_5": -0.026682880077512242,
+              "pct_97_5": 0.03508409766752519
+            },
+            "shuffled_null": {
+              "mean": 4.787517385144013e-05,
+              "pct_95": 0.02860423461356668
+            },
+            "bootstrap_ci_95": [
+              0.16173763815135414,
+              0.16781456210253176
+            ],
+            "conditions": {
+              "holm_p_le_0.05": true,
+              "ci_entirely_above_0": true,
+              "effect_ge_2_points": true,
+              "above_shuffled_95th_percentile": true
+            },
+            "passes": true,
+            "contradicted": false
+          }
+        },
+        "verdict": {
+          "row": 2,
+          "text": "H2 supported (an association, at zoning level)",
+          "halves": [
+            "the work/school half (delta_W)",
+            "the residential half (delta_R)"
+          ]
+        }
+      },
+      "sensitivities": {
+        "radius_200m": {
+          "population_stations": 1296,
+          "strata": 10,
+          "trips": {
+            "am": 259504,
+            "pm": 319148
+          },
+          "workdays": 65,
+          "measures": {
+            "work_school": {
+              "delta": 0.1540316319132609,
+              "stations_in_set": 344,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.0035894490045559934,
+                "pct_2_5": -0.030893474486823308,
+                "pct_97_5": 0.04132933457370372
+              },
+              "shuffled_null": {
+                "mean": -0.0003078777280365851,
+                "pct_95": 0.0287810909032003
+              },
+              "bootstrap_ci_95": [
+                0.15029704116740164,
+                0.1578313295991056
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.17248717707342867,
+              "stations_in_set": 350,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.0023015566084783347,
+                "pct_2_5": -0.030487929559864388,
+                "pct_97_5": 0.03528283587100257
+              },
+              "shuffled_null": {
+                "mean": -0.0004312245760666766,
+                "pct_95": 0.02863390302920038
+              },
+              "bootstrap_ci_95": [
+                0.16913874783052274,
+                0.17583694168663355
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "title": "Radius 200 m (A2)",
+          "pre_specified": true
+        },
+        "radius_300m": {
+          "population_stations": 1296,
+          "strata": 10,
+          "trips": {
+            "am": 259504,
+            "pm": 319148
+          },
+          "workdays": 65,
+          "measures": {
+            "work_school": {
+              "delta": 0.1395005403564035,
+              "stations_in_set": 284,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.0014503814812115987,
+                "pct_2_5": -0.030906481687076746,
+                "pct_97_5": 0.0351691567072366
+              },
+              "shuffled_null": {
+                "mean": -0.00045182927297258366,
+                "pct_95": 0.02722325808803257
+              },
+              "bootstrap_ci_95": [
+                0.13603174052270314,
+                0.1431039812350977
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.14381896111818704,
+              "stations_in_set": 323,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": -0.0005491466331347248,
+                "pct_2_5": -0.03521403869473855,
+                "pct_97_5": 0.03324673671953451
+              },
+              "shuffled_null": {
+                "mean": 5.4004087168386285e-05,
+                "pct_95": 0.02698183560894316
+              },
+              "bootstrap_ci_95": [
+                0.14124171525859563,
+                0.14628430247519597
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "title": "Radius 300 m (A2)",
+          "pre_specified": true
+        },
+        "radius_500m": {
+          "population_stations": 1296,
+          "strata": 10,
+          "trips": {
+            "am": 259504,
+            "pm": 319148
+          },
+          "workdays": 65,
+          "measures": {
+            "work_school": {
+              "delta": 0.1121023114104655,
+              "stations_in_set": 234,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.0010183986061164183,
+                "pct_2_5": -0.030227995846532022,
+                "pct_97_5": 0.0329721211634201
+              },
+              "shuffled_null": {
+                "mean": -0.0005205150048071028,
+                "pct_95": 0.025212570492469544
+              },
+              "bootstrap_ci_95": [
+                0.10892722197628628,
+                0.11547448167443075
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.06540885579408601,
+              "stations_in_set": 240,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": -0.003397732986683633,
+                "pct_2_5": -0.03539566646020851,
+                "pct_97_5": 0.02797238699548315
+              },
+              "shuffled_null": {
+                "mean": -0.00032052967048836536,
+                "pct_95": 0.024990648518564418
+              },
+              "bootstrap_ci_95": [
+                0.0632094103173183,
+                0.06765733776124487
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "title": "Radius 500 m (A2)",
+          "pre_specified": true
+        },
+        "government_as_work": {
+          "population_stations": 1296,
+          "strata": 10,
+          "trips": {
+            "am": 259504,
+            "pm": 319148
+          },
+          "workdays": 65,
+          "measures": {
+            "work_school": {
+              "delta": 0.17281989708366763,
+              "stations_in_set": 422,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.00407268619055884,
+                "pct_2_5": -0.03427609158729639,
+                "pct_97_5": 0.04195601604524415
+              },
+              "shuffled_null": {
+                "mean": -0.0004938580197715101,
+                "pct_95": 0.030137484587495978
+              },
+              "bootstrap_ci_95": [
+                0.16925097724871246,
+                0.17623611736715256
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.16473816426139953,
+              "stations_in_set": 342,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.004626260888985411,
+                "pct_2_5": -0.028282625904597573,
+                "pct_97_5": 0.03484120923296212
+              },
+              "shuffled_null": {
+                "mean": 3.5762584279620645e-05,
+                "pct_95": 0.02858146901536359
+              },
+              "bootstrap_ci_95": [
+                0.16165734582950775,
+                0.16774745958583626
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "title": "Government land as work/school (A8)",
+          "pre_specified": true
+        },
+        "without_ntu_campus": {
+          "population_stations": 1248,
+          "strata": 10,
+          "trips": {
+            "am": 234546,
+            "pm": 310891
+          },
+          "workdays": 65,
+          "measures": {
+            "work_school": {
+              "delta": 0.10263412006542971,
+              "stations_in_set": 319,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.002362100983636179,
+                "pct_2_5": -0.033027523375819615,
+                "pct_97_5": 0.03935643750072369
+              },
+              "shuffled_null": {
+                "mean": -0.0006947588673334291,
+                "pct_95": 0.029432397585238655
+              },
+              "bootstrap_ci_95": [
+                0.0998094518094387,
+                0.1053540287570654
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.1532099873850486,
+              "stations_in_set": 343,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.003628952748205785,
+                "pct_2_5": -0.028439373273799015,
+                "pct_97_5": 0.03510705930591533
+              },
+              "shuffled_null": {
+                "mean": 0.00012204718172963478,
+                "pct_95": 0.03038146656974451
+              },
+              "bootstrap_ci_95": [
+                0.15018861940209355,
+                0.1561533602282974
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "stations_removed": 59,
+          "title": "Without the NTU main campus (A9)",
+          "pre_specified": true
+        },
+        "mrt_proximity_s1": {
+          "population_stations": 1296,
+          "strata": 43,
+          "trips": {
+            "am": 259504,
+            "pm": 319148
+          },
+          "workdays": 65,
+          "measures": {
+            "work_school": {
+              "delta": 0.14725710132856018,
+              "stations_in_set": 367,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.00951568662738164,
+                "pct_2_5": -0.025858756499612764,
+                "pct_97_5": 0.047641893629212236
+              },
+              "shuffled_null": {
+                "mean": -0.0003311110585096544,
+                "pct_95": 0.028202239160791457
+              },
+              "bootstrap_ci_95": [
+                0.14362510190698677,
+                0.15091970457187673
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.16480735048896716,
+              "stations_in_set": 343,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.001569943895711231,
+                "pct_2_5": -0.034163739555354546,
+                "pct_97_5": 0.03604060332738657
+              },
+              "shuffled_null": {
+                "mean": 4.787517385144013e-05,
+                "pct_95": 0.02860423461356668
+              },
+              "bootstrap_ci_95": [
+                0.16173763815135414,
+                0.16781456210253176
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "title": "MRT proximity (v1 S1)",
+          "pre_specified": true
+        },
+        "continuous_shares_s3": {
+          "note": "Point estimate and bootstrap interval only. No null: both nulls draw or shuffle station labels and are not defined for continuous shares (D4).",
+          "population_stations": 1296,
+          "measures": {
+            "work_school": {
+              "delta": 0.11492583772324372,
+              "bootstrap_ci_95": [
+                0.11239208745220894,
+                0.11755444350142302
+              ]
+            },
+            "residential": {
+              "delta": 0.09996570815509076,
+              "bootstrap_ci_95": [
+                0.09813346335061772,
+                0.10169310763701435
+              ]
+            }
+          },
+          "title": "Continuous shares (v1 S3)",
+          "pre_specified": true
+        },
+        "without_industrial": {
+          "population_stations": 1296,
+          "strata": 10,
+          "trips": {
+            "am": 259504,
+            "pm": 319148
+          },
+          "workdays": 65,
+          "measures": {
+            "work_school": {
+              "delta": 0.11895176059357798,
+              "stations_in_set": 287,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.007265650991913235,
+                "pct_2_5": -0.029170577661022497,
+                "pct_97_5": 0.0435327076621087
+              },
+              "shuffled_null": {
+                "mean": -0.000744255593828575,
+                "pct_95": 0.02550193564779721
+              },
+              "bootstrap_ci_95": [
+                0.1152492941516211,
+                0.122625954333676
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.16480735048896716,
+              "stations_in_set": 343,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.005071151806571473,
+                "pct_2_5": -0.026682880077512242,
+                "pct_97_5": 0.03508409766752519
+              },
+              "shuffled_null": {
+                "mean": 4.787517385144013e-05,
+                "pct_95": 0.02860423461356668
+              },
+              "bootstrap_ci_95": [
+                0.16173763815135414,
+                0.16781456210253176
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "title": "Without industrial land (NOT PRE-SPECIFIED)",
+          "pre_specified": false
+        }
+      }
+    },
+    "test": {
+      "primary": {
+        "population_stations": 1305,
+        "strata": 10,
+        "trips": {
+          "am": 255861,
+          "pm": 311175
+        },
+        "workdays": 63,
+        "measures": {
+          "work_school": {
+            "delta": 0.14032038698208227,
+            "stations_in_set": 371,
+            "volume_null": {
+              "p_one_sided": 0.0004997501249375312,
+              "p_holm": 0.0009995002498750624,
+              "mean": 0.0038588922317481095,
+              "pct_2_5": -0.031657097180016844,
+              "pct_97_5": 0.04024938771733373
+            },
+            "shuffled_null": {
+              "mean": 0.0007421974453472444,
+              "pct_95": 0.0304987082999691
+            },
+            "bootstrap_ci_95": [
+              0.13689126136764232,
+              0.14362486943689357
+            ],
+            "conditions": {
+              "holm_p_le_0.05": true,
+              "ci_entirely_above_0": true,
+              "effect_ge_2_points": true,
+              "above_shuffled_95th_percentile": true
+            },
+            "passes": true,
+            "contradicted": false
+          },
+          "residential": {
+            "delta": 0.1611839526830032,
+            "stations_in_set": 345,
+            "volume_null": {
+              "p_one_sided": 0.0004997501249375312,
+              "p_holm": 0.0009995002498750624,
+              "mean": 0.004248305855004543,
+              "pct_2_5": -0.0265777770390587,
+              "pct_97_5": 0.03354251755396733
+            },
+            "shuffled_null": {
+              "mean": -0.0004424621850231098,
+              "pct_95": 0.026891824796986527
+            },
+            "bootstrap_ci_95": [
+              0.15838917826650975,
+              0.1639080223274388
+            ],
+            "conditions": {
+              "holm_p_le_0.05": true,
+              "ci_entirely_above_0": true,
+              "effect_ge_2_points": true,
+              "above_shuffled_95th_percentile": true
+            },
+            "passes": true,
+            "contradicted": false
+          }
+        },
+        "verdict": {
+          "row": 2,
+          "text": "H2 supported (an association, at zoning level)",
+          "halves": [
+            "the work/school half (delta_W)",
+            "the residential half (delta_R)"
+          ]
+        }
+      },
+      "sensitivities": {
+        "radius_200m": {
+          "population_stations": 1305,
+          "strata": 10,
+          "trips": {
+            "am": 255861,
+            "pm": 311175
+          },
+          "workdays": 63,
+          "measures": {
+            "work_school": {
+              "delta": 0.15024833041930702,
+              "stations_in_set": 348,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.0033253207695814755,
+                "pct_2_5": -0.031432990630705065,
+                "pct_97_5": 0.03923994388357606
+              },
+              "shuffled_null": {
+                "mean": 0.00018168790903654212,
+                "pct_95": 0.029056821459765222
+              },
+              "bootstrap_ci_95": [
+                0.1465998230078504,
+                0.1536134074969728
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.1697955991181639,
+              "stations_in_set": 353,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.0015738388186714374,
+                "pct_2_5": -0.03331339646431026,
+                "pct_97_5": 0.03433812365520241
+              },
+              "shuffled_null": {
+                "mean": 1.64111320125655e-05,
+                "pct_95": 0.028500402035277827
+              },
+              "bootstrap_ci_95": [
+                0.16699171233153404,
+                0.1726712782479519
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "title": "Radius 200 m (A2)",
+          "pre_specified": true
+        },
+        "radius_300m": {
+          "population_stations": 1305,
+          "strata": 10,
+          "trips": {
+            "am": 255861,
+            "pm": 311175
+          },
+          "workdays": 63,
+          "measures": {
+            "work_school": {
+              "delta": 0.13650243554179445,
+              "stations_in_set": 288,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.0019728191989344538,
+                "pct_2_5": -0.03073686406232137,
+                "pct_97_5": 0.03529725311270397
+              },
+              "shuffled_null": {
+                "mean": 0.0003711298534934413,
+                "pct_95": 0.02476931981463871
+              },
+              "bootstrap_ci_95": [
+                0.13304857297863187,
+                0.1396298254885217
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.14339851935660008,
+              "stations_in_set": 326,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": -0.0007887609503762698,
+                "pct_2_5": -0.035945837163036426,
+                "pct_97_5": 0.031158537997302574
+              },
+              "shuffled_null": {
+                "mean": -0.0003564726096604511,
+                "pct_95": 0.02663652275743776
+              },
+              "bootstrap_ci_95": [
+                0.1408761904190955,
+                0.14600329429137285
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "title": "Radius 300 m (A2)",
+          "pre_specified": true
+        },
+        "radius_500m": {
+          "population_stations": 1305,
+          "strata": 10,
+          "trips": {
+            "am": 255861,
+            "pm": 311175
+          },
+          "workdays": 63,
+          "measures": {
+            "work_school": {
+              "delta": 0.10747283366980234,
+              "stations_in_set": 236,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.0030079595765690552,
+                "pct_2_5": -0.025728395592076306,
+                "pct_97_5": 0.03523720418819348
+              },
+              "shuffled_null": {
+                "mean": -7.022010264673806e-05,
+                "pct_95": 0.025501808746859384
+              },
+              "bootstrap_ci_95": [
+                0.10426756417014477,
+                0.11048490937966989
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.07014353664772727,
+              "stations_in_set": 242,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": -0.0034776101737814566,
+                "pct_2_5": -0.03485694106386504,
+                "pct_97_5": 0.026710426807433373
+              },
+              "shuffled_null": {
+                "mean": -0.0005293009859500292,
+                "pct_95": 0.024201015185953034
+              },
+              "bootstrap_ci_95": [
+                0.06802447456338402,
+                0.07220024616167499
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "title": "Radius 500 m (A2)",
+          "pre_specified": true
+        },
+        "government_as_work": {
+          "population_stations": 1305,
+          "strata": 10,
+          "trips": {
+            "am": 255861,
+            "pm": 311175
+          },
+          "workdays": 63,
+          "measures": {
+            "work_school": {
+              "delta": 0.16300140201475255,
+              "stations_in_set": 426,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.003904140564188013,
+                "pct_2_5": -0.031267061808457855,
+                "pct_97_5": 0.04172236451324937
+              },
+              "shuffled_null": {
+                "mean": 0.00029807741059738053,
+                "pct_95": 0.031258382596979176
+              },
+              "bootstrap_ci_95": [
+                0.1596799628296244,
+                0.16637753282683984
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.16124822180725654,
+              "stations_in_set": 344,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.0038709721065077014,
+                "pct_2_5": -0.028838883522719395,
+                "pct_97_5": 0.03259916635581256
+              },
+              "shuffled_null": {
+                "mean": -0.000458451577288569,
+                "pct_95": 0.02681613782845189
+              },
+              "bootstrap_ci_95": [
+                0.15847607736586283,
+                0.16395321432448212
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "title": "Government land as work/school (A8)",
+          "pre_specified": true
+        },
+        "without_ntu_campus": {
+          "population_stations": 1257,
+          "strata": 10,
+          "trips": {
+            "am": 232365,
+            "pm": 302678
+          },
+          "workdays": 63,
+          "measures": {
+            "work_school": {
+              "delta": 0.09954916982132514,
+              "stations_in_set": 323,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.001869122900072663,
+                "pct_2_5": -0.03291769029381196,
+                "pct_97_5": 0.037892756507295844
+              },
+              "shuffled_null": {
+                "mean": 0.0005504663468853666,
+                "pct_95": 0.028997684183521007
+              },
+              "bootstrap_ci_95": [
+                0.09712996559545646,
+                0.1019100293368421
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.15071867085111343,
+              "stations_in_set": 345,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.002876761220599717,
+                "pct_2_5": -0.030562830292725177,
+                "pct_97_5": 0.03282468553007187
+              },
+              "shuffled_null": {
+                "mean": 0.00026952233368728756,
+                "pct_95": 0.02786085390105829
+              },
+              "bootstrap_ci_95": [
+                0.14800209319293392,
+                0.15347595459922364
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "stations_removed": 59,
+          "title": "Without the NTU main campus (A9)",
+          "pre_specified": true
+        },
+        "mrt_proximity_s1": {
+          "population_stations": 1305,
+          "strata": 43,
+          "trips": {
+            "am": 255861,
+            "pm": 311175
+          },
+          "workdays": 63,
+          "measures": {
+            "work_school": {
+              "delta": 0.14032038698208227,
+              "stations_in_set": 371,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.009126836170589653,
+                "pct_2_5": -0.02341991121958921,
+                "pct_97_5": 0.042508616421770694
+              },
+              "shuffled_null": {
+                "mean": 0.0007421974453472444,
+                "pct_95": 0.0304987082999691
+              },
+              "bootstrap_ci_95": [
+                0.13689126136764232,
+                0.14362486943689357
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.1611839526830032,
+              "stations_in_set": 345,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.004210399457984806,
+                "pct_2_5": -0.030423944586144815,
+                "pct_97_5": 0.03820278660545654
+              },
+              "shuffled_null": {
+                "mean": -0.0004424621850231098,
+                "pct_95": 0.026891824796986527
+              },
+              "bootstrap_ci_95": [
+                0.15838917826650975,
+                0.1639080223274388
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "title": "MRT proximity (v1 S1)",
+          "pre_specified": true
+        },
+        "continuous_shares_s3": {
+          "note": "Point estimate and bootstrap interval only. No null: both nulls draw or shuffle station labels and are not defined for continuous shares (D4).",
+          "population_stations": 1305,
+          "measures": {
+            "work_school": {
+              "delta": 0.10874353936022235,
+              "bootstrap_ci_95": [
+                0.10630047048545359,
+                0.11115342947663627
+              ]
+            },
+            "residential": {
+              "delta": 0.09937255527533123,
+              "bootstrap_ci_95": [
+                0.09779395385826484,
+                0.10092708476178278
+              ]
+            }
+          },
+          "title": "Continuous shares (v1 S3)",
+          "pre_specified": true
+        },
+        "without_industrial": {
+          "population_stations": 1305,
+          "strata": 10,
+          "trips": {
+            "am": 255861,
+            "pm": 311175
+          },
+          "workdays": 63,
+          "measures": {
+            "work_school": {
+              "delta": 0.11004192360716195,
+              "stations_in_set": 289,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.0074357719051759506,
+                "pct_2_5": -0.02614374389318621,
+                "pct_97_5": 0.04199764082406653
+              },
+              "shuffled_null": {
+                "mean": 0.0005147705358129206,
+                "pct_95": 0.027221239157831676
+              },
+              "bootstrap_ci_95": [
+                0.10649374632699975,
+                0.11339769355660863
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            },
+            "residential": {
+              "delta": 0.1611839526830032,
+              "stations_in_set": 345,
+              "volume_null": {
+                "p_one_sided": 0.0004997501249375312,
+                "p_holm": 0.0009995002498750624,
+                "mean": 0.004248305855004543,
+                "pct_2_5": -0.0265777770390587,
+                "pct_97_5": 0.03354251755396733
+              },
+              "shuffled_null": {
+                "mean": -0.0004424621850231098,
+                "pct_95": 0.026891824796986527
+              },
+              "bootstrap_ci_95": [
+                0.15838917826650975,
+                0.1639080223274388
+              ],
+              "conditions": {
+                "holm_p_le_0.05": true,
+                "ci_entirely_above_0": true,
+                "effect_ge_2_points": true,
+                "above_shuffled_95th_percentile": true
+              },
+              "passes": true,
+              "contradicted": false
+            }
+          },
+          "verdict": {
+            "row": 2,
+            "text": "H2 supported (an association, at zoning level)",
+            "halves": [
+              "the work/school half (delta_W)",
+              "the residential half (delta_R)"
+            ]
+          },
+          "title": "Without industrial land (NOT PRE-SPECIFIED)",
+          "pre_specified": false
+        }
+      }
+    }
+  },
+  "verdict_text": "H2 supported (an association, at zoning level)",
+  "verdict": "supported"
+}

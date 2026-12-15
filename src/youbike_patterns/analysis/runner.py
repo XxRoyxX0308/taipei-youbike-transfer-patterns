@@ -1,7 +1,8 @@
 """Entry point for stage 5: run the analyses in dependency order.
 
     counts -> station-types -> rules
-           -> rain
+           -> landuse      (H2 v2, zoning labels, pre-registered)
+           -> rain -> rain-local  (exploratory nearest-gauge H3 reads the main H3)
            -> corridors
 
 Spark is started once and shared by the tasks that need it.
@@ -17,7 +18,7 @@ from youbike_patterns.config import Config
 
 logger = logging.getLogger(__name__)
 
-TASK_ORDER = ("counts", "station-types", "rain", "corridors", "rules")
+TASK_ORDER = ("counts", "station-types", "landuse", "rain", "rain-local", "corridors", "rules")
 SPARK_TASKS = frozenset({"counts", "rules"})
 
 
@@ -47,6 +48,14 @@ def _run(task: str, config: Config, spark: object) -> None:
         from youbike_patterns.analysis.rain import run_rain
 
         run_rain(config)
+    elif task == "landuse":
+        from youbike_patterns.analysis.landuse import run_landuse
+
+        run_landuse(config)
+    elif task == "rain-local":
+        from youbike_patterns.analysis.rain_local import run_rain_local
+
+        run_rain_local(config)
     elif task == "corridors":
         from youbike_patterns.analysis.corridors import run_corridors
 

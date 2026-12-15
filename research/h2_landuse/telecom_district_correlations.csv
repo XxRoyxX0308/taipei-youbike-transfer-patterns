@@ -1,0 +1,9 @@
+﻿label_set,telecom_month,station_share,n_districts,spearman_rho,permutation_p_two_sided
+primary (label),2023-11,share_work_school_150m,12,0.315,0.3171
+primary (label),2023-11,share_residential_150m,12,-0.459,0.1346
+primary (label),2020-11,share_work_school_150m,12,0.287,0.3653
+primary (label),2020-11,share_residential_150m,12,-0.406,0.1901
+A8 sensitivity (label_government_as_work),2023-11,share_work_school_150m,12,0.406,0.1908
+A8 sensitivity (label_government_as_work),2023-11,share_residential_150m,12,-0.459,0.1372
+A8 sensitivity (label_government_as_work),2020-11,share_work_school_150m,12,0.364,0.249
+A8 sensitivity (label_government_as_work),2020-11,share_residential_150m,12,-0.406,0.1908
