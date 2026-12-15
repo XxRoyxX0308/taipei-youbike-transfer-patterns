@@ -1,0 +1,7 @@
+Run on 15 December 2026 by Claude (chat assistant), separately from the agents that wrote and ran 07_run_h2.py. Input: trips Oct-Dec 2023 from data/processed and station_landuse_labels.csv at 8e7d574.
+
+AM trips 255861, PM trips 311175, workdays 63
+AM hours [7, 8, 9], PM hours [17, 18, 19]
+Delta_W +14.03 pts, Delta_R +16.12 pts
+Null population 1305 stations: {'mixed': 589, 'work_school': 371, 'residential': 345}
+Shuffled-label null, 95th percentile (seed 1): W +2.66, R +2.75
