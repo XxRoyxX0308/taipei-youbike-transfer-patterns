@@ -1,0 +1,40 @@
+﻿station_id,name,type,scope,county,district,latitude,longitude,altitude_m,codis_start,codis_end,hdps_data_start,hdps_closed,open_during_2023,codis_2023_hourly_records,km_to_nearest_taipei_youbike,maintainer,address,notes,sources
+466910,鞍部,CWA manned (46),Taipei City,臺北市,北投區,25.182586,121.529731,837.6,1937-01-01,,1943-01-01,,yes,8760,4.78,中央氣象署,北投區陽明山竹子湖路111號,,CWA-state.html; CODiS; O-A0002-001; O-A0001-001; O-A0003-001
+466920,臺北,CWA manned (46),Taipei City,臺北市,中正區,25.037658,121.514853,6.3,1896-01-01,,1896-08-11,,yes,8760,0.08,中央氣象署,中正區公園路64號,1992/02至1997/08因本署改建，觀測地點移至臺北師院(466921)。2014至2015氣候年報之氣壓計海面上高度應為30.3m(2014/10/25搬遷，6.6m->30.3m)。,CWA-state.html; CODiS; O-A0002-001; O-A0001-001; O-A0003-001
+466921,臺北(師院),CWA manned (46),Taipei City,臺北市,中正區,25.036275,121.513225,6.1,1992-02-01,1997-09-01,1992-02-01,1997-09-01,no,0,0.09,,中正區公園路,1997年9月遷回原址。,CWA-state.html; CODiS
+466930,竹子湖,CWA manned (46),Taipei City,臺北市,北投區,25.162078,121.544547,607.1,1937-04-07,,1943-01-01,,yes,8760,3.91,中央氣象署,北投區陽明山竹子湖路2號,,CWA-state.html; CODiS; O-A0002-001; O-A0001-001; O-A0003-001
+A0A010,臺灣大學,"CWA-maintained, A0A series",Taipei City,臺北市,大安區,25.014278,121.539416,17.0,,,,,NOT_DETERMINABLE,0,0.11,中央氣象署,,,O-A0002-001; O-A0001-001; O-A0003-001
+A0A460,文化大學,"CWA-maintained, A0A series",Taipei City,臺北市,士林區,25.13605,121.53987,424.4,,,,,NOT_DETERMINABLE,0,1.53,中央氣象署,,,O-A0002-001; O-A0001-001; O-A0003-001
+C0A770,科教館,CWA automatic weather (C0),Taipei City,臺北市,士林區,25.096356,121.516507,60,2021-12-13,,2021-12-13,,yes,8760,0.13,中央氣象署,士林區士商路189號（士林科教館樓頂）,,CWA-state.html; CODiS; O-A0002-001; O-A0001-001
+C0A980,社子,CWA automatic weather (C0),Taipei City,臺北市,士林區,25.109508,121.469681,11,1997-09-01,,1997-12-01,,yes,8760,0.34,中央氣象署,士林區延平北路九段212號(臺北海洋科技大學內),,CWA-state.html; CODiS; O-A0002-001; O-A0001-001
+C0A990,大崙尾山,CWA automatic weather (C0),Taipei City,臺北市,內湖區,25.106275,121.573586,463,1997-09-01,2016-06-17,1997-12-01,2016-06-17,no,0,2.1,,內湖區大崙尾山(內雙溪森林公園),,CWA-state.html; CODiS
+C0A9A0,大直,CWA automatic weather (C0),Taipei City,臺北市,中山區,25.078047,121.542853,24,1997-09-01,2020-08-19,1997-12-01,2020-08-19,no,0,0.18,,中山區北安路420號(大直高中內),,CWA-state.html; CODiS
+C0A9B0,石牌,CWA automatic weather (C0),Taipei City,臺北市,北投區,25.116342,121.513817,7,1997-08-16,2019-09-09,1997-12-01,2019-09-09,no,0,0.14,,北投區石牌路1段139號(石牌國中內),原(C0A9B0)站因移位，於2019/9/10變更為(C0AI40)站。,CWA-state.html; CODiS
+C0A9C0,天母,CWA automatic weather (C0),Taipei City,臺北市,士林區,25.117494,121.537169,35,1997-08-16,,1997-12-01,,yes,8760,0.12,中央氣象署,士林區天母東路116號(三玉國小內),,CWA-state.html; CODiS; O-A0002-001; O-A0001-001
+C0A9D0,永和,CWA automatic weather (C0),"New Taipei, <= 2 km",新北市,永和區,25.008944,121.50475,13,1997-09-01,2013-12-03,1997-12-01,2013-12-03,no,0,1.12,,永和區保生路25號(永平國民小學校園內),,CWA-state.html; CODiS
+C0A9E0,士林,CWA automatic weather (C0),Taipei City,臺北市,士林區,25.090253,121.503019,26,1997-08-21,2021-12-24,1997-12-01,2021-12-24,no,0,0.11,,士林區延平北路6段308號(社子國小內),,CWA-state.html; CODiS
+C0A9F0,內湖,CWA automatic weather (C0),Taipei City,臺北市,內湖區,25.079422,121.57545,35,1997-08-21,,1997-12-01,,yes,8760,0.05,中央氣象署,內湖區內湖路一段520號(內湖高工內),,CWA-state.html; CODiS; O-A0002-001; O-A0001-001
+C0A9G0,南港,CWA automatic weather (C0),Taipei City,臺北市,南港區,25.055431,121.602906,42,1997-08-21,2018-06-07,1997-12-01,2018-06-07,no,0,0.12,,南港區興南路62號(東新國小內),,CWA-state.html; CODiS
+C0A9H0,信義,CWA automatic weather (C0),Taipei City,臺北市,信義區,25.038094,121.564639,51,1997-08-21,2009-03-31,1997-12-01,2009-03-31,no,0,0.08,,信義區莊敬路423巷8弄1號(信義國中內),,CWA-state.html; CODiS
+C0A9I1,三重,CWA automatic weather (C0),"New Taipei, <= 2 km",新北市,三重區,25.056667,121.488492,18,2010-10-11,2018-06-27,2010-10-11,2018-06-27,no,0,1.93,,三重區集美街10號(集美國小校園內),原(C0A9I0)站因移位，於2010/10/11更變為(C0A9I1)站。原(C0A9I1)站因移位，於2019/8/2更變為(C0AI30)站。,CWA-state.html; CODiS
+C0AC40,大屯山,CWA automatic weather (C0),Taipei City,臺北市,北投區,25.175675,121.522408,1079,2005-11-25,,2006-01-01,,yes,8760,3.82,中央氣象署,北投區湖田段461-6地號(民航局大屯山助航臺),,CWA-state.html; CODiS; O-A0002-001; O-A0001-001
+C0AC70,信義,CWA automatic weather (C0),Taipei City,臺北市,信義區,25.037822,121.564597,71,2009-03-31,,2009-10-01,,yes,8760,0.08,中央氣象署,信義區市府路1號(台北市政府頂樓),,CWA-state.html; CODiS; O-A0002-001; O-A0001-001
+C0AC80,文山,CWA automatic weather (C0),Taipei City,臺北市,文山區,25.00235,121.575728,40,2009-12-01,,2009-12-01,,yes,8760,0.11,中央氣象署,文山區木柵路4段159巷14-1號(博嘉國小校園內),原(C1AC80)站因擴充為氣象站，於2009/12/1升級為(C0AC80)站。,CWA-state.html; CODiS; O-A0002-001; O-A0001-001
+C0AH10,永和,CWA automatic weather (C0),"New Taipei, <= 2 km",新北市,永和區,25.01125,121.508111,30,2013-12-24,,2014-01-01,,yes,8760,1.05,中央氣象署,永和區永平路205號(永平高中校園內),,CWA-state.html; CODiS; O-A0002-001; O-A0001-001
+C0AH40,平等,CWA automatic weather (C0),Taipei City,臺北市,士林區,25.129142,121.577086,426,2016-06-19,,2016-08-01,,yes,8760,4.04,中央氣象署,士林區平菁街101號(平等國小),,CWA-state.html; CODiS; O-A0002-001; O-A0001-001
+C0AH70,松山,CWA automatic weather (C0),Taipei City,臺北市,松山區,25.04871,121.55042,34,2017-04-26,,2017-04-26,,yes,8760,0.14,中央氣象署,松山區敦化北路1號(臺北市松山運動中心),因雨量筒較晚驗收完成，2017/04/26至2017/08/17不提供雨量資料。,CWA-state.html; CODiS; O-A0002-001; O-A0001-001
+C0AI30,三重,CWA automatic weather (C0),"New Taipei, <= 2 km",新北市,三重區,25.057328,121.500629,26,2019-08-02,,2019-08-02,,yes,8760,0.73,,三重區環河南路100號,原(C0A9I1)站因移位，於2019/8/2變更為(C0AI30)站。,CWA-state.html; CODiS; O-A0001-001
+C0AI40,石牌,CWA automatic weather (C0),Taipei City,臺北市,北投區,25.115597,121.513139,35,2019-09-10,,2019-09-10,,yes,8760,0.13,中央氣象署,北投區石牌路一段139號(石牌國中自強樓頂樓),原(C0A9B0)站因移位，於2019/9/10變更為(C0AI40)站。,CWA-state.html; CODiS; O-A0002-001; O-A0001-001
+C1A690,木柵,CWA automatic rain (C1),Taipei City,臺北市,文山區,24.980992,121.586278,260,1987-05-01,2009-07-14,1987-06-01,2009-07-14,no,0,0.68,,文山區萬壽路115號(木柵指南宮前左側步道上),,CWA-state.html; CODiS
+C1A720,松山,CWA automatic rain (C1),Taipei City,臺北市,松山區,25.074864,121.565429,10,1987-05-01,1992-02-26,1987-06-01,1992-02-26,no,0,0.36,,松山區,,CWA-state.html; CODiS
+C1A730,公館,CWA automatic rain (C1),Taipei City,臺北市,大安區,25.014372,121.539539,22,1987-05-01,2019-08-07,1987-06-01,2019-08-07,no,0,0.12,,大安區羅斯福路四段1號(臺灣大學大氣科學系觀測坪內),,CWA-state.html; CODiS
+C1A970,關渡,CWA automatic rain (C1),Taipei City,臺北市,北投區,25.132919,121.467384,45,1992-02-27,2008-02-24,1992-05-20,2008-02-24,no,0,0.55,,北投區大成崗112號(北台灣科學技術學院校園內),因與三貂角氣象站(C0A970)重複編號，於2008/2/25起變更站碼為(C1AC50)。2009/2/18～2009/2/19原址儀器汰換，原站址位於校園內，汰換後移至樓頂。,CWA-state.html; CODiS
+C1AC50,關渡,CWA automatic rain (C1),Taipei City,臺北市,北投區,25.133486,121.469331,111,1992-02-27,,1992-05-20,,yes,8760,0.49,中央氣象署,北投區學園路2號(臺北城市科技大學校園內5樓頂),原(C1A970)站因與三貂角氣象站(C0A970)重複編號，於2008/2/25起變更站碼為(C1AC50)。2009/2/18～2009/2/19原址儀器汰換，原站址位於校園內，汰換後移至樓頂。,CWA-state.html; CODiS; O-A0002-001
+C1AC80,文山,CWA automatic rain (C1),Taipei City,臺北市,文山區,25.002083,121.575704,45,2009-01-21,2009-11-30,2009-10-01,2009-11-30,no,0,0.13,,文山區木柵路4段159巷14-1號(博嘉國小校園內),因擴充為氣象站，於2009/12/1升級為(C0AC80)站。,CWA-state.html; CODiS
+C1AI50,國三N016K,CWA automatic rain (C1),Taipei City,臺北市,南港區,25.034164,121.619664,64,2021-01-26,,2021-01-26,,yes,8760,0.34,中央氣象署,國道3號北向16.51K,,CWA-state.html; CODiS; O-A0002-001
+C2AA10,中八仙,CWA agricultural (C2),Taipei City,臺北市,北投區,25.11576,121.49199,16,2026-03-16,,2026-03-16,,no,0,0.37,中央氣象署,八仙里,,CWA-state.html; CODiS; O-A0002-001; O-A0001-001; O-A0003-001
+CAA010,國一N013K,"CWA-maintained, CAA series","New Taipei, <= 2 km",新北市,汐止區,25.066739,121.628153,39.0,,,,,NOT_DETERMINABLE,0,0.85,中央氣象署,,,O-A0002-001; O-A0001-001; O-A0003-001
+CAA020,國一S026K,"CWA-maintained, CAA series","New Taipei, <= 2 km",新北市,三重區,25.07639,121.4964,27.0,,,,,NOT_DETERMINABLE,0,1.29,中央氣象署,,,O-A0002-001; O-A0001-001; O-A0003-001
+CAA040,國三S016K,"CWA-maintained, CAA series",Taipei City,臺北市,南港區,25.03306,121.6158,71.0,,,,,NOT_DETERMINABLE,0,0.33,中央氣象署,,,O-A0002-001; O-A0001-001; O-A0003-001
+CAA090,國三甲005K,"CWA-maintained, CAA series",Taipei City,臺北市,文山區,25.00194,121.5975,60.0,,,,,NOT_DETERMINABLE,0,1.81,中央氣象署,,,O-A0002-001; O-A0001-001; O-A0003-001
+CAAH60,大安森林,"CWA-maintained, CAA series",Taipei City,臺北市,大安區,25.02955,121.53628,18.0,,,,,NOT_DETERMINABLE,0,0.18,,,,O-A0001-001; O-A0003-001
