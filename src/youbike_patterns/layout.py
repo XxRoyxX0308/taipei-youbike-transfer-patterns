@@ -102,6 +102,22 @@ class DataLayout:
     def station_types(self) -> Path:
         return self.paths.processed / "station_types.parquet"
 
+    # ----- committed research inputs (H2 v2 labels, nearest rain gauges) --------------
+    @property
+    def landuse_labels(self) -> Path:
+        """Zoning labels per Taipei City station, frozen in the H2 v2 pre-registration."""
+        return self.paths.root / "research" / "h2_landuse" / "station_landuse_labels.csv"
+
+    @property
+    def station_gauges(self) -> Path:
+        """Nearest CWA rain gauge of each typed station."""
+        return self.paths.root / "research" / "rain_gauges" / "station_to_gauge.csv"
+
+    @property
+    def gauge_precipitation(self) -> Path:
+        """Hourly 2023 precipitation of the candidate gauges, from CODiS."""
+        return self.paths.root / "research" / "rain_gauges" / "codis_hourly_precip_2023.csv"
+
     # ----- reports --------------------------------------------------------------------
     def metrics(self, name: str) -> Path:
         return self.paths.metrics / f"{name}.json"
