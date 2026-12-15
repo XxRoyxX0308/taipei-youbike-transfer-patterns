@@ -1,0 +1,47 @@
+H2 v2 run log
+=============
+Repository commit at the time of writing: 8e7d574494f8c2fdfdf0a7b5998cebf220c78581
+Branch: prereg/h2-landuse-v2
+
+Decisions fixed before the run
+Written 2026-12-15T13:57:03Z, before any H2 or H3 result was computed. Decided by Sebastian Vallejos on 2026-12-15.
+
+D1 (deviation). A14 (zoning files in data/manifest.json, spatial library pinned) not done before the run. The labels were computed earlier and their hashes are committed in 8e7d574, so A14 does not change any input. To be completed when the analysis is integrated into the pipeline.
+
+D2 (who runs). Claude Code (the agent that built the labels) writes 07_run_h2.py. A fresh subagent with no access to the authoring conversation runs it exactly once and returns its outputs and console log unchanged. It may not edit any script or document. If the script fails, it reports the error and stops. The author may fix only the bug, logging what failed, what changed and the diff, and the subagent runs it again.
+
+D3 (validate). Validate (Jul-Sep 2023) is run once with the same rules, then test (Oct-Dec 2023) once, in the same execution. The verdict comes only from test. For validate, the station population of both nulls is the stations with at least one trip end in the validate split, and the bootstrap resamples validate workdays.
+
+D4 (sensitivities). The section 7 list is run: radius 200, 300 and 500 m; government land as work/school (A8); without the NTU main campus (A9); MRT proximity (v1 S1); continuous shares (v1 S3). S3 gets a point estimate and a bootstrap interval only, with no null, because both nulls draw or shuffle station labels and are not defined for continuous shares. "Without industrial land" is added and marked NOT PRE-SPECIFIED. No sensitivity can change the verdict.
+
+D5 (debugging). The script is debugged on the learn split only (v1 procedure). Debug outputs are not kept in results/.
+
+Defaults (accepted by Sebastian before the run):
+- Seeds. Each procedure starts its own generator with seed 20261206: each volume-matched null, each shuffled-label null and the bootstrap. The tie order in the deciles uses project.random_seed = 42.
+- Deciles. Stations are put in a random order (seed 42), stably sorted by learn-split trip ends, then cut into 10 near-equal groups with numpy.array_split.
+- Trip end. For the null population, a trip end is any trip in the split with the station as its origin or its destination, at any hour on any day.
+- Measures. Workday trips in the split with both ends matched to a station and a Taipei City destination. AM is rent hours 07-09, PM is rent hours 17-19. Mixed stations stay in every denominator.
+- Learn-split trip ends (deciles) count every Jan-Jun trip with the station as origin or destination, all hours and day types.
+- Condition 4 means strictly above the 95th percentile of the shuffled-label null (numpy default linear percentile).
+- S1 matches jointly on learn-volume decile, tag_mrt and the tercile of the learn-split departure share (departures / (departures + arrivals)), terciles cut within the population.
+- Each sensitivity analysis is judged on the same four conditions. If the main result passes but S1 fails, the report says the zoning effect cannot be separated from closeness to MRT exits.
+- Without NTU campus: the 59 stations and every trip ending there are removed from all shares and nulls.
+
+Debugging on learn (D5), before the official run. Logged 2026-12-15T14:02:03Z.
+- Author: Claude Code (the agent that built the labels and wrote 07_run_h2.py).
+- 07_run_h2.py was run with --debug-learn on the learn split only, at 2026-12-15T14:00Z. Outputs went to the session scratchpad, not to results/.
+- A code check recounted the learn deltas directly from the trip files and matched the script to all printed digits.
+- Disclosure: the author saw the learn result while debugging. Validate and test were not computed before the official run.
+- Script SHA-256 handed to the runner: 67d49efc6b6882e1bffa05698e0145f37145f41f8d298c92e01ba3efbacd212f
+
+OFFICIAL RUN started 2026-12-15T14:02:15Z
+- HEAD commit: 8e7d574494f8c2fdfdf0a7b5998cebf220c78581
+- Pre-registration commit: 8e7d574494f8c2fdfdf0a7b5998cebf220c78581
+- research/h2_landuse/preregistration_v2_DRAFT.md: on disk c11f074b9ceb97b61ee99b7143a4d0374776bdd7db777583ace1756e9e10f120, committed c11f074b9ceb97b61ee99b7143a4d0374776bdd7db777583ace1756e9e10f120, match True
+- research/h2_landuse/station_landuse_labels.csv: on disk f501e59f6f112cec680829a0560fdc5b5236e27693ad37f74d003fd56529ef5f, committed f501e59f6f112cec680829a0560fdc5b5236e27693ad37f74d003fd56529ef5f, match True
+- finished 2026-12-15T14:02:47Z
+
+Who wrote and who ran (logged 2026-12-15T14:03:27Z)
+- Written by: Claude Code, the authoring agent of this session.
+- Run by: a fresh general-purpose subagent with no access to the authoring conversation. It was given only the repository path, the two committed documents, the script path and the command. It recorded the script SHA-256 before the run (same as the hash above), ran the script once, and edited nothing.
+- The run succeeded on the first attempt. No bug fix and no second run.
