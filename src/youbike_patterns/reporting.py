@@ -20,11 +20,22 @@ SPLITS = ("learn", "validate", "test")
 
 H2_HYPOTHESIS = "Morning riders head to offices and campuses; evening riders to homes."
 H2_STATUS = (
-    "The first H2 test is withdrawn as circular: the station types are named from their "
+    "The first H2 test (v1) is withdrawn as circular: the station types are named from their "
     "AM and PM arrival shares, so comparing AM and PM trips that end at those types measures "
     "the quantity that defined the labels. The replacement test labels destinations from "
     "land-use zoning only; it was pre-registered before any zoning data was opened and is "
     "run once on the test split for the Jan 8 report."
+)
+H2_V1_WITHDRAWN = (
+    "The first H2 test (v1) is withdrawn as circular: the station types were named from their "
+    "AM and PM arrival shares, so it measured the quantity that defined the labels. H2 v2 "
+    "labels each Taipei City station from land-use zoning only (150 m buffer), with rules "
+    "pre-registered in `research/h2_landuse/preregistration_v2_DRAFT.md` (commit 8e7d574) "
+    "before any trip data was read for it. It was run once on the test split."
+)
+H2_HALVES = (
+    ("work_school", "Delta_W: AM minus PM share ending at work/school stations"),
+    ("residential", "Delta_R: PM minus AM share ending at residential stations"),
 )
 
 
@@ -327,6 +338,131 @@ def _section_h3(m: dict) -> list[str]:
     ]
 
 
+def _points(value: float) -> str:
+    return f"{100 * value:+.2f} pts"
+
+
+def _yes(flag: bool) -> str:
+    return "yes" if flag else "no"
+
+
+def _h2_verdict(m: dict | None) -> str:
+    if m is None:
+        return "**Withdrawn** (circular test; replacement pre-registered)"
+    if m["verdict"] == "supported":
+        return "**Supported** (v2, pre-registered, zoning labels)"
+    return f"**{m['verdict_text']}** (v2, pre-registered, zoning labels)"
+
+
+def _section_h2(m: dict | None) -> list[str]:
+    title = "## H2 - Morning riders head to offices and campuses; evening riders to homes"
+    if m is None:
+        return [title, "", H2_STATUS, ""]
+    test = m["splits"]["test"]["primary"]
+    rows = []
+    for key, name in H2_HALVES:
+        h = test["measures"][key]
+        c, ci = h["conditions"], h["bootstrap_ci_95"]
+        rows.append(
+            [
+                name,
+                _points(h["delta"]),
+                f"{h['volume_null']['p_holm']:.4f} ({_yes(c['holm_p_le_0.05'])})",
+                f"{_points(ci[0])} to {_points(ci[1])} ({_yes(c['ci_entirely_above_0'])})",
+                _yes(c["effect_ge_2_points"]),
+                f"{_points(h['shuffled_null']['pct_95'])} "
+                f"({_yes(c['above_shuffled_95th_percentile'])})",
+                f"**{_yes(h['passes'])}**",
+            ]
+        )
+    sens_rows = []
+    for res in m["splits"]["test"]["sensitivities"].values():
+        w, r = res["measures"]["work_school"], res["measures"]["residential"]
+        if "verdict" in res:
+            passes = f"{_yes(w['passes'])} / {_yes(r['passes'])}"
+        else:
+            passes = "no null (point estimate and interval only)"
+        sens_rows.append([res["title"], _points(w["delta"]), _points(r["delta"]), passes])
+    val = m["splits"]["validate"]["primary"]
+    return [
+        title,
+        "",
+        f"Verdict on the test split: {_h2_verdict(m)}. Test row of the pre-registered verdict "
+        f"table: {test['verdict']['row']}. The result is an association at zoning level, "
+        "not proof of trip purpose.",
+        "",
+        H2_V1_WITHDRAWN,
+        "",
+        "Run deviation D1 (zoning and gauge files not yet in `data/manifest.json`, spatial "
+        "libraries not pinned) is closed: both are now recorded, and the labels did not change.",
+        "",
+        f"Test: {test['population_stations']:,} stations; {test['trips']['am']:,} AM and "
+        f"{test['trips']['pm']:,} PM workday trips on {test['workdays']} workdays.",
+        "",
+        *_table(
+            [
+                "Measure",
+                "Effect",
+                "Holm p <= 0.05",
+                "95% interval above 0",
+                "Effect >= 2 pts",
+                "Above shuffled-label 95th pct",
+                "Passes",
+            ],
+            rows,
+            "lrrrlrl",
+        ),
+        f"Validate (Jul-Sep, not used for the verdict): Delta_W "
+        f"{_points(val['measures']['work_school']['delta'])}, Delta_R "
+        f"{_points(val['measures']['residential']['delta'])}; both halves pass: "
+        f"{_yes(all(h['passes'] for h in val['measures'].values()))}.",
+        "",
+        "Sensitivity analyses on test (reported only; they cannot change the verdict). "
+        "Passes is shown as work/school / residential:",
+        "",
+        *_table(["Analysis", "Delta_W", "Delta_R", "Passes"], sens_rows, "lrrl"),
+    ]
+
+
+def _section_h3_nearest(m: dict | None) -> list[str]:
+    if m is None:
+        return []
+
+    def pct(value: float | None) -> str:
+        return _pct(value, signed=True)
+
+    rows = []
+    for split in SPLITS:
+        b, c = m["versions"]["B"][split], m["versions"]["C"][split]
+        rows.append(
+            [
+                split,
+                f"{pct(b['pooled_change'])} [{pct(b['ci_95'][0])}, {pct(b['ci_95'][1])}]",
+                f"{pct(c['pooled_change'])} [{pct(c['ci_95'][0])}, {pct(c['ci_95'][1])}]",
+                f"{100 * (c['pooled_change'] - b['pooled_change']):+.1f} pts",
+            ]
+        )
+    return [
+        "### H3 with the nearest rain gauge (EXPLORATORY)",
+        "",
+        "EXPLORATORY: planned after the Oct-Dec result above was known, so it cannot change "
+        "the H3 verdict and has no pass or fail. Each typed station uses its nearest CWA gauge; "
+        "a dry hour also needs no rain and no trace at 466920. Areas are pooled with fixed "
+        "Jan-Jun rental weights. Plan: `research/rain_gauges/analysis_plan_nearest_gauge.md`.",
+        "",
+        *_table(
+            [
+                "Split",
+                "B: 466920 for every area",
+                "C: nearest gauge",
+                "C minus B",
+            ],
+            rows,
+            "lrrr",
+        ),
+    ]
+
+
 def _section_h4(m: dict, fraction: float) -> list[str]:
     key = f"{fraction:g}"
     rows = []
@@ -414,6 +550,9 @@ def write_findings(config: Config) -> None:
     h3 = read_json(layout.metrics("h3_rain"))
     h4 = read_json(layout.metrics("h4_corridors"))
     rules = read_json(layout.metrics("fpgrowth_rules"))
+    h2_path, h3_local_path = layout.metrics("h2_landuse_v2"), layout.metrics("h3_nearest_gauge")
+    h2 = read_json(h2_path) if h2_path.exists() else None
+    h3_local = read_json(h3_local_path) if h3_local_path.exists() else None
 
     totals = cleansing["totals"]
     matching = cleansing["station_matching"]
@@ -436,7 +575,7 @@ def write_findings(config: Config) -> None:
         "| Hypothesis | Verdict |",
         "|---|---|",
         f"| H1: {short(h1)} | {_verdict(h1)} |",
-        f"| H2: {H2_HYPOTHESIS} | **Withdrawn** (circular test; replacement pre-registered) |",
+        f"| H2: {H2_HYPOTHESIS} | {_h2_verdict(h2)} |",
         f"| H3: {short(h3)} | {_verdict(h3)} |",
         f"| H4: {short(h4)} | {_verdict(h4)} |",
         "",
@@ -451,11 +590,9 @@ def write_findings(config: Config) -> None:
         "are left out of station-level analyses.",
         "",
         *_section_h1(h1),
-        "## H2 - Morning riders head to offices and campuses; evening riders to homes",
-        "",
-        H2_STATUS,
-        "",
+        *_section_h2(h2),
         *_section_h3(h3),
+        *_section_h3_nearest(h3_local),
         *_section_h4(h4, config.corridors.top_pair_fraction),
         *_section_rules(rules),
     ]
