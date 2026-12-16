@@ -50,6 +50,22 @@ ruff check src tests && ruff format --check src tests
 On Windows without Hadoop's `winutils.exe`, Parquet is loaded into Spark through pyarrow
 automatically; results are identical.
 
+## Notebooks
+
+Each notebook installs this package at a pinned commit and calls the same functions as `ybp run`.
+It downloads the processed data from the release
+[`v-final-data`](https://github.com/XxRoyxX0308/taipei-youbike-transfer-patterns/releases/tag/v-final-data),
+checks every file against its SHA-256, and ends by comparing its numbers with the committed results.
+
+| Notebook | What it shows | Colab |
+|---|---|---|
+| [`00_master_table.ipynb`](notebooks/00_master_table.ipynb) | The master trip table v2: fields, row counts, one real trip before and after | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/XxRoyxX0308/taipei-youbike-transfer-patterns/blob/main/notebooks/00_master_table.ipynb) |
+| [`01_H1_station_types.ipynb`](notebooks/01_H1_station_types.ipynb) | H1: station types (k-means with two null models) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/XxRoyxX0308/taipei-youbike-transfer-patterns/blob/main/notebooks/01_H1_station_types.ipynb) |
+| [`02_H2_landuse.ipynb`](notebooks/02_H2_landuse.ipynb) | H2 v2: zoning labels and the pre-registered test | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/XxRoyxX0308/taipei-youbike-transfer-patterns/blob/main/notebooks/02_H2_landuse.ipynb) |
+| [`03_H3_rain.ipynb`](notebooks/03_H3_rain.ipynb) | H3: rain, citywide (main) and nearest gauge (EXPLORATORY) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/XxRoyxX0308/taipei-youbike-transfer-patterns/blob/main/notebooks/03_H3_rain.ipynb) |
+| [`04_H4_corridors.ipynb`](notebooks/04_H4_corridors.ipynb) | H4: top-10% share with independent and gravity baselines | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/XxRoyxX0308/taipei-youbike-transfer-patterns/blob/main/notebooks/04_H4_corridors.ipynb) |
+| [`05_FPgrowth.ipynb`](notebooks/05_FPgrowth.ipynb) | FP-growth rules with Spark | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/XxRoyxX0308/taipei-youbike-transfer-patterns/blob/main/notebooks/05_FPgrowth.ipynb) |
+
 ## Layout
 
 ```
@@ -57,6 +73,7 @@ configs/                 pipeline.toml (sources, splits, thresholds), station_al
 data/manifest.json       provenance of every raw file (data itself is not tracked)
 research/                H2 v2 pre-registration, zoning labels, rain-gauge research, run logs
 docs/                    methodology.md, data.md
+notebooks/               Colab notebooks for the final methods (00 to 05)
 reports/                 FINDINGS.md, figures/, tables/, metrics/ (generated)
 src/youbike_patterns/    collect/ cleanse/ organize/ analysis/ visualization/, cli.py
 tests/                   pytest, including Spark MapReduce tests
