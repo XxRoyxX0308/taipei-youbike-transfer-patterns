@@ -1,0 +1,691 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{fontspec}
+\newfontfamily\zhfont{Noto Sans CJK TC}
+\newcommand{\zh}[1]{{\zhfont #1}}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots,fillbetween}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.misc}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{xurl}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+
+\definecolor{ink}{HTML}{13202E}
+\definecolor{oran}{HTML}{E8833A}
+\definecolor{blu}{HTML}{2F6FB0}
+\definecolor{gry}{HTML}{A9B7C6}
+\definecolor{mute}{HTML}{667085}
+\definecolor{cardbg}{HTML}{EDE8DC}
+
+\pgfplotsset{
+  every axis/.append style={font=\small, tick label style={font=\footnotesize}, label style={font=\small},
+    axis line style={mute}, tick style={mute}, grid style={gray!20}},
+}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\textbf{Where and When Taipei Rides}\\[4pt]
+\large Pattern mining on 7.4 million YouBike transfer trips in Taipei, 2023}
+\author{\zh{魏提安} (113590032) \quad \zh{鄞永力} (113590006) \quad \zh{謝尚諳} (114590013)\\[4pt]
+\small Introduction to Big Data Analytics, Prof.\ J.\ H.\ Wang, National Taipei University of Technology}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Many people in Taipei finish an MRT or bus ride on a YouBike. We studied 7,388,479 such transfer rentals from 2023 and asked four questions: do stations form stable types (H1), do morning trips end in work and school areas and evening trips in residential areas (H2), does rain reduce riding (H3), and do a few routes carry most trips (H4). We built a reproducible pipeline that downloads four public datasets, cleans and joins them into one master trip table, and counts trips with Spark MapReduce. Every method was fitted on January to June 2023 and judged once on October to December, against a baseline that could make the pattern appear by chance. All four hypotheses are supported. Four station types repeat with an adjusted Rand index of 0.929, against at most 0.471 for data with no types. Rentals fall by 62.6\% in rainy hours (95\% CI $-70.0\%$ to $-52.8\%$). The busiest 10\% of station pairs carry 78.4\% of trips, against 47.1\% for random pairing and 74.4\% for a gravity model. Our first H2 test was circular and we withdrew it. A second, pre-registered test with station labels from the city zoning map found that morning trips end at work or school stations 14.03 points more often than evening trips, and evening trips end at residential stations 16.12 points more often than morning trips. All results are associations, not causes.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==========================================================
+\section{Question and motivation}
+YouBike is Taipei's public bike system. The city publishes a dataset of \emph{transfer rentals}: bikes rented shortly after an MRT or bus ride. These trips show how people cover the last stretch between public transport and where they need to be. We asked four questions about them:
+
+\begin{itemize}
+\item \textbf{H1}: Do stations form a few stable usage types?
+\item \textbf{H2}: Do morning trips end in work and school areas, and evening trips in residential areas?
+\item \textbf{H3}: Do people ride less in rainy hours than in similar dry hours?
+\item \textbf{H4}: Do a few station-to-station routes carry a large share of all trips?
+\end{itemize}
+
+\noindent We look for patterns; we do not predict anything.
+
+\paragraph{What this project adds.} (1) A pipeline from download to report that runs with one command (\code{ybp run}) and checks every input file against a SHA-256 manifest. (2) Spark MapReduce counts that match two independent implementations. (3) Four hypotheses, each tested on months not used to find the pattern and compared with a baseline. (4) A documented case of a circular result that we found, withdrew and replaced with a pre-registered test. (5) Six Colab notebooks that reproduce the final results from a public data release.
+
+%==========================================================
+\section{Data gathering: four core sources and two added}
+\begin{table}[H]
+\centering\small
+\footnotesize\begin{tabularx}{\textwidth}{>{\raggedright}p{4.9cm}>{\raggedright}X>{\raggedright}p{3.0cm}r}
+\toprule
+Dataset & What it gives & Why we need it & Size\\
+\midrule
+\zh{臺北市轉乘YouBike租借資料}, data.gov.tw 169174 & Rent hour, start and end station names, duration & The trips & 7,388,479 rows\\
+YouBike 2.0 stations, Taipei (data.gov.tw 137993) and New Taipei & Station ID, name, location & Names to IDs and places & 3,459 stations\\
+CWA hourly observations, Taipei station 466920 (CODiS) & Rain per hour, with trace rain & Rainy and dry hours (H3) & 8,760 hours\\
+112\zh{年政府行政機關辦公日曆表}, data.gov.tw 14718 & Workday or day off & Commuting days, make-up workdays & 365 days\\
+\addlinespace
+Taipei zoning map, data.gov.tw 156197 (1 April 2026) & Land-use zone of each area & Station labels for H2 v2 & 15,518 polygons\\
+CWA hourly rain, 17 gauges (CODiS) & Rain per hour at each gauge & Nearest-gauge H3 (exploratory) & 204 gauge-month files\\
+\bottomrule
+\end{tabularx}
+\caption{The four datasets of the main pipeline (top) and the two added for the final H2 and the exploratory H3 (bottom). All are published under the Open Government Data License v1.0. Every file is recorded with its SHA-256 hash in \code{data/manifest.json}; \code{ybp verify} reports 233 of 233 files intact.}
+\label{tab:data}
+\end{table}
+
+\noindent The trips have no rider ID, and times are published only to the hour. Figure~\ref{fig:hourly} shows the daily rhythm of the data: sharp peaks at 8:00 and 18:00 on workdays, and a flat afternoon hill on days off.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.92\textwidth,height=5.2cm,xmin=-0.5,xmax=23.5,ymin=0,
+  xlabel={Hour of day (rent hour)},ylabel={Average rentals per hour},xtick={0,3,...,21,23},
+  legend style={draw=none,fill=none,at={(0.02,0.97)},anchor=north west,font=\small},ymajorgrids]
+\addplot[blu,very thick,mark=*,mark size=1.2pt] table[x=hour,y=workday]{data/hourly.dat};
+\addplot[oran,very thick,mark=*,mark size=1.2pt] table[x=hour,y=dayoff]{data/hourly.dat};
+\legend{Workday (249 days),Day off (116 days)}
+\end{axis}
+\end{tikzpicture}
+\caption{Average transfer rentals per hour in 2023. Workday and day-off are taken from the official government calendar, so make-up Saturdays count as workdays.}
+\label{fig:hourly}
+\end{figure}
+
+%==========================================================
+\section{Cleaning}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  st/.style={rectangle,rounded corners=3pt,draw=ink,fill=cardbg,minimum width=1.6cm,minimum height=1.2cm,inner sep=2pt,align=center,font=\footnotesize},
+  ar/.style={-{Stealth[length=2.2mm]},thick,ink},
+  lb/.style={font=\scriptsize,text=mute,align=center}]
+\node[st] (c) {\textbf{1 Collect}\\4 sources};
+\node[st,right=0.25cm of c] (cl) {\textbf{2 Cleanse}\\drop, fix};
+\node[st,right=0.25cm of cl] (o) {\textbf{3 Organize}\\join};
+\node[st,right=0.25cm of o] (s) {\textbf{4 Store}\\Parquet};
+\node[st,right=0.25cm of s,fill=oran!35] (m) {\textbf{5 MapReduce}\\Spark};
+\node[st,right=0.25cm of m] (a) {\textbf{6 Mine}\\H1--H4, rules};
+\node[st,right=0.25cm of a] (g) {\textbf{7 Govern}\\verify, test};
+\foreach \x/\y in {c/cl,cl/o,o/s,s/m,m/a,a/g}{\draw[ar] (\x) -- (\y);}
+\node[lb,below=0.12cm of c] {7.39 M\\rows};
+\node[lb,below=0.12cm of cl] {7.386 M\\kept};
+\node[lb,below=0.12cm of o] {1 master\\table};
+\node[lb,below=0.12cm of s] {12 monthly\\parts};
+\node[lb,below=0.12cm of m] {3 count\\tables};
+\node[lb,below=0.12cm of a] {learn, then\\test once};
+\node[lb,below=0.12cm of g] {233 files,\\101 tests};
+\end{tikzpicture}
+\caption{The data lifecycle used in Sections 3 to 7. Libraries: requests (collect), pandas (cleanse, organize), pyarrow and Parquet (store), PySpark in local mode (MapReduce, FP-growth), scikit-learn (k-means), numpy and scipy (statistics), matplotlib (figures), pytest and ruff (govern).}
+\label{fig:pipeline}
+\end{figure}
+
+We read 7,388,479 rows and kept 7,386,834. We dropped 7 rows with a missing field, 185 trips shorter than 30 seconds and 1,453 trips longer than 6 hours. No row had an unreadable time, a date outside 2023, or a same-station docking retry. We kept 16,699 exact duplicate rows, because with times given only to the hour they are most likely different trips that happen to look the same.
+
+We fixed two larger problems.
+
+\paragraph{Return time.} The published return time repeats the rent hour in every row, so a ride from 8:50 that lasted 40 minutes still shows 8:00. We rebuilt the return hour as
+\[
+\text{return\_hour} = \left\lfloor \text{rent\_hour} + 30\ \text{min} + \text{duration} \right\rfloor_{\text{hour}} .
+\]
+The 30 minutes place the rental in the middle of its hour, because the rent minute is not published. After the fix, 566,817 trips end in a later hour than they started; in the published data the number was zero.
+
+\paragraph{Station names.} The trips name stations but give no ID. We matched the 2,298 distinct names in four steps (Table~\ref{tab:names}). 99.13\% of trip ends matched, and 98.28\% of trips matched at both ends. The remaining 127,383 trips count in citywide totals but not in station-level analysis.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Matching step & Names & Trip ends & Share of trip ends\\
+\midrule
+Exact & 2,253 & 14,547,644 & 98.47\%\\
+Alias (hand-made list) & 6 & 69,872 & 0.47\%\\
+Wildcard (character lost as ``?'') & 7 & 22,621 & 0.15\%\\
+Fuzzy & 1 & 4,507 & 0.03\%\\
+Unmatched & 31 & 129,024 & 0.87\%\\
+\bottomrule
+\end{tabular}
+\caption{Matching station names in the trips to official station IDs.}
+\label{tab:names}
+\end{table}
+
+\paragraph{Rain and calendar.} The weather data codes trace rain as $-9.8$. We keep it as ``trace'', not as zero. A \emph{rainy} hour has at least 0.5~mm. A \emph{dry} hour has no rain and no trace in that hour and the two hours before, so drizzle and wet roads count as neither. The government calendar marks holidays and make-up workdays; in 2023 there were 17 weekdays off and 6 working weekend days.
+
+%==========================================================
+\section{Adding fields: one trip before and after}
+The master table keeps the raw fields and adds derived ones. Table~\ref{tab:row} follows one real trip from the raw file to the master table.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+Field & Before (raw file) & After (master table)\\
+\midrule
+Rent time & 2023-01-11T08:00:00+08:00 & \code{rent\_hour} 2023-01-11 08:00\\
+Return time & 2023-01-11T08:00:00+08:00 (copy) & \code{return\_hour} \textbf{2023-01-11 09:00} (rebuilt)\\
+Duration & 00:42:38 (text) & \code{duration\_s} 2558\\
+From & \zh{汀州思源街口東南側} & \code{origin\_id} 500106002\\
+To & \zh{敦化基隆路口} & \code{dest\_id} 500101123\\
+Date & 2023-01-11 & \code{split} learn, \code{day\_type} workday, \code{period} am\_peak\\
+Rain (city gauge) & -- & \code{precipitation\_mm} 0.0, \code{is\_rainy} False, \code{is\_dry} False\\
+Zoning & -- & \code{origin\_landuse} mixed, \code{dest\_landuse} mixed\\
+Rain (nearest gauge) & -- & gauge C0AH10, 0.5 mm, \code{is\_rainy\_local} True\\
+\bottomrule
+\end{tabular}
+\caption{One real trip before and after the pipeline. The return hour moves to 9:00 because 8:30 plus 42 minutes passes the hour. The city gauge saw no rain, so the hour is not rainy; it is also not dry, because a dry hour needs no trace in the two hours before. The nearest gauge measured 0.5~mm, which shows why local rain matters.}
+\label{tab:row}
+\end{table}
+
+%==========================================================
+\section{From the sources to one master trip table}
+Table~\ref{tab:joins} shows how the sources become one table with one row per trip: 7,386,834 rows, stored as Parquet in 12 monthly parts. The first four joins form the main pipeline; the last two were added for the final H2 and the exploratory H3.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright}p{3.6cm}>{\raggedright}X>{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+Source & Join key & Fields added to each trip\\
+\midrule
+Station lists & Station name $\rightarrow$ station ID, for start and end & \code{origin\_id}, \code{dest\_id} (locations stay in the station table)\\
+Calendar & Date & \code{day\_type}\\
+Weather, station 466920 & Hour & \code{precipitation\_mm}, \code{is\_rainy}, \code{is\_dry}\\
+Hours table & Rent hour & \code{split}, \code{period}, \code{hour\_of\_day}\\
+Zoning labels & Station ID, for start and end & \code{origin\_landuse}, \code{dest\_landuse}\\
+Nearest rain gauge & Start station $\rightarrow$ gauge, then gauge and hour & \code{origin\_gauge\_id}, \code{rain\_local\_mm}, \code{is\_rainy\_local}, \code{is\_dry\_local}\\
+\bottomrule
+\end{tabularx}
+\caption{Joins that build the master trip table. The last two rows were added for the final H2 and the exploratory H3.}
+\label{tab:joins}
+\end{table}
+
+%==========================================================
+\section{Spark MapReduce: three count tables}
+One pass of Spark MapReduce over the master table produces three count tables (Figure~\ref{fig:mr}). The map step turns each trip into key--value pairs, for example \emph{(\zh{福林公園}, 08:00, rent) $\mapsto$ 1}; the reduce step (\code{reduceByKey}) adds the values for each key. All later mining runs on these tables, except FP-growth, which needs the items of each trip.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  bx/.style={rectangle,rounded corners=3pt,draw=ink,minimum height=1.3cm,align=center,font=\small},
+  tb/.style={rectangle,rounded corners=2pt,fill=cardbg,minimum width=4.4cm,minimum height=0.62cm,align=left,font=\footnotesize,anchor=west},
+  ar/.style={-{Stealth[length=2.2mm]},thick,ink}]
+\node[bx,fill=cardbg,minimum width=2.4cm] (t) {\textbf{7.4 M trips}\\master table};
+\node[bx,fill=oran!35,minimum width=2.6cm,right=0.8cm of t] (map) {\textbf{Map}\\trip $\rightarrow$ (key, 1)};
+\node[bx,fill=oran!35,minimum width=2.6cm,right=0.8cm of map] (red) {\textbf{Reduce}\\add per key};
+\draw[ar] (t)--(map); \draw[ar] (map)--(red);
+\node[tb] (a) at ($(red.east)+(0.8,0.8)$) {\textbf{hourly\_rentals}\quad 8,760 rows $\rightarrow$ H3};
+\node[tb] (b) at ($(red.east)+(0.8,0)$) {\textbf{station\_hour}\quad 4,620,909 rows $\rightarrow$ H1};
+\node[tb] (c) at ($(red.east)+(0.8,-0.8)$) {\textbf{od\_pairs}\quad 938,862 rows $\rightarrow$ H4};
+\foreach \n in {a,b,c}{\draw[ar] (red.east) -- (\n.west);}
+\end{tikzpicture}
+\caption{Spark MapReduce turns 7.4 million trips into three small tables. Spark returns 7,759 hours with rentals; the other 1,001 hours of the year are added as zero.}
+\label{fig:mr}
+\end{figure}
+
+\noindent To check the counts, we repeated them with Spark DataFrames and with pandas: 0 keys differed. The RDD version is slower (1,915 s against 55 s for the full year), but we kept it because it shows the map and reduce steps explicitly. Spark ran in local mode on one computer (\code{local[*]}); no Hadoop cluster was used. On Windows, Parquet files are read with pyarrow and passed to Spark, because Spark's own Parquet reader needs Hadoop's \code{winutils}.
+
+%==========================================================
+\section{Mining and validation}
+\paragraph{Time split.} Every method is fitted on \emph{learn} (January to June 2023), checked on \emph{validate} (July to September) and judged once on \emph{test} (October to December). The pass marks are written in \code{configs/pipeline.toml}.
+
+\subsection{H1: station types}
+\paragraph{Method.} Each station gets a profile of 72 values: 18 hours (6:00 to 23:00) $\times$ rentals and returns $\times$ workdays and days off. Counts are averaged per day of each day type and scaled to sum to 1. We take the square root of each share (Hellinger distance), so that Euclidean distance compares the shape of the day and not the volume:
+\[
+x_s=\sqrt{p_s},\qquad \min_{\mu_1,\dots,\mu_4}\ \sum_s \lVert x_s-\mu_{c(s)}\rVert^2 .
+\]
+We use k-means with $k=4$ (scikit-learn, 25 restarts) on stations with at least 100 trip ends per month. To test stability, we apply the learned types to the test months, cluster the test months again, and compare the two labelings with the adjusted Rand index (ARI; 1 means identical, 0 means chance). The comparison baseline is data with no real types: a multinomial null that keeps each station's volume but draws its hours from the city average, and a null that shuffles each station's hours, 20 replicates each.
+
+\paragraph{Result and check.} k-means found four types among 1,222 stations: AM-arrival (257), PM-arrival (355), balanced (320) and rental-heavy (290). Figure~\ref{fig:profiles} shows their profiles. AM-arrival stations receive bikes at 8:00 on workdays; PM-arrival stations receive them at 18:00. Rental-heavy stations mostly send bikes out. On days off, all types flatten.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.4cm,vertical sep=1.5cm},
+  width=0.48\textwidth,height=4.2cm,xmin=6,xmax=23,xtick={6,9,12,15,18,21},ymin=0,
+  ymajorgrids,scaled y ticks=false,yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}]
+\nextgroupplot[title={Workday, rentals},ylabel={Share of profile}]
+\addplot[oran,thick] table[x=hour,y=am]{data/prof_workday_departures.dat};
+\addplot[blu,thick] table[x=hour,y=pm]{data/prof_workday_departures.dat};
+\addplot[gry,very thick] table[x=hour,y=bal]{data/prof_workday_departures.dat};
+\addplot[ink,thick] table[x=hour,y=rh]{data/prof_workday_departures.dat};
+\nextgroupplot[title={Workday, returns},legend columns=4,legend to name=proflegend,legend style={draw=none,font=\footnotesize,/tikz/every even column/.append style={column sep=8pt}}]
+\addplot[oran,thick] table[x=hour,y=am]{data/prof_workday_arrivals.dat};
+\addplot[blu,thick] table[x=hour,y=pm]{data/prof_workday_arrivals.dat};
+\addplot[gry,very thick] table[x=hour,y=bal]{data/prof_workday_arrivals.dat};
+\addplot[ink,thick] table[x=hour,y=rh]{data/prof_workday_arrivals.dat};
+\legend{AM-arrival,PM-arrival,balanced,rental-heavy}
+\nextgroupplot[title={Day off, rentals},ylabel={Share of profile},xlabel={Hour}]
+\addplot[oran,thick] table[x=hour,y=am]{data/prof_day_off_departures.dat};
+\addplot[blu,thick] table[x=hour,y=pm]{data/prof_day_off_departures.dat};
+\addplot[gry,very thick] table[x=hour,y=bal]{data/prof_day_off_departures.dat};
+\addplot[ink,thick] table[x=hour,y=rh]{data/prof_day_off_departures.dat};
+\nextgroupplot[title={Day off, returns},xlabel={Hour}]
+\addplot[oran,thick] table[x=hour,y=am]{data/prof_day_off_arrivals.dat};
+\addplot[blu,thick] table[x=hour,y=pm]{data/prof_day_off_arrivals.dat};
+\addplot[gry,very thick] table[x=hour,y=bal]{data/prof_day_off_arrivals.dat};
+\addplot[ink,thick] table[x=hour,y=rh]{data/prof_day_off_arrivals.dat};
+\end{groupplot}
+\end{tikzpicture}\\[2pt]
+\ref{proflegend}
+\caption{Average profile of each station type (learn months). Each station's 72 values sum to 1, so the curves show the shape of the day, not the volume.}
+\label{fig:profiles}
+\end{figure}
+
+Figure~\ref{fig:scatter} places every station by two numbers from its profile and on the map. The types separate mainly along one axis, the share of trip ends that are rentals. On the map, rental-heavy stations sit along the MRT lines: 85.5\% of them are within 300~m of an MRT station, against 18.4\% of balanced and about 4\% of AM-arrival and PM-arrival stations.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.48\textwidth,height=6.6cm,xmin=0,xmax=1,ymin=-0.4,ymax=0.7,
+  xlabel={Share of trip ends that are rentals},ylabel={AM minus PM arrival share},ymajorgrids,xmajorgrids,
+  xticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber{\pgfmathresult}\%},
+  scatter/classes={a={mark=*,oran},b={mark=*,blu},c={mark=*,gry},d={mark=*,ink}}]
+\addplot[only marks,mark=*,mark size=0.7pt,gry,opacity=0.8] table[x=x,y=y]{data/sc_bal.dat};
+\addplot[only marks,mark=*,mark size=0.7pt,blu,opacity=0.8] table[x=x,y=y]{data/sc_pm.dat};
+\addplot[only marks,mark=*,mark size=0.7pt,oran,opacity=0.8] table[x=x,y=y]{data/sc_am.dat};
+\addplot[only marks,mark=*,mark size=0.7pt,ink,opacity=0.8] table[x=x,y=y]{data/sc_rh.dat};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.44\textwidth,height=7.1cm,xmin=121.46,xmax=121.63,ymin=24.97,ymax=25.17,
+  axis equal image,ticks=none,axis line style={gry},
+  legend style={draw=none,fill=white,fill opacity=0.85,text opacity=1,font=\scriptsize,at={(0.0,1.0)},anchor=north west,legend cell align=left}]
+\addplot[only marks,mark=*,mark size=0.6pt,gry] table[x=lon,y=lat]{data/sc_bal.dat};
+\addplot[only marks,mark=*,mark size=0.6pt,blu] table[x=lon,y=lat]{data/sc_pm.dat};
+\addplot[only marks,mark=*,mark size=0.6pt,oran] table[x=lon,y=lat]{data/sc_am.dat};
+\addplot[only marks,mark=*,mark size=0.8pt,ink] table[x=lon,y=lat]{data/sc_rh.dat};
+\addplot[mute,thin,opacity=0.9,unbounded coords=jump] table[x=lon,y=lat]{data/mrt.dat};
+\legend{balanced,PM-arrival,AM-arrival,rental-heavy,MRT lines}
+\end{axis}
+\end{tikzpicture}
+\caption{Left: each of the 1,222 typed stations by its rental share and its morning-minus-evening arrival share. Right: the same stations on the map with the MRT lines in grey (station coordinates from the open \code{northern-taiwan-metro-stations} list; lines are drawn straight between stations).}
+\label{fig:scatter}
+\end{figure}
+
+\paragraph{Stability.} The types repeat in the test months with ARI 0.929 and 90.0\% of stations keeping their type (pass marks: 0.5 and 70\%). The validate months give ARI 0.897. Figure~\ref{fig:h1null} compares this with data that has no real types: the best of 20 multinomial replicates reaches 0.471 and the best hour-shuffle replicate 0.439. The real types repeat about twice as well. A second split, with whole days shuffled within each month and day type and cut 80/10/10, gives ARI 0.898.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar,width=0.42\textwidth,height=4.4cm,xmin=0,xmax=1.08,bar width=9pt,
+  ytick={0,1,2},yticklabels={hour-shuffle null,multinomial null,real stations},ytick style={draw=none},
+  xlabel={Test ARI},nodes near coords,nodes near coords style={font=\footnotesize,/pgf/number format/precision=3},
+  enlarge y limits=0.3,xmajorgrids]
+\addplot[area legend,fill=gry,draw=none] coordinates {(0.439,0) (0.471,1)};
+\addplot[area legend,fill=ink,draw=none] coordinates {(0.929,2)};
+\draw[oran,dashed,thick] (axis cs:0.5,-0.6) -- (axis cs:0.5,2.6);
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.45\textwidth,height=4.4cm,ymin=0,ymax=1.05,xtick={0,1,2,3,4},xticklabels={0,50,100,200,500},
+  xlabel={Minimum trip ends per station-month},ylabel={Test ARI},ymajorgrids,
+  legend style={draw=none,fill=none,font=\footnotesize,at={(0.98,0.38)},anchor=east}]
+\addplot[ink,very thick,mark=*] table[x=thr,y=real]{data/h1sweep.dat};
+\addplot[gry,very thick,mark=square*] table[x=thr,y=nullmax]{data/h1sweep.dat};
+\draw[oran,dashed] (axis cs:2,0) -- (axis cs:2,1.05);
+\legend{real stations,best null}
+\end{axis}
+\end{tikzpicture}
+\caption{Left: real station types repeat far better than data with no types; the dashed line is the original pass mark of 0.5. Right: the activity threshold matters. Without one, quiet stations are mostly noise and the null (0.945) beats the real data (0.702). The main threshold of 100 (dashed) was fixed before this sweep.}
+\label{fig:h1null}
+\end{figure}
+
+\noindent Two cautions belong with this result. First, $k=4$ is our modelling choice: silhouette is best at $k=2$ (0.344) and the gap statistic does not pick any $k$. We keep $k=4$ because it separates morning and evening arrival, and we report $k=2$ (test ARI 0.987 on the day split) next to it. Second, the pass mark of 0.5 turned out weak, because data with no types already reaches 0.471. The comparison with the null, not the fixed mark, is the real evidence.
+
+\subsection{H2: morning to work and school, evening home}
+\paragraph{Method (v2).} Each Taipei City station is labelled from the zoning map alone, using the land within 150~m: \emph{work/school} if commercial, industrial and school land cover at least 40\% and at least 1.5 times the residential land; \emph{residential} in the opposite case; \emph{mixed} otherwise. On workdays in the test months we measure
+\begin{align*}
+\Delta_W &= P(\text{end at work/school}\mid\text{AM}) - P(\text{end at work/school}\mid\text{PM}),\\
+\Delta_R &= P(\text{end residential}\mid\text{PM}) - P(\text{end residential}\mid\text{AM}),
+\end{align*}
+with AM = 7:00--10:00 and PM = 17:00--20:00. Each half passes only if all four conditions hold: Holm-adjusted $p\le 0.05$ against a volume-matched null (2,000 draws), a 95\% day-bootstrap interval above 0 (2,000 resamples of whole days), an effect of at least 2 points, and an effect above the 95th percentile of a shuffled-label null (1,000 shuffles). The rules were committed before any trip data was read for this test.
+
+The first version of this test (v1) was circular and was withdrawn; Section~\ref{sec:held} explains why.
+
+\paragraph{The pre-registered test (v2).} The new labels come from the zoning map, which knows nothing about trips. At 150~m, 474 stations are work/school, 526 residential and 826 mixed. Of these, 1,305 stations had at least one trip end in the test months (371 work/school, 345 residential). The rules, thresholds and nulls were committed (\code{8e7d574}) before any trip data was read for the test. One agent wrote the analysis script and a fresh agent ran it once. A separate reviewer recomputed both effects with its own script and got the same numbers.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar,width=0.36\textwidth,height=4.6cm,xmin=-2,xmax=45,bar width=6pt,
+  ytick={0,1,2},yticklabels={random labels,H1 clusters,naming rule only},ytick style={draw=none},
+  xlabel={Effect (points)},title={\small v1: circular labels},enlarge y limits=0.35,xmajorgrids,
+  legend style={draw=none,fill=none,font=\footnotesize,at={(0.5,-0.42)},anchor=north,legend columns=2}]
+\addplot[area legend,fill=oran,draw=none] coordinates {(0.0,0) (32.2,1) (37.2,2)};
+\addplot[area legend,fill=blu,draw=none] coordinates {(0.1,0) (30.1,1) (37.4,2)};
+\legend{work,home}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[ybar,width=0.46\textwidth,height=4.6cm,ymin=0,ymax=19,bar width=13pt,
+  xtick={0,1},xticklabels={$\Delta_W$ work/school,$\Delta_R$ residential},xtick style={draw=none},
+  ylabel={Points},title={\small v2: zoning labels, test months},enlarge x limits=0.45,ymajorgrids,
+  legend style={draw=none,fill=none,font=\scriptsize,at={(0.5,-0.32)},anchor=north,legend columns=3}]
+\addplot[area legend,fill=ink,draw=none,nodes near coords,nodes near coords style={font=\footnotesize}] coordinates {(0,14.03) (1,16.12)};
+\addplot[area legend,fill=gry,draw=none] coordinates {(0,3.05) (1,2.69)};
+\addplot[area legend,fill=gry!50,draw=none] coordinates {(0,4.02) (1,3.35)};
+\legend{observed,shuffled 95th pct,volume null 97.5th pct}
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the withdrawn v1 test. Labels built from arrival times reproduce the effect without any mining; random labels give none. Right: the v2 test with labels from zoning. Both effects are about five times larger than the 95th percentile of their nulls.}
+\label{fig:h2}
+\end{figure}
+
+\paragraph{Result.} On workdays in the test months (63 days, 255,861 morning and 311,175 evening trips), morning trips end at work/school stations 14.03 points more often than evening trips ($\Delta_W$, 95\% CI 13.69 to 14.36). Evening trips end at residential stations 16.12 points more often than morning trips ($\Delta_R$, 95\% CI 15.84 to 16.39). Both halves pass all four conditions: Holm-adjusted $p=0.001$ (no null draw reached the observed effect), interval above 0, at least 2 points, and above the shuffled-label 95th percentile (3.05 and 2.69). The validate months give 14.73 and 16.48 and also pass. H2 is supported as an association at zoning level.
+
+\paragraph{Sensitivity.} Figure~\ref{fig:h2sens} shows that every pre-specified variation also passes. The largest change comes from leaving out the 59 stations of the NTU main campus: $\Delta_W$ falls to 9.95 points, so the campus carries part of the work/school effect but does not explain it. At 500~m the labels blur and $\Delta_R$ drops to 7.01, still above its null. ``Without industrial land'' was added after the pre-registration and is marked as not pre-specified.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar,width=0.9\textwidth,height=7.2cm,xmin=0,xmax=19,bar width=4.5pt,
+  ytick={0,...,8},yticklabels={primary (150 m),200 m,300 m,500 m,government land as work,without NTU campus,MRT-matched null (S1),continuous shares (S3)*,without industrial land$^\dagger$},
+  y dir=reverse,ytick style={draw=none},xlabel={Effect (points), test months},xmajorgrids,enlarge y limits=0.07,
+  legend style={draw=none,fill=none,font=\footnotesize,at={(0.5,-0.18)},anchor=north,legend columns=2}]
+\addplot[area legend,fill=oran,draw=none] table[x=w,y=i]{data/h2sens.dat};
+\addplot[area legend,fill=blu,draw=none] table[x=r,y=i]{data/h2sens.dat};
+\legend{$\Delta_W$,$\Delta_R$}
+\end{axis}
+\end{tikzpicture}
+\caption{H2 sensitivity analyses. All pass the four conditions; none can change the verdict. *S3 uses continuous land shares, for which the label nulls are not defined, so it has an interval but no null. $^\dagger$Not pre-specified.}
+\label{fig:h2sens}
+\end{figure}
+
+\paragraph{External checks of the labels.} We compared the share of work/school stations in each of Taipei's 12 districts with the Ministry of the Interior's telecom day and night population for November 2023 (and November 2020). The correlations point the expected way but are weak and not significant ($\rho=0.315$ for work/school, $\rho=-0.459$ for residential, $p>0.1$); with 12 districts this is only a coarse check. We also planned to compare the zoning labels with OpenStreetMap as of 2023. That check could not be done: the ohsome API we planned to use had shut down, the public Overpass servers returned errors, and the computer ran out of memory. It stays as future work.
+
+\subsection{H3: fewer rides in the rain}
+\paragraph{Method.} Each rainy hour in service hours is compared with dry hours at the same hour of day, on the same day type, in the same split, within $\pm14$ days, with at least 3 matches:
+\[
+\ell_t=\ln\frac{y_t+1}{\bar y_{C(t)}+1},\qquad \Delta=\exp\!\Big(\tfrac{1}{T}\sum_t \ell_t\Big)-1 .
+\]
+The 95\% interval comes from 2,000 cluster-bootstrap resamples of whole rainy days, because rainy hours come in runs. A placebo applies the same method to dry hours, where the effect should be near zero.
+
+\paragraph{Result and check.} In the test months, rentals in the 96 rainy hours (on 21 days) were 62.6\% lower than in matched dry hours (95\% CI $-70.0\%$ to $-52.8\%$). The placebo, dry against dry, gives $-0.7\%$, so the matching itself is fair. Every one of the 96 rainy hours lies below its dry expectation (Figure~\ref{fig:h3}, left). Learn ($-64.1\%$) and validate ($-70.1\%$) agree. The validate figure includes 3 August 2023, when no bikes were rented in service hours; without that day it is $-55.7\%$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.44\textwidth,height=6cm,xmin=0,xmax=2600,ymin=0,ymax=2600,axis equal image,
+  xlabel={Expected rentals (matched dry hours)},ylabel={Rentals in the rainy hour},xmajorgrids,ymajorgrids,
+  scaled ticks=false,tick label style={/pgf/number format/1000 sep={,}}]
+\addplot[mute,dashed,domain=0:2600] {x};
+\addplot[only marks,mark=*,mark size=1.6pt,blu,opacity=0.75] table[x=x,y=y]{data/rain.dat};
+\node[font=\footnotesize,text=mute,anchor=south east] at (axis cs:2550,2250) {$y=x$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[xbar,width=0.4\textwidth,height=6.6cm,xmin=-80,xmax=0,bar width=4.5pt,
+  ytick={0,...,12},yticklabels from table={data/gauges.dat}{gauge},y dir=reverse,ytick style={draw=none},
+  xlabel={Change in rainy hours (\%)},xmajorgrids,enlarge y limits=0.06,tick label style={font=\scriptsize}]
+\addplot[area legend,fill=blu!70,draw=none] table[x=change,y=i]{data/gauges.dat};
+\draw[ink,thick] (axis cs:-64.0,-0.8) -- (axis cs:-64.0,12.8);
+\node[font=\scriptsize,ink,anchor=north west,fill=white,inner sep=1pt] at (axis cs:-63.5,12.6) {pooled $-64.0\%$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: each of the 96 rainy test hours against the rentals expected from matched dry hours; all fall below $y=x$. Right (exploratory): the same comparison with each station's nearest rain gauge, by gauge area, sorted by rental weight. C0A980 serves 4 stations with 0.1\% of the weight.}
+\label{fig:h3}
+\end{figure}
+
+\paragraph{Local rain (exploratory).} One gauge stands for the whole city, but showers are local: the citywide gauge recorded rain in only 25\% of Nangang's rainy hours. We found 17 CWA gauges with complete 2023 hourly data; 13 of them are the nearest gauge for the typed stations, with a median distance of 1.72~km instead of 4.56~km. With each station's nearest gauge and the same method, the pooled change is $-64.0\%$ (95\% CI $-70.6\%$ to $-55.2\%$), with a placebo of $-1.3\%$. Because this analysis was planned after the citywide result was known, it is labelled exploratory and does not change the verdict. It shows that local rain confirms the main result.
+
+\subsection{H4: a few routes carry most trips}
+\paragraph{Method.} For ordered station pairs ($o\neq d$) in the test months, $S(x)$ is the share of trips carried by the busiest $x$ of pairs. We compare it with two baselines, each drawn 20 times with the same total trips:
+\[
+P_{\text{ind}}(o,d)\propto O_o A_d,\qquad T^{\text{grav}}_{od}=a_o\, b_d\, f\big(\text{band}(\text{dist}_{od})\big).
+\]
+The \emph{independent} model keeps how busy each station is but ignores distance. The \emph{gravity} model also keeps every station's real departures and arrivals ($a_o$, $b_d$, fitted by iterative proportional fitting) and the real pattern of trip lengths ($f$, in 0.1~km bands, fitted on learn). H4 passes if the top 10\% of pairs carry at least 50\% of trips and more than every independent sample.
+
+\paragraph{Result and check.} In the test months, 1,501,337 trips used 131,803 ordered station pairs. The busiest 10\% of pairs carried 78.4\% of trips (Figure~\ref{fig:h4}). Random pairing gives 47.1\%, so H4 is supported. The gravity model, which keeps station sizes and the real pattern of trip lengths, gives 74.4\%: big stations close together explain most of the concentration. The gap is largest at the very top: the busiest 1\% of pairs carry 44.9\% of trips, against 35.3\% in the gravity model. The independent model's average trip is 5.2~km; real and gravity trips average 0.96 and 0.98~km.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.6\textwidth,height=5.8cm,ymin=0,ymax=110,xtick={0,1,2,3,4},
+  xticklabels={top 0.1\%,top 1\%,top 5\%,top 10\%,top 20\%},ylabel={Share of trips (\%)},ymajorgrids,
+  legend style={draw=none,fill=none,font=\footnotesize,at={(0.02,0.98)},anchor=north west}]
+\addplot[ink,very thick,mark=*] table[x=i,y=obs]{data/h4.dat};
+\addplot[blu,very thick,mark=*] table[x=i,y=grav]{data/h4.dat};
+\addplot[gry,very thick,mark=*] table[x=i,y=ind]{data/h4.dat};
+\legend{observed,gravity (size + distance),independent (size only)}
+\node[font=\footnotesize,ink,anchor=south] at (axis cs:3,79.5) {78.4};
+\node[font=\footnotesize,blu,anchor=north] at (axis cs:3,73) {74.4};
+\node[font=\footnotesize,mute,anchor=north] at (axis cs:3,46) {47.1};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{minipage}[b]{0.36\textwidth}\scriptsize
+\begin{tabular}{@{}>{\raggedright}p{4.1cm}r@{}}
+\toprule
+Corridor, 2023 & Trips\\
+\midrule
+MRT Jiantan Exit 2 $\rightarrow$ Bailing Elementary & 26,214\\
+MRT Jiannan Rd.\ Exit 2 $\rightarrow$ Lequn 2nd \& Jingye 4th Rd. & 24,765\\
+MRT Taipei 101/World Trade Center $\rightarrow$ Taipei Medical University & 22,356\\
+MRT Qiyan $\rightarrow$ Qingjiang Elementary & 22,070\\
+MRT Gongguan $\rightarrow$ NTUST & 20,718\\
+\bottomrule
+\end{tabular}\vspace{2pt}
+\end{minipage}
+\caption{Left: share of test-month trips carried by the busiest pairs, real against two baselines. Right: the five busiest corridors of 2023. All start at an MRT exit; most end at a school.}
+\label{fig:h4}
+\end{figure}
+
+\subsection{FP-growth rules}
+\paragraph{Method.} Each trip becomes a transaction of six items: period, day type, weather, start station type, end station type and duration band ($<5$, 5--10, 10--20, $\ge20$ minutes). Spark MLlib's FP-growth mines rules on learn with support $\ge 0.02$, confidence $\ge 0.30$ and lift $\ge 1.2$, where
+\[
+\text{conf}(X\Rightarrow Y)=\frac{\text{supp}(X\cup Y)}{\text{supp}(X)},\qquad \text{lift}=\frac{\text{conf}(X\Rightarrow Y)}{\text{supp}(Y)} .
+\]
+A rule \emph{holds} if its test confidence and lift still pass the same thresholds.
+
+\paragraph{Result and check.} FP-growth found 267 rules on 4,244,813 learn trips; 238 (89\%) still hold on the 1,579,738 test trips. Table~\ref{tab:fp} lists the strongest by test lift. In the type names, ``hub'' is the rental-heavy type. Off-peak trips between two hubs last 20 minutes or more 43\% of the time, almost three times the overall rate. These look like leisure rides between MRT areas rather than last-mile hops; that reading is our interpretation and was not tested.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{llrrr}
+\toprule
+If the trip has & Then & Confidence & Lift & Support\\
+\midrule
+start hub, end hub, off-peak, dry & $\ge$20 min & 0.43 & 2.96 & 0.020\\
+start hub, end hub, off-peak & $\ge$20 min & 0.42 & 2.91 & 0.025\\
+start hub, end hub, dry & $\ge$20 min & 0.39 & 2.68 & 0.031\\
+$\ge$20 min, start hub, off-peak & end hub & 0.41 & 2.70 & 0.025\\
+\bottomrule
+\end{tabular}
+\caption{The four strongest FP-growth rules, with test-month values. All four describe one pattern seen from different sides.}
+\label{tab:fp}
+\end{table}
+
+%==========================================================
+\section{What held and what failed}\label{sec:held}
+H1, H3 and H4 were supported by the first tests and stayed supported. H2 was first reported as supported and then withdrawn, because the test was circular; a second, pre-registered test (Section~7.2) is supported.
+
+\paragraph{Why the first H2 test failed.} Our first H2 test used the H1 types as labels. The code named the AM-arrival type ``office'' and the PM-arrival type ``residential'', because of when bikes arrive there. The test then asked whether morning trips end at ``office'' stations. The answer had to be yes. Figure~\ref{fig:h2}, left, shows the proof: a naming rule with no clustering at all (``office'' if a station has more morning than evening arrivals) gives a larger effect than our clusters, and random labels give zero. The effect came from the definition, not from finding offices. We withdrew H2 two days after first reporting it, and renamed the types neutrally.
+
+\paragraph{How v2 fixed it.} The new labels come from the zoning map, a source that knows nothing about trips. The rules were written and committed before the test data was read, and the test was run once. The v2 effects (+14.03 and +16.12 points) are about half of the circular v1 effects (+32.2 and +30.1), which is what we would expect once the labels stop containing the answer.
+
+%==========================================================
+\section{Project timeline: how we corrected the work}\label{sec:timeline}
+Table~\ref{tab:timeline} lists the steps we followed and when each correction was made. Commit hashes refer to the public repository, so every row can be checked with \code{git log}. Times are Taipei time.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright}p{2.3cm}>{\raggedright}X>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+When & What happened & Evidence\\
+\midrule
+\multicolumn{3}{l}{\textbf{Before the presentation}}\\
+29--30 Nov & Proposal written. A first data check finds that the return time repeats the rent hour in every row and that some station names contain ``?''. A review rewrites H1, which could not fail as first worded. First Spark test on Windows: RDD jobs crash, Parquet writing fails. & Proposal files\\
+30 Nov & One-page proposal with H1 to H4 and the learn, validate, test split. & Proposal files\\
+5 Dec & Full pipeline and first 2023 results; all four hypotheses reported as supported. Gravity baseline for H4 and typhoon check for H3 added. & \code{aec96fe}, \code{e6c1138}\\
+6 Dec & Independent audit recomputes the results from raw files. It finds that H2 is circular and that the H1 pass mark is weak, and adds the report of the 127,383 trips with an unmatched end. & \code{2076caa}--\code{fc85154}\\
+7 Dec & Team decisions: H2 v1 withdrawn as circular; $k=4$ stated as a choice; activity sweep and whole-day split added; project trimmed to the proposal's scope. & \code{b1a965e}, \code{626eeba}\\
+7--8 Dec & H1 gets two null models, a null for each activity threshold, the gap statistic and neutral type names. PR~\#1 merged. & \code{39b4de0}, \code{d6e5b12}, \code{18d4e9d}\\
+13 Dec & Numbers for the slides recounted with separate code: no mismatch. & Presentation data\\
+14 Dec & Presentation. H1, H3 and H4 shown as supported; H2 shown as withdrawn, with the plan to retest it with zoning labels. & Slides\\
+\addlinespace
+\multicolumn{3}{l}{\textbf{After the presentation}}\\
+15 Dec & Station labels from the zoning map for 1,826 stations. A second reading of the zoning codes moves the Dunhua corridor to commercial (amendment A19). Telecom check of the labels: weak, expected direction. OpenStreetMap check: not determinable. Rain gauge research: 17 gauges, 13 used. & \code{research/}\\
+15 Dec, 18:07 & H2 v2 rules, thresholds and nulls committed before any trip data was read for the test. & \code{8e7d574}\\
+15 Dec, 22:02 & H2 v2 and the nearest-gauge H3 run once by a fresh agent. H2 supported; local rain $-64.0\%$ (exploratory). & Run logs\\
+15 Dec, 22:10 & Results committed and pushed together with the pre-registration (deviation P1). & \code{f7bfea4}\\
+15 Dec, 22:18 & Zoning and gauge files added to the manifest; spatial libraries pinned (deviation D1 closed). & \code{f849fc8}\\
+15 Dec, 22:48 & Master table v2, H2 v2 and local-rain H3 inside \code{ybp run}, with a test that reproduces every stored number. PR~\#2 merged. & \code{352a823}, \code{d0fca54}, \code{98ba474}\\
+15 Dec & Independent recomputation of $\Delta_W$ and $\Delta_R$ with separate code: exact match. PR~\#3 merged. & \code{1f3824f}, \code{40bd13c}\\
+16 Dec & Six Colab notebooks that rerun the final methods from the data release. PR~\#4 merged. The H2 notebook run in Colab: 930 matches, 0 differences. & \code{dfcf9cf}\\
+\bottomrule
+\end{tabularx}
+\caption{Project timeline. The main corrections after the presentation are the pre-registered H2 v2, the local rain data, the move of both into the pipeline, and notebooks that let anyone repeat the results.}
+\label{tab:timeline}
+\end{table}
+
+%==========================================================
+\section{Difficulties and how we handled them}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright}p{4.2cm}>{\raggedright}p{4.1cm}>{\raggedright\arraybackslash}X}
+\toprule
+Problem & Why it mattered & What we did\\
+\midrule
+Return time copies the rent hour & No arrival times for H1 & Rebuilt from the duration\\
+Station names, no IDs & No locations, no station analysis & Exact, alias, wildcard and fuzzy matching; 0.87\% of trip ends unmatched\\
+Trace rain coded as $-9.8$ & Drizzle could count as dry & Trace hours are neither rainy nor dry\\
+Holidays and make-up workdays & Weekday $\neq$ workday & Official government calendar\\
+Spark on Windows & Parquet writing failed, RDD jobs crashed & pyarrow for files, newer PySpark, plain Python mappers\\
+No natural number of types & $k=4$ is not given by the data & Called it a choice; reported $k=2$ next to it\\
+Weak H1 pass mark & Null data reaches 0.471 & Compared with null data\\
+Circular H2 labels & The first H2 result meant nothing & Withdrew it; pre-registered a zoning-based test and ran it once\\
+Ambiguous zoning codes & The Dunhua corridor was classed ``other'' & A second reading moved it to commercial, based on the zoning regulation (amendment A19)\\
+Zoning map only from 2026 & Trips are from 2023 & Used it and listed the gap as a limit\\
+OSM check blocked & No second land-use source & Recorded as not determinable; future work\\
+One rain gauge for the city & Local showers are missed & Nearest-gauge version, exploratory\\
+Missing config on the main branch & The pipeline could not rebuild its own H1 tags & Added the missing station keyword lists\\
+Concentration alone proves little & Random pairing already gives 47.1\% & Added a gravity model\\
+AI-written code can be wrong & Wrong numbers could reach the report & Recomputed key numbers from raw data with separate code\\
+\bottomrule
+\end{tabularx}
+\caption{The main difficulties. The full list, with evidence for each row, is in \code{research/final\_report\_notes/difficulties.md}.}
+\end{table}
+
+%==========================================================
+\section{What we achieved after fixing them}
+\begin{itemize}
+\item \textbf{An audit of our own results.} A separate review recomputed the main numbers from raw files. It found the circular H2 test and the weak H1 pass mark, and its fixes were merged into the main branch (PR~\#1).
+\item \textbf{Null models for every claim.} H1 is compared with data that has no types, H2 with shuffled and volume-matched labels, H3 with a dry-against-dry placebo, and H4 with random and gravity baselines.
+\item \textbf{Neutral type names.} The H1 types are named by what they show (AM-arrival, PM-arrival, balanced, rental-heavy), not by what we assumed (``office'', ``residential'').
+\item \textbf{A pre-registered H2.} Rules committed before the test, run once by an agent that did not write the script, and recomputed independently.
+\item \textbf{One pipeline for the final methods.} The master table, the final H2 and the exploratory H3 run inside \code{ybp run} (PR~\#2), with a test that asserts every committed number is reproduced.
+\item \textbf{Notebooks anyone can run.} Six Colab notebooks reproduce the final results from a public data release (PR~\#4).
+\end{itemize}
+
+\subsection{Reproducibility}
+The repository is public:\\ \url{https://github.com/XxRoyxX0308/taipei-youbike-transfer-patterns}. The command \code{ybp run} downloads the data, checks every file against \code{data/manifest.json}, and rebuilds all tables, metrics and figures. The test suite has 101 tests, including one that asserts the pipeline reproduces every committed H2 and H3 number. A data release (\code{v-final-data}, 20 files with SHA-256 sums) holds the processed inputs. Six Colab notebooks, one for the master table and one for each analysis, install the package at a fixed commit, download the release, rerun the final methods and compare every number with the committed results; all report 0 differences, and the H2 notebook was confirmed in Colab (930 matches). The pre-registration, run logs and an independent recomputation of the H2 effects are in \code{research/}.
+
+\subsection{Use of AI tools}
+We used AI coding assistants (Claude Code) to help write code and draft documents. All design decisions were made by the team, and every reported number was recomputed from the raw data with separate code. For the final H2 test, one agent wrote the analysis script and a fresh agent with no access to the authoring conversation ran it once. A separate reviewer (Claude, chat assistant) recomputed $\Delta_W$ and $\Delta_R$ with its own script and obtained the same values.
+
+%==========================================================
+\section{Final results}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright}p{3.9cm}>{\raggedright}p{4.1cm}>{\raggedright}X l}
+\toprule
+Hypothesis & Result (test months) & Baseline & Verdict\\
+\midrule
+H1 station types & ARI 0.929, 90.0\% keep type & best null 0.471 & Supported\\
+H2 work/school (v2) & $\Delta_W$ +14.03 pts (13.69 to 14.36) & shuffled 95th pct 3.05 & \multirow{2}{*}{Supported}\\
+H2 residential (v2) & $\Delta_R$ +16.12 pts (15.84 to 16.39) & shuffled 95th pct 2.69 & \\
+H3 rain & $-62.6\%$ ($-70.0\%$ to $-52.8\%$) & placebo $-0.7\%$ & Supported\\
+H3 local rain (exploratory) & $-64.0\%$ ($-70.6\%$ to $-55.2\%$) & placebo $-1.3\%$ & --\\
+H4 top 10\% of pairs & 78.4\% of trips & 47.1\% random, 74.4\% gravity & Supported\\
+H4 top 1\% of pairs & 44.9\% of trips & 13.9\% random, 35.3\% gravity & --\\
+FP-growth & 238 of 267 rules hold & -- & --\\
+\bottomrule
+\end{tabularx}
+\caption{Final results. ``Supported'' means the pattern held on months that were not used to find it and beat its baseline. It does not prove a cause.}
+\label{tab:summary}
+\end{table}
+
+\paragraph{Why it matters.} Each pattern points to a decision, although none of these was tested:
+\begin{itemize}
+\item \textbf{Station types} tell YouBike which stations send and receive bikes at which hours, which is when bikes need to be moved.
+\item \textbf{Busy corridors} show where bike lanes and extra docks reach the most riders: a few short routes from MRT exits carry most trips.
+\item \textbf{The rain effect} sizes how much demand falls in bad weather, for staff and maintenance planning.
+\item \textbf{Rental-heavy stations} sit at MRT exits, so their docks depend on MRT timetables and are best planned together with them.
+\end{itemize}
+The data records trips, not how many bikes stand at each dock, so these are directions and not a rebalancing plan.
+
+%==========================================================
+\section{Limits and future work}
+\subsection{Limits}
+\begin{itemize}
+\item The data covers only rentals after an MRT or bus ride, not all YouBike use, and only 2023.
+\item Times are given to the hour; return hours are estimates.
+\item Station locations come from a 2026 list; the zoning map is from April 2026. No 2023 versions were found.
+\item Zoning says what land may be used for, not what it is used for. Hospital land is classed as ``other''. H2 v2 is an association at zoning level.
+\item The external telecom check of the labels is weak: 12 districts and no significant correlation.
+\item $k=4$ is a modelling choice; without an activity threshold, H1 does not beat its null.
+\item The main H3 uses one rain gauge for the whole city; the nearest-gauge version is exploratory only.
+\item The pre-registered H2 v2 rules were committed locally at 18:07 and the test ran at 22:02 on 15 December, but both were pushed to GitHub together at 22:10. GitHub therefore cannot prove the order; it rests on local commit times and on run logs that record the commit and input hashes (deviation P1).
+\item For H1, the pass marks and the first results are in the same commit, so git cannot prove which came first.
+\item The Spark count tables were reused, not regenerated, when the final pipeline was merged.
+\item All results are associations, not causes.
+\end{itemize}
+
+\subsection{Future work}
+Label stations with OpenStreetMap as of 2023 as a second land-use source; use local rain gauges in a pre-registered H3; extend to more years and to all YouBike rentals; add dock inventory data to turn the patterns into a rebalancing plan.
+
+%==========================================================
+\section{Conclusions and lessons learned}
+Transfer rides in Taipei follow clear and stable patterns. Stations fall into four types that repeat across months; rental-heavy stations sit at MRT exits. Morning trips go more often to work and school areas and evening trips to residential areas, even when the areas are defined only by the zoning map. Rain cuts riding by about two thirds. A small number of short corridors from MRT exits carry most trips, mostly because big stations sit close together.
+
+
+\noindent The main lessons are about method:
+\begin{enumerate}
+\item \textbf{Check the data before planning.} The copied return time would have broken H1.
+\item \textbf{Labels must not come from the thing being tested.} That was the H2 v1 mistake.
+\item \textbf{A pass mark needs a baseline.} ARI 0.5 looked strict until null data reached 0.471.
+\item \textbf{Ask what a simple model would give.} The gravity model explains most of H4.
+\item \textbf{Write the rules first, and publish them first.} Next time we push the pre-registration before the run, so that its timing can be proven.
+\item \textbf{Check AI output against the raw data.} Separate checks caught errors in our own work.
+\end{enumerate}
+
+%==========================================================
+\section{Contributions of each member}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright}p{3.3cm}>{\raggedright\arraybackslash}X}
+\toprule
+Member & Contribution\\
+\midrule
+\zh{鄞永力} (113590006) & Built the first version of the pipeline (collect, cleanse, organize, store, Spark MapReduce, mining, figures) and the first 2023 results. Added the gravity baseline for H4 and the typhoon-day sensitivity for H3. Merged the audit into the main branch and applied the team's decisions on the split, the activity threshold, H2 and $k$. Made and presented the slides on methods, MapReduce, H1 and H3.\\
+\addlinespace
+\zh{謝尚諳} (114590013) & Made and presented the slides on the research question, the data sources and the pipeline. Took part in the team decisions on scope and methods.\\
+\addlinespace
+\zh{魏提安} (113590032) & Audited the first results against the raw data, found the circular H2 test, and added the null models and neutral type names for H1. Designed and pre-registered H2 v2 with the zoning map, added the nearest-gauge rain data for H3, merged both into the pipeline with reproduction tests, and wrote the six Colab notebooks. Wrote this report. Made and presented the slides on H4, the FP-growth rules, H2 and the takeaways.\\
+\bottomrule
+\end{tabularx}
+\caption{Contributions, based on the repository history and the presentation. All three members made the slides for their own part of the presentation and took part in the team decisions recorded in the repository.}
+\end{table}
+
+\section*{Data sources}
+\small
+\begin{itemize}
+\item Department of Transportation, Taipei City Government. \zh{臺北市轉乘YouBike租借資料}. data.gov.tw dataset 169174.
+\item Taipei City and New Taipei City governments. YouBike 2.0 station data. data.gov.tw 137993 and data.ntpc.gov.tw.
+\item Central Weather Administration. Hourly surface observations (CODiS), station 466920 and 16 automatic gauges.
+\item Directorate-General of Personnel Administration. 112\zh{年中華民國政府行政機關辦公日曆表}. data.gov.tw 14718.
+\item Taipei City Government. \zh{都市計畫土地使用分區} (zoning map). data.gov.tw 156197, version of 1 April 2026.
+\item Ministry of the Interior. \zh{電信信令人口統計資料} (telecom day/night population), district level. data.gov.tw 162907, 162908; Taipei City weekly statistics No.~1308.
+\item MRT station coordinates: \code{repeat/northern-taiwan-metro-stations} on GitHub (map in Figure~\ref{fig:scatter} only).
+\end{itemize}
+All government datasets are used under the Open Government Data License v1.0.
+
+\end{document}
